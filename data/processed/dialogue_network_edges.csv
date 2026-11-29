@@ -1,0 +1,1311 @@
+movie,source,target,weight,touches_tony
+Iron Man,PEPPER POTTS,TONY STARK,153,True
+Iron Man,JAMES RHODES,TONY STARK,81,True
+Iron Man,OBADIAH STANE,TONY STARK,65,True
+Iron Man,TONY STARK,YINSEN,62,True
+Iron Man,JARVIS,TONY STARK,57,True
+Iron Man,PEPPER POTTS,PHIL COULSON,27,False
+Iron Man,CHRISTINE EVERHART,TONY STARK,26,True
+Iron Man,OBADIAH STANE,PEPPER POTTS,16,False
+Iron Man,JAMES RHODES,PEPPER POTTS,15,False
+Iron Man,GENERAL GABRIEL,JAMES RHODES,13,False
+Iron Man,JAMES RHODES,MAJOR ALLEN,10,False
+Iron Man,OBADIAH STANE,RAZA,9,False
+Iron Man,ABU,YINSEN,7,False
+Iron Man,RAZA,YINSEN,7,False
+Iron Man,MAJOR ALLEN,VIPER 1,6,False
+Iron Man,CHRISTINE EVERHART,PEPPER POTTS,5,False
+Iron Man,RAZA,TONY STARK,5,True
+Iron Man,PHIL COULSON,TONY STARK,5,True
+Iron Man,MAJOR ALLEN,VIPER 2,4,False
+Iron Man,ABU,TONY STARK,3,True
+Iron Man,VIPER 1,VIPER 2,3,False
+Iron Man,JAMES RHODES,VIPER 1,3,False
+Iron Man,JARVIS,OBADIAH STANE,3,False
+Iron Man,JAMES RHODES,OBADIAH STANE,2,False
+Iron Man,JAMES RHODES,YINSEN,2,False
+Iron Man,PEPPER POTTS,YINSEN,2,False
+Iron Man,MAJOR ALLEN,TONY STARK,2,True
+Iron Man,TONY STARK,VIPER 1,2,True
+Iron Man,JARVIS,VIPER 1,2,False
+Iron Man,JARVIS,VIPER 2,2,False
+Iron Man,OBADIAH STANE,PHIL COULSON,2,False
+Iron Man,CHRISTINE EVERHART,JARVIS,1,False
+Iron Man,JARVIS,PEPPER POTTS,1,False
+Iron Man,GENERAL GABRIEL,YINSEN,1,False
+Iron Man,GENERAL GABRIEL,PEPPER POTTS,1,False
+Iron Man,GENERAL GABRIEL,TONY STARK,1,True
+Iron Man,MAJOR ALLEN,RAZA,1,False
+Iron Man,TONY STARK,VIPER 2,1,True
+Iron Man,OBADIAH STANE,YINSEN,1,False
+Iron Man 2,PEPPER POTTS,TONY STARK,222,True
+Iron Man 2,JAMES RHODES,TONY STARK,100,True
+Iron Man 2,NATASHA ROMANOFF,TONY STARK,55,True
+Iron Man 2,NICK FURY,TONY STARK,48,True
+Iron Man 2,HAPPY HOGAN,TONY STARK,47,True
+Iron Man 2,IVAN VANKO,JUSTIN HAMMER,44,False
+Iron Man 2,JUSTIN HAMMER,TONY STARK,37,True
+Iron Man 2,SENATOR STERN,TONY STARK,36,True
+Iron Man 2,JARVIS,TONY STARK,30,True
+Iron Man 2,NATASHA ROMANOFF,PEPPER POTTS,24,False
+Iron Man 2,JUSTIN HAMMER,PEPPER POTTS,23,False
+Iron Man 2,PHIL COULSON,TONY STARK,20,True
+Iron Man 2,IVAN VANKO,TONY STARK,19,True
+Iron Man 2,JAMES RHODES,SENATOR STERN,16,False
+Iron Man 2,CHRISTINE EVERHART,JUSTIN HAMMER,16,False
+Iron Man 2,HAPPY HOGAN,NATASHA ROMANOFF,14,False
+Iron Man 2,HAPPY HOGAN,PEPPER POTTS,13,False
+Iron Man 2,MARSHAL,TONY STARK,12,True
+Iron Man 2,JAMES RHODES,PEPPER POTTS,11,False
+Iron Man 2,GENERAL,JAMES RHODES,11,False
+Iron Man 2,JAMES RHODES,JUSTIN HAMMER,11,False
+Iron Man 2,NEWS REPORTER,PEPPER POTTS,11,False
+Iron Man 2,CHRISTINE EVERHART,TONY STARK,9,True
+Iron Man 2,JACK,JUSTIN HAMMER,9,False
+Iron Man 2,STRAWBERRY MAN,TONY STARK,9,True
+Iron Man 2,JUSTIN HAMMER,NATASHA ROMANOFF,7,False
+Iron Man 2,JAMES RHODES,MAJOR ALLEN,7,False
+Iron Man 2,CHRISTINE EVERHART,PEPPER POTTS,6,False
+Iron Man 2,POLICE OFFICER,TONY STARK,5,True
+Iron Man 2,JAMES RHODES,NATASHA ROMANOFF,5,False
+Iron Man 2,PEPPER POTTS,POLICE OFFICER,5,False
+Iron Man 2,NATASHA ROMANOFF,NICK FURY,4,False
+Iron Man 2,IVAN VANKO,JARVIS,4,False
+Iron Man 2,JUSTIN HAMMER,POLICE OFFICER,4,False
+Iron Man 2,HAPPY HOGAN,MARSHAL,2,False
+Iron Man 2,JUSTIN HAMMER,SENATOR STERN,2,False
+Iron Man 2,JAMES RHODES,JARVIS,2,False
+Iron Man 2,IVAN VANKO,JAMES RHODES,2,False
+Iron Man 2,HAPPY HOGAN,SENATOR STERN,1,False
+Iron Man 2,IVAN VANKO,POLICE OFFICER,1,False
+Iron Man 2,IVAN VANKO,SENATOR STERN,1,False
+Iron Man 2,JARVIS,PEPPER POTTS,1,False
+Iron Man 2,MAJOR ALLEN,NICK FURY,1,False
+Iron Man 2,JUSTIN HAMMER,NICK FURY,1,False
+Iron Man 2,GENERAL,JUSTIN HAMMER,1,False
+Iron Man 2,JAMES RHODES,NICK FURY,1,False
+Iron Man 2,MAJOR ALLEN,PHIL COULSON,1,False
+Iron Man 2,JUSTIN HAMMER,MAJOR ALLEN,1,False
+Iron Man 2,PEPPER POTTS,STRAWBERRY MAN,1,False
+Iron Man 2,NEWS REPORTER,TONY STARK,1,True
+Iron Man 2,JARVIS,PHIL COULSON,1,False
+Iron Man 2,JARVIS,JUSTIN HAMMER,1,False
+Iron Man 2,HAPPY HOGAN,JAMES RHODES,1,False
+Iron Man 2,NATASHA ROMANOFF,POLICE OFFICER,1,False
+Iron Man 2,IVAN VANKO,NATASHA ROMANOFF,1,False
+Iron Man 2,NICK FURY,SENATOR STERN,1,False
+Iron Man 2,PHIL COULSON,SENATOR STERN,1,False
+Captain America: The First Avenger,PEGGY CARTER,STEVE ROGERS,96,False
+Captain America: The First Avenger,BUCKY BARNES,STEVE ROGERS,62,False
+Captain America: The First Avenger,DR. ABRAHAM ERSKINE,STEVE ROGERS,40,False
+Captain America: The First Avenger,COL. CHESTER PHILLIPS,STEVE ROGERS,31,False
+Captain America: The First Avenger,DR. ARNIM ZOLA,RED SKULL,26,False
+Captain America: The First Avenger,COL. CHESTER PHILLIPS,PEGGY CARTER,23,False
+Captain America: The First Avenger,COL. CHESTER PHILLIPS,DR. ARNIM ZOLA,23,False
+Captain America: The First Avenger,HOWARD STARK,STEVE ROGERS,17,False
+Captain America: The First Avenger,RED SKULL,STEVE ROGERS,16,False
+Captain America: The First Avenger,COL. CHESTER PHILLIPS,DR. ABRAHAM ERSKINE,13,False
+Captain America: The First Avenger,4F DOCTOR,STEVE ROGERS,11,False
+Captain America: The First Avenger,COL. CHESTER PHILLIPS,SENATOR BRANDT,10,False
+Captain America: The First Avenger,RED SKULL,TOWER KEEPER,9,False
+Captain America: The First Avenger,STEVE ROGERS,USO SINGER,9,False
+Captain America: The First Avenger,PVT. LORRAINE,STEVE ROGERS,9,False
+Captain America: The First Avenger,DR. ABRAHAM ERSKINE,HOWARD STARK,8,False
+Captain America: The First Avenger,JAMES MONTGOMERY FALSWORTH,STEVE ROGERS,8,False
+Captain America: The First Avenger,NICK FURY,STEVE ROGERS,8,False
+Captain America: The First Avenger,DR. ABRAHAM ERSKINE,PEGGY CARTER,7,False
+Captain America: The First Avenger,SHIELD AGENT,STEVE ROGERS,7,False
+Captain America: The First Avenger,SEARCH TEAM LEADER,SHIELD LIEUTENANT,6,False
+Captain America: The First Avenger,DR. ARNIM ZOLA,STEVE ROGERS,6,False
+Captain America: The First Avenger,HOWARD STARK,PEGGY CARTER,6,False
+Captain America: The First Avenger,JIM MORITA,STEVE ROGERS,6,False
+Captain America: The First Avenger,DUM DUM DUGAN,GABE JONES,6,False
+Captain America: The First Avenger,GABE JONES,STEVE ROGERS,5,False
+Captain America: The First Avenger,DUM DUM DUGAN,STEVE ROGERS,4,False
+Captain America: The First Avenger,DUM DUM DUGAN,JAMES MONTGOMERY FALSWORTH,4,False
+Captain America: The First Avenger,BUCKY BARNES,PEGGY CARTER,4,False
+Captain America: The First Avenger,BUCKY BARNES,HOWARD STARK,3,False
+Captain America: The First Avenger,SENATOR BRANDT,STEVE ROGERS,3,False
+Captain America: The First Avenger,BRANDT’S AIDE,STEVE ROGERS,3,False
+Captain America: The First Avenger,BRANDT’S AIDE,PEGGY CARTER,3,False
+Captain America: The First Avenger,BUCKY BARNES,RED SKULL,3,False
+Captain America: The First Avenger,DR. ABRAHAM ERSKINE,RED SKULL,2,False
+Captain America: The First Avenger,DR. ABRAHAM ERSKINE,SENATOR BRANDT,2,False
+Captain America: The First Avenger,PEGGY CARTER,SENATOR BRANDT,2,False
+Captain America: The First Avenger,COL. CHESTER PHILLIPS,HOWARD STARK,2,False
+Captain America: The First Avenger,DR. ARNIM ZOLA,DUM DUM DUGAN,2,False
+Captain America: The First Avenger,DUM DUM DUGAN,JIM MORITA,2,False
+Captain America: The First Avenger,JIM MORITA,RED SKULL,2,False
+Captain America: The First Avenger,COL. CHESTER PHILLIPS,JIM MORITA,2,False
+Captain America: The First Avenger,4F DOCTOR,RED SKULL,1,False
+Captain America: The First Avenger,HOWARD STARK,SENATOR BRANDT,1,False
+Captain America: The First Avenger,BRANDT’S AIDE,USO SINGER,1,False
+Captain America: The First Avenger,DUM DUM DUGAN,RED SKULL,1,False
+Captain America: The First Avenger,BUCKY BARNES,JIM MORITA,1,False
+Captain America: The First Avenger,BUCKY BARNES,COL. CHESTER PHILLIPS,1,False
+Captain America: The First Avenger,BUCKY BARNES,SENATOR BRANDT,1,False
+Captain America: The First Avenger,JAMES MONTGOMERY FALSWORTH,JIM MORITA,1,False
+Captain America: The First Avenger,GABE JONES,JIM MORITA,1,False
+Captain America: The First Avenger,PEGGY CARTER,PVT. LORRAINE,1,False
+Captain America: The First Avenger,HOWARD STARK,RED SKULL,1,False
+Captain America: The First Avenger,GABE JONES,JAMES MONTGOMERY FALSWORTH,1,False
+Captain America: The First Avenger,BUCKY BARNES,DR. ARNIM ZOLA,1,False
+Captain America: The First Avenger,GABE JONES,HOWARD STARK,1,False
+Captain America: The First Avenger,COL. CHESTER PHILLIPS,GABE JONES,1,False
+Captain America: The First Avenger,COL. CHESTER PHILLIPS,RED SKULL,1,False
+Captain America: The First Avenger,JIM MORITA,PEGGY CARTER,1,False
+Captain America: The First Avenger,JAMES MONTGOMERY FALSWORTH,PEGGY CARTER,1,False
+Captain America: The First Avenger,NICK FURY,SHIELD AGENT,1,False
+Thor,ERIK SELVIG,JANE FOSTER,72,False
+Thor,JANE FOSTER,THOR,72,False
+Thor,LOKI,THOR,71,False
+Thor,DARCY LEWIS,JANE FOSTER,42,False
+Thor,FANDRAL,VOLSTAGG,42,False
+Thor,ODIN,THOR,41,False
+Thor,ERIK SELVIG,THOR,26,False
+Thor,LOKI,ODIN,23,False
+Thor,SIF,VOLSTAGG,20,False
+Thor,FANDRAL,SIF,19,False
+Thor,SIF,THOR,19,False
+Thor,LAUFEY,LOKI,19,False
+Thor,FRIGGA,ODIN,17,False
+Thor,FANDRAL,THOR,17,False
+Thor,LOKI,VOLSTAGG,17,False
+Thor,THOR,VOLSTAGG,17,False
+Thor,HEIMDALL,LOKI,17,False
+Thor,JANE FOSTER,PHIL COULSON,16,False
+Thor,DARCY LEWIS,THOR,14,False
+Thor,DARCY LEWIS,ERIK SELVIG,14,False
+Thor,ERIK SELVIG,PHIL COULSON,14,False
+Thor,LAUFEY,THOR,13,False
+Thor,ADMISSIONS NURSE,JANE FOSTER,13,False
+Thor,LOKI,SIF,10,False
+Thor,FRIGGA,LOKI,10,False
+Thor,FRIGGA,THOR,8,False
+Thor,FANDRAL,LOKI,8,False
+Thor,FANDRAL,HOGUN,8,False
+Thor,HOGUN,VOLSTAGG,6,False
+Thor,HEIMDALL,THOR,6,False
+Thor,HEIMDALL,VOLSTAGG,6,False
+Thor,PHIL COULSON,THOR,6,False
+Thor,FRIGGA,SIF,5,False
+Thor,ODIN,SIF,5,False
+Thor,JANE FOSTER,VOLSTAGG,5,False
+Thor,HOGUN,SIF,4,False
+Thor,LAUFEY,ODIN,4,False
+Thor,DARCY LEWIS,PHIL COULSON,4,False
+Thor,FRIGGA,JANE FOSTER,3,False
+Thor,ISABELA,JANE FOSTER,3,False
+Thor,ISABELA,THOR,3,False
+Thor,FANDRAL,HEIMDALL,2,False
+Thor,HOGUN,THOR,2,False
+Thor,ADMISSIONS NURSE,ERIK SELVIG,2,False
+Thor,DRUNK TOWNIE JAKE,JANE FOSTER,2,False
+Thor,DRUNK TOWNIE JAKE,THOR,2,False
+Thor,JAPSER SITWELL,PHIL COULSON,2,False
+Thor,ERIK SELVIG,LOKI,2,False
+Thor,HEIMDALL,SIF,2,False
+Thor,PHIL COULSON,SIF,2,False
+Thor,DARCY LEWIS,VOLSTAGG,2,False
+Thor,HEIMDALL,JANE FOSTER,1,False
+Thor,HEIMDALL,ODIN,1,False
+Thor,FRIGGA,VOLSTAGG,1,False
+Thor,ODIN,VOLSTAGG,1,False
+Thor,DARCY LEWIS,ODIN,1,False
+Thor,ADMISSIONS NURSE,THOR,1,False
+Thor,DRUNK TOWNIE JAKE,ISABELA,1,False
+Thor,DARCY LEWIS,DRUNK TOWNIE JAKE,1,False
+Thor,DRUNK TOWNIE JAKE,ERIK SELVIG,1,False
+Thor,ERIK SELVIG,SIF,1,False
+Thor,FANDRAL,JANE FOSTER,1,False
+Thor,ERIK SELVIG,JAPSER SITWELL,1,False
+Thor,LOKI,PHIL COULSON,1,False
+Thor,LAUFEY,PHIL COULSON,1,False
+Thor,ERIK SELVIG,VOLSTAGG,1,False
+Thor,ISABELA,VOLSTAGG,1,False
+Thor,PHIL COULSON,VOLSTAGG,1,False
+Thor,DARCY LEWIS,FANDRAL,1,False
+Thor,JANE FOSTER,LOKI,1,False
+Thor,JANE FOSTER,ODIN,1,False
+The Avengers,STEVE ROGERS,TONY STARK,106,True
+The Avengers,BRUCE BANNER,NATASHA ROMANOFF,50,False
+The Avengers,PEPPER POTTS,TONY STARK,50,True
+The Avengers,BRUCE BANNER,TONY STARK,36,True
+The Avengers,MARIA HILL,NICK FURY,33,False
+The Avengers,NATASHA ROMANOFF,STEVE ROGERS,32,False
+The Avengers,CLINT BARTON,NATASHA ROMANOFF,28,False
+The Avengers,NICK FURY,STEVE ROGERS,26,False
+The Avengers,BRUCE BANNER,STEVE ROGERS,26,False
+The Avengers,LOKI,THOR,25,False
+The Avengers,LOKI,NATASHA ROMANOFF,23,False
+The Avengers,LOKI,TONY STARK,23,True
+The Avengers,BRUCE BANNER,SECURITY GUARD,22,False
+The Avengers,COUNCILMAN,NICK FURY,20,False
+The Avengers,JARVIS,TONY STARK,19,True
+The Avengers,CLINT BARTON,LOKI,18,False
+The Avengers,LOKI,NICK FURY,17,False
+The Avengers,BRUCE BANNER,NICK FURY,17,False
+The Avengers,ERIK SELVIG,NICK FURY,16,False
+The Avengers,STEVE ROGERS,THOR,16,False
+The Avengers,NICK FURY,PHIL COULSON,15,False
+The Avengers,NICK FURY,TONY STARK,15,True
+The Avengers,NICK FURY,THOR,15,False
+The Avengers,NATASHA ROMANOFF,PHIL COULSON,14,False
+The Avengers,THOR,TONY STARK,14,True
+The Avengers,PHIL COULSON,TONY STARK,12,True
+The Avengers,NATASHA ROMANOFF,NICK FURY,11,False
+The Avengers,NATASHA ROMANOFF,TONY STARK,11,True
+The Avengers,PHIL COULSON,STEVE ROGERS,10,False
+The Avengers,CLINT BARTON,STEVE ROGERS,9,False
+The Avengers,GEORGI LUCHKOV,NATASHA ROMANOFF,8,False
+The Avengers,COUNCILWOMAN,NICK FURY,8,False
+The Avengers,LOKI,THE OTHER,8,False
+The Avengers,BRUCE BANNER,THOR,8,False
+The Avengers,PHIL COULSON,THOR,8,False
+The Avengers,CLINT BARTON,TONY STARK,8,True
+The Avengers,CLINT BARTON,NICK FURY,7,False
+The Avengers,CLINT BARTON,ERIK SELVIG,7,False
+The Avengers,LOKI,PHIL COULSON,7,False
+The Avengers,ERIK SELVIG,NATASHA ROMANOFF,7,False
+The Avengers,PEPPER POTTS,PHIL COULSON,6,False
+The Avengers,LOKI,STEVE ROGERS,6,False
+The Avengers,INTERCOM VOICE,NICK FURY,5,False
+The Avengers,NATASHA ROMANOFF,THOR,4,False
+The Avengers,MARIA HILL,TONY STARK,4,True
+The Avengers,ERIK SELVIG,LOKI,3,False
+The Avengers,CLINT BARTON,MARIA HILL,3,False
+The Avengers,GEORGI LUCHKOV,PHIL COULSON,2,False
+The Avengers,PHIL COULSON,THE OTHER,2,False
+The Avengers,CLINT BARTON,PHIL COULSON,2,False
+The Avengers,INTERCOM VOICE,TONY STARK,2,True
+The Avengers,INTERCOM VOICE,MARIA HILL,2,False
+The Avengers,CLINT BARTON,THOR,2,False
+The Avengers,MARIA HILL,STEVE ROGERS,2,False
+The Avengers,ERIK SELVIG,TONY STARK,2,True
+The Avengers,INTERCOM VOICE,THE OTHER,1,False
+The Avengers,MARIA HILL,PHIL COULSON,1,False
+The Avengers,BRUCE BANNER,COUNCILMAN,1,False
+The Avengers,COUNCILMAN,COUNCILWOMAN,1,False
+The Avengers,JARVIS,PEPPER POTTS,1,False
+The Avengers,BRUCE BANNER,PHIL COULSON,1,False
+The Avengers,BRUCE BANNER,INTERCOM VOICE,1,False
+The Avengers,INTERCOM VOICE,PHIL COULSON,1,False
+The Avengers,NICK FURY,SECURITY GUARD,1,False
+The Avengers,NATASHA ROMANOFF,SECURITY GUARD,1,False
+The Avengers,JARVIS,MARIA HILL,1,False
+The Avengers,COUNCILWOMAN,STEVE ROGERS,1,False
+The Avengers,ERIK SELVIG,JARVIS,1,False
+The Avengers,COUNCILWOMAN,JARVIS,1,False
+The Avengers,ERIK SELVIG,STEVE ROGERS,1,False
+The Avengers,JARVIS,NATASHA ROMANOFF,1,False
+The Avengers,NICK FURY,THE OTHER,1,False
+Iron Man 3,JAMES RHODES,TONY STARK,101,True
+Iron Man 3,HARLEY KEENER,TONY STARK,101,True
+Iron Man 3,PEPPER POTTS,TONY STARK,96,True
+Iron Man 3,MAYA HANSEN,TONY STARK,83,True
+Iron Man 3,JARVIS,TONY STARK,80,True
+Iron Man 3,HAPPY HOGAN,TONY STARK,53,True
+Iron Man 3,ALDRICH KILLIAN,TONY STARK,39,True
+Iron Man 3,GARY,TONY STARK,38,True
+Iron Man 3,HAPPY HOGAN,PEPPER POTTS,37,False
+Iron Man 3,ALDRICH KILLIAN,PEPPER POTTS,27,False
+Iron Man 3,TONY STARK,TREVOR SLATTERY,27,True
+Iron Man 3,THE MANDARIN,TONY STARK,18,True
+Iron Man 3,ALDRICH KILLIAN,MAYA HANSEN,16,False
+Iron Man 3,MAYA HANSEN,PEPPER POTTS,15,False
+Iron Man 3,BRUCE BANNER,TONY STARK,14,True
+Iron Man 3,GUARD #2,TONY STARK,13,True
+Iron Man 3,ALDRICH KILLIAN,ERIC SAVIN,12,False
+Iron Man 3,MRS. DAVIS,TONY STARK,11,True
+Iron Man 3,BRANDT,ROSE HILLS SHERIFF,9,False
+Iron Man 3,ERIC SAVIN,JACK TAGGART,8,False
+Iron Man 3,BRANDT,TONY STARK,8,True
+Iron Man 3,HAPPY HOGAN,MAYA HANSEN,6,False
+Iron Man 3,ALDRICH KILLIAN,HAPPY HOGAN,5,False
+Iron Man 3,ERIC SAVIN,TREVOR SLATTERY,5,False
+Iron Man 3,TONY STARK,VICE PRESIDENT,5,True
+Iron Man 3,ALDRICH KILLIAN,PRESIDENT ELLIS,5,False
+Iron Man 3,ERIC SAVIN,HAPPY HOGAN,4,False
+Iron Man 3,ERIC SAVIN,TONY STARK,4,True
+Iron Man 3,MAN,TONY STARK,4,True
+Iron Man 3,ERIC SAVIN,HARLEY KEENER,3,False
+Iron Man 3,ALDRICH KILLIAN,JAMES RHODES,3,False
+Iron Man 3,JAMES RHODES,VICE PRESIDENT,3,False
+Iron Man 3,JAMES RHODES,PRESIDENT ELLIS,3,False
+Iron Man 3,JAMES RHODES,JARVIS,3,False
+Iron Man 3,JARVIS,PEPPER POTTS,2,False
+Iron Man 3,PRESIDENT ELLIS,THE MANDARIN,2,False
+Iron Man 3,ALDRICH KILLIAN,BRANDT,2,False
+Iron Man 3,JAMES RHODES,MAN,2,False
+Iron Man 3,JAMES RHODES,TREVOR SLATTERY,2,False
+Iron Man 3,ERIC SAVIN,PRESIDENT ELLIS,2,False
+Iron Man 3,ERIC SAVIN,PEPPER POTTS,1,False
+Iron Man 3,HAPPY HOGAN,JACK TAGGART,1,False
+Iron Man 3,JACK TAGGART,THE MANDARIN,1,False
+Iron Man 3,ERIC SAVIN,MAYA HANSEN,1,False
+Iron Man 3,BRANDT,MRS. DAVIS,1,False
+Iron Man 3,ROSE HILLS SHERIFF,TONY STARK,1,True
+Iron Man 3,THE MANDARIN,VICE PRESIDENT,1,False
+Iron Man 3,ALDRICH KILLIAN,GARY,1,False
+Iron Man 3,MAN,MAYA HANSEN,1,False
+Iron Man 3,HARLEY KEENER,JARVIS,1,False
+Iron Man 3,MAN,THE MANDARIN,1,False
+Iron Man 3,ALDRICH KILLIAN,GUARD #2,1,False
+Iron Man 3,MAN,VICE PRESIDENT,1,False
+Iron Man 3,PRESIDENT ELLIS,VICE PRESIDENT,1,False
+Iron Man 3,PRESIDENT ELLIS,TONY STARK,1,True
+Iron Man 3,ALDRICH KILLIAN,JARVIS,1,False
+Thor: The Dark World,LOKI,THOR,88,False
+Thor: The Dark World,ODIN,THOR,54,False
+Thor: The Dark World,DARCY LEWIS,JANE FOSTER,54,False
+Thor: The Dark World,JANE FOSTER,THOR,52,False
+Thor: The Dark World,JANE FOSTER,RICHARD,34,False
+Thor: The Dark World,FRIGGA,LOKI,25,False
+Thor: The Dark World,LOKI,ODIN,24,False
+Thor: The Dark World,DARCY LEWIS,IAN BOOTHBY,23,False
+Thor: The Dark World,HEIMDALL,THOR,23,False
+Thor: The Dark World,ERIK SELVIG,JANE FOSTER,20,False
+Thor: The Dark World,JANE FOSTER,ODIN,17,False
+Thor: The Dark World,DARCY LEWIS,ERIK SELVIG,15,False
+Thor: The Dark World,SIF,THOR,14,False
+Thor: The Dark World,MALEKITH,THOR,13,False
+Thor: The Dark World,JANE FOSTER,LOKI,10,False
+Thor: The Dark World,FRIGGA,MALEKITH,10,False
+Thor: The Dark World,ALGRIM,MALEKITH,9,False
+Thor: The Dark World,ERIK SELVIG,THOR,9,False
+Thor: The Dark World,SIF,THE COLLECTOR,9,False
+Thor: The Dark World,FRIGGA,ODIN,8,False
+Thor: The Dark World,ERIK SELVIG,IAN BOOTHBY,8,False
+Thor: The Dark World,FANDRAL,THOR,7,False
+Thor: The Dark World,DARCY LEWIS,RICHARD,7,False
+Thor: The Dark World,IAN BOOTHBY,JANE FOSTER,7,False
+Thor: The Dark World,THOR,VOLSTAGG,6,False
+Thor: The Dark World,MALEKITH,ODIN,5,False
+Thor: The Dark World,RICHARD,THOR,5,False
+Thor: The Dark World,LOKI,VOLSTAGG,5,False
+Thor: The Dark World,FANDRAL,LOKI,5,False
+Thor: The Dark World,FRIGGA,THOR,4,False
+Thor: The Dark World,LOKI,SIF,4,False
+Thor: The Dark World,HEIMDALL,ODIN,4,False
+Thor: The Dark World,THE COLLECTOR,VOLSTAGG,4,False
+Thor: The Dark World,DARCY LEWIS,THOR,3,False
+Thor: The Dark World,ALGRIM,LOKI,3,False
+Thor: The Dark World,FRIGGA,JANE FOSTER,3,False
+Thor: The Dark World,ERIK SELVIG,MALEKITH,3,False
+Thor: The Dark World,ODIN,SIF,2,False
+Thor: The Dark World,JANE FOSTER,MALEKITH,2,False
+Thor: The Dark World,HEIMDALL,MALEKITH,2,False
+Thor: The Dark World,DARCY LEWIS,ODIN,2,False
+Thor: The Dark World,HEIMDALL,SIF,2,False
+Thor: The Dark World,JANE FOSTER,SIF,2,False
+Thor: The Dark World,LOKI,MALEKITH,2,False
+Thor: The Dark World,DARCY LEWIS,HEIMDALL,1,False
+Thor: The Dark World,HEIMDALL,JANE FOSTER,1,False
+Thor: The Dark World,FANDRAL,FRIGGA,1,False
+Thor: The Dark World,FANDRAL,VOLSTAGG,1,False
+Thor: The Dark World,DARCY LEWIS,MALEKITH,1,False
+Thor: The Dark World,IAN BOOTHBY,THOR,1,False
+Thor: The Dark World,ERIK SELVIG,ODIN,1,False
+Thor: The Dark World,DARCY LEWIS,LOKI,1,False
+Captain America: The Winter Soldier,NATASHA ROMANOFF,STEVE ROGERS,147,False
+Captain America: The Winter Soldier,SAM WILSON,STEVE ROGERS,80,False
+Captain America: The Winter Soldier,NICK FURY,STEVE ROGERS,51,False
+Captain America: The Winter Soldier,ALEXANDER PIERCE,STEVE ROGERS,29,False
+Captain America: The Winter Soldier,BROCK RUMLOW,STEVE ROGERS,28,False
+Captain America: The Winter Soldier,FURY'S CAR,NICK FURY,25,False
+Captain America: The Winter Soldier,ALEXANDER PIERCE,NICK FURY,22,False
+Captain America: The Winter Soldier,JASPER SITWELL,STEVE ROGERS,16,False
+Captain America: The Winter Soldier,BUCKY BARNES,STEVE ROGERS,16,False
+Captain America: The Winter Soldier,NATASHA ROMANOFF,SAM WILSON,14,False
+Captain America: The Winter Soldier,NICK FURY,SHIELD COMPUTER,14,False
+Captain America: The Winter Soldier,SHARON CARTER,STEVE ROGERS,14,False
+Captain America: The Winter Soldier,PEGGY CARTER,STEVE ROGERS,13,False
+Captain America: The Winter Soldier,DR. ARNIM ZOLA,STEVE ROGERS,12,False
+Captain America: The Winter Soldier,MARIA HILL,SAM WILSON,12,False
+Captain America: The Winter Soldier,DR. ARNIM ZOLA,NATASHA ROMANOFF,11,False
+Captain America: The Winter Soldier,ALEXANDER PIERCE,COUNCILMAN ROCKWELL,10,False
+Captain America: The Winter Soldier,MARIA HILL,STEVE ROGERS,10,False
+Captain America: The Winter Soldier,JASPER SITWELL,SENATOR STERN,9,False
+Captain America: The Winter Soldier,JASPER SITWELL,SAM WILSON,9,False
+Captain America: The Winter Soldier,ALEXANDER PIERCE,NATASHA ROMANOFF,9,False
+Captain America: The Winter Soldier,MARIA HILL,NICK FURY,8,False
+Captain America: The Winter Soldier,NATASHA ROMANOFF,NICK FURY,8,False
+Captain America: The Winter Soldier,ALEXANDER PIERCE,BUCKY BARNES,6,False
+Captain America: The Winter Soldier,NICK FURY,SAM WILSON,5,False
+Captain America: The Winter Soldier,BROCK RUMLOW,SAM WILSON,3,False
+Captain America: The Winter Soldier,SHIELD COMPUTER,STEVE ROGERS,3,False
+Captain America: The Winter Soldier,MARIA HILL,NATASHA ROMANOFF,3,False
+Captain America: The Winter Soldier,DOCTOR,NATASHA ROMANOFF,3,False
+Captain America: The Winter Soldier,ALEXANDER PIERCE,BROCK RUMLOW,3,False
+Captain America: The Winter Soldier,BROCK RUMLOW,SHIELD COMPUTER,3,False
+Captain America: The Winter Soldier,ALEXANDER PIERCE,SAM WILSON,3,False
+Captain America: The Winter Soldier,BROCK RUMLOW,MARIA HILL,3,False
+Captain America: The Winter Soldier,BROCK RUMLOW,SHARON CARTER,3,False
+Captain America: The Winter Soldier,FRENCH PIRATE #1,STEVE ROGERS,2,False
+Captain America: The Winter Soldier,BROCK RUMLOW,NATASHA ROMANOFF,2,False
+Captain America: The Winter Soldier,FRENCH PIRATE #1,NATASHA ROMANOFF,2,False
+Captain America: The Winter Soldier,DOCTOR,MARIA HILL,2,False
+Captain America: The Winter Soldier,BROCK RUMLOW,JASPER SITWELL,2,False
+Captain America: The Winter Soldier,ALEXANDER PIERCE,SHARON CARTER,2,False
+Captain America: The Winter Soldier,BUCKY BARNES,SAM WILSON,2,False
+Captain America: The Winter Soldier,DOCTOR,NICK FURY,2,False
+Captain America: The Winter Soldier,CHARLIE WEAPONS TECH,STEVE ROGERS,2,False
+Captain America: The Winter Soldier,ALEXANDER PIERCE,CHARLIE WEAPONS TECH,2,False
+Captain America: The Winter Soldier,BROCK RUMLOW,FRENCH PIRATE #1,1,False
+Captain America: The Winter Soldier,COUNCILMAN ROCKWELL,SHIELD COMPUTER,1,False
+Captain America: The Winter Soldier,FURY'S CAR,STEVE ROGERS,1,False
+Captain America: The Winter Soldier,FURY'S CAR,MARIA HILL,1,False
+Captain America: The Winter Soldier,FURY'S CAR,SHARON CARTER,1,False
+Captain America: The Winter Soldier,NICK FURY,SHARON CARTER,1,False
+Captain America: The Winter Soldier,JASPER SITWELL,NATASHA ROMANOFF,1,False
+Captain America: The Winter Soldier,JASPER SITWELL,SHARON CARTER,1,False
+Captain America: The Winter Soldier,COUNCILMAN ROCKWELL,NATASHA ROMANOFF,1,False
+Captain America: The Winter Soldier,BROCK RUMLOW,DR. ARNIM ZOLA,1,False
+Captain America: The Winter Soldier,SENATOR STERN,STEVE ROGERS,1,False
+Captain America: The Winter Soldier,BROCK RUMLOW,BUCKY BARNES,1,False
+Captain America: The Winter Soldier,DOCTOR,SAM WILSON,1,False
+Captain America: The Winter Soldier,DR. ARNIM ZOLA,NICK FURY,1,False
+Captain America: The Winter Soldier,BUCKY BARNES,NICK FURY,1,False
+Captain America: The Winter Soldier,COUNCILMAN ROCKWELL,SAM WILSON,1,False
+Captain America: The Winter Soldier,CHARLIE WEAPONS TECH,NATASHA ROMANOFF,1,False
+Captain America: The Winter Soldier,CHARLIE WEAPONS TECH,MARIA HILL,1,False
+Captain America: The Winter Soldier,COUNCILMAN ROCKWELL,STEVE ROGERS,1,False
+Captain America: The Winter Soldier,ALEXANDER PIERCE,SHIELD COMPUTER,1,False
+Captain America: The Winter Soldier,MARIA HILL,SHIELD COMPUTER,1,False
+Ant-Man,HANK PYM,SCOTT LANG,131,False
+Ant-Man,LUIS,SCOTT LANG,108,False
+Ant-Man,HANK PYM,HOPE VAN DYNE,72,False
+Ant-Man,HOPE VAN DYNE,SCOTT LANG,59,False
+Ant-Man,DARREN CROSS,HOPE VAN DYNE,33,False
+Ant-Man,"JAMES ""JIM"" PAXTON",SCOTT LANG,33,False
+Ant-Man,DAVE,LUIS,29,False
+Ant-Man,DARREN CROSS,HANK PYM,26,False
+Ant-Man,KURT,SCOTT LANG,22,False
+Ant-Man,DALE,SCOTT LANG,19,False
+Ant-Man,DAVE,KURT,18,False
+Ant-Man,CASSIE LANG,SCOTT LANG,18,False
+Ant-Man,DARREN CROSS,SCOTT LANG,15,False
+Ant-Man,SAM WILSON,SCOTT LANG,15,False
+Ant-Man,CASSIE LANG,"JAMES ""JIM"" PAXTON",13,False
+Ant-Man,MAGGIE LANG,SCOTT LANG,10,False
+Ant-Man,HOPE VAN DYNE,LUIS,10,False
+Ant-Man,KURT,LUIS,9,False
+Ant-Man,DAVE,"JAMES ""JIM"" PAXTON",9,False
+Ant-Man,HANK PYM,MITCHELL CARSON,8,False
+Ant-Man,DAVE,SCOTT LANG,8,False
+Ant-Man,"JAMES ""JIM"" PAXTON",MAGGIE LANG,8,False
+Ant-Man,CASSIE LANG,MAGGIE LANG,8,False
+Ant-Man,DARREN CROSS,"JAMES ""JIM"" PAXTON",8,False
+Ant-Man,HANK PYM,HOWARD STARK,7,False
+Ant-Man,CASSIE LANG,HANK PYM,5,False
+Ant-Man,HANK PYM,LUIS,5,False
+Ant-Man,"JAMES ""JIM"" PAXTON",LUIS,5,False
+Ant-Man,DARREN CROSS,MITCHELL CARSON,4,False
+Ant-Man,HANK PYM,SAM WILSON,4,False
+Ant-Man,CASSIE LANG,DARREN CROSS,4,False
+Ant-Man,HANK PYM,MAGGIE LANG,3,False
+Ant-Man,DAVE,HANK PYM,3,False
+Ant-Man,"JAMES ""JIM"" PAXTON",KURT,3,False
+Ant-Man,HANK PYM,"JAMES ""JIM"" PAXTON",3,False
+Ant-Man,HOWARD STARK,MITCHELL CARSON,2,False
+Ant-Man,HOPE VAN DYNE,SAM WILSON,2,False
+Ant-Man,DALE,LUIS,1,False
+Ant-Man,DARREN CROSS,MAGGIE LANG,1,False
+Ant-Man,HANK PYM,KURT,1,False
+Ant-Man,DARREN CROSS,KURT,1,False
+Ant-Man,MITCHELL CARSON,SCOTT LANG,1,False
+Ant-Man,HOPE VAN DYNE,MITCHELL CARSON,1,False
+Ant-Man,DAVE,HOPE VAN DYNE,1,False
+Ant-Man,DARREN CROSS,LUIS,1,False
+Avengers: Age of Ultron,STEVE ROGERS,TONY STARK,75,True
+Avengers: Age of Ultron,BRUCE BANNER,TONY STARK,57,True
+Avengers: Age of Ultron,BRUCE BANNER,NATASHA ROMANOFF,52,False
+Avengers: Age of Ultron,THOR,TONY STARK,33,True
+Avengers: Age of Ultron,NATASHA ROMANOFF,STEVE ROGERS,29,False
+Avengers: Age of Ultron,TONY STARK,ULTRON,26,True
+Avengers: Age of Ultron,CLINT BARTON,TONY STARK,25,True
+Avengers: Age of Ultron,JARVIS,TONY STARK,23,True
+Avengers: Age of Ultron,CLINT BARTON,LAURA BARTON,23,False
+Avengers: Age of Ultron,CLINT BARTON,NATASHA ROMANOFF,22,False
+Avengers: Age of Ultron,NICK FURY,TONY STARK,22,True
+Avengers: Age of Ultron,STEVE ROGERS,THOR,21,False
+Avengers: Age of Ultron,BRUCE BANNER,STEVE ROGERS,21,False
+Avengers: Age of Ultron,CLINT BARTON,STEVE ROGERS,20,False
+Avengers: Age of Ultron,ULTRON,WANDA MAXIMOFF,20,False
+Avengers: Age of Ultron,JAMES RHODES,TONY STARK,18,True
+Avengers: Age of Ultron,MARIA HILL,STEVE ROGERS,17,False
+Avengers: Age of Ultron,JARVIS,ULTRON,17,False
+Avengers: Age of Ultron,STEVE ROGERS,ULTRON,17,False
+Avengers: Age of Ultron,PIETRO MAXIMOFF,WANDA MAXIMOFF,17,False
+Avengers: Age of Ultron,FRIDAY,TONY STARK,15,True
+Avengers: Age of Ultron,STEVE ROGERS,WANDA MAXIMOFF,14,False
+Avengers: Age of Ultron,PIETRO MAXIMOFF,ULTRON,13,False
+Avengers: Age of Ultron,ULTRON,VISION,13,False
+Avengers: Age of Ultron,NATASHA ROMANOFF,TONY STARK,12,True
+Avengers: Age of Ultron,MARIA HILL,TONY STARK,12,True
+Avengers: Age of Ultron,DR. HELEN CHO,ULTRON,12,False
+Avengers: Age of Ultron,NATASHA ROMANOFF,NICK FURY,12,False
+Avengers: Age of Ultron,THOR,ULTRON,11,False
+Avengers: Age of Ultron,NICK FURY,STEVE ROGERS,9,False
+Avengers: Age of Ultron,PIETRO MAXIMOFF,STEVE ROGERS,8,False
+Avengers: Age of Ultron,BRUCE BANNER,CLINT BARTON,8,False
+Avengers: Age of Ultron,ULTRON,ULYSSES KLAUE,8,False
+Avengers: Age of Ultron,BARON WOLFGANG VON STRUCKER,STEVE ROGERS,7,False
+Avengers: Age of Ultron,JAMES RHODES,THOR,7,False
+Avengers: Age of Ultron,JAMES RHODES,MARIA HILL,7,False
+Avengers: Age of Ultron,BRUCE BANNER,ULTRON,7,False
+Avengers: Age of Ultron,STEVE ROGERS,VISION,7,False
+Avengers: Age of Ultron,CLINT BARTON,THOR,6,False
+Avengers: Age of Ultron,CLINT BARTON,ULTRON,6,False
+Avengers: Age of Ultron,ERIK SELVIG,THOR,6,False
+Avengers: Age of Ultron,DR. HELEN CHO,STEVE ROGERS,6,False
+Avengers: Age of Ultron,CLINT BARTON,WANDA MAXIMOFF,6,False
+Avengers: Age of Ultron,BRUCE BANNER,THOR,5,False
+Avengers: Age of Ultron,FRIDAY,ULTRON,5,False
+Avengers: Age of Ultron,NATASHA ROMANOFF,THOR,4,False
+Avengers: Age of Ultron,BRUCE BANNER,DR. HELEN CHO,4,False
+Avengers: Age of Ultron,DR. HELEN CHO,TONY STARK,4,True
+Avengers: Age of Ultron,LAURA BARTON,NATASHA ROMANOFF,4,False
+Avengers: Age of Ultron,THOR,VISION,4,False
+Avengers: Age of Ultron,BRUCE BANNER,JARVIS,3,False
+Avengers: Age of Ultron,CLINT BARTON,MARIA HILL,3,False
+Avengers: Age of Ultron,NATASHA ROMANOFF,ULTRON,3,False
+Avengers: Age of Ultron,PIETRO MAXIMOFF,TONY STARK,3,True
+Avengers: Age of Ultron,DR. HELEN CHO,WANDA MAXIMOFF,3,False
+Avengers: Age of Ultron,BRUCE BANNER,WANDA MAXIMOFF,3,False
+Avengers: Age of Ultron,TONY STARK,WANDA MAXIMOFF,3,True
+Avengers: Age of Ultron,BRUCE BANNER,VISION,3,False
+Avengers: Age of Ultron,VISION,WANDA MAXIMOFF,3,False
+Avengers: Age of Ultron,CLINT BARTON,VISION,3,False
+Avengers: Age of Ultron,TONY STARK,VISION,3,True
+Avengers: Age of Ultron,FRIDAY,NATASHA ROMANOFF,3,False
+Avengers: Age of Ultron,MARIA HILL,NICK FURY,3,False
+Avengers: Age of Ultron,NATASHA ROMANOFF,PIETRO MAXIMOFF,2,False
+Avengers: Age of Ultron,DR. HELEN CHO,NATASHA ROMANOFF,2,False
+Avengers: Age of Ultron,CLINT BARTON,DR. HELEN CHO,2,False
+Avengers: Age of Ultron,CLINT BARTON,JAMES RHODES,2,False
+Avengers: Age of Ultron,JAMES RHODES,NATASHA ROMANOFF,2,False
+Avengers: Age of Ultron,ULYSSES KLAUE,WANDA MAXIMOFF,2,False
+Avengers: Age of Ultron,LAURA BARTON,TONY STARK,2,True
+Avengers: Age of Ultron,ERIK SELVIG,NICK FURY,2,False
+Avengers: Age of Ultron,CLINT BARTON,NICK FURY,2,False
+Avengers: Age of Ultron,BRUCE BANNER,NICK FURY,2,False
+Avengers: Age of Ultron,FRIDAY,STEVE ROGERS,2,False
+Avengers: Age of Ultron,CLINT BARTON,PIETRO MAXIMOFF,2,False
+Avengers: Age of Ultron,JARVIS,STEVE ROGERS,1,False
+Avengers: Age of Ultron,JARVIS,THOR,1,False
+Avengers: Age of Ultron,BARON WOLFGANG VON STRUCKER,JARVIS,1,False
+Avengers: Age of Ultron,JARVIS,NATASHA ROMANOFF,1,False
+Avengers: Age of Ultron,JAMES RHODES,JARVIS,1,False
+Avengers: Age of Ultron,MARIA HILL,THOR,1,False
+Avengers: Age of Ultron,MARIA HILL,NATASHA ROMANOFF,1,False
+Avengers: Age of Ultron,DR. HELEN CHO,THOR,1,False
+Avengers: Age of Ultron,MARIA HILL,ULTRON,1,False
+Avengers: Age of Ultron,STEVE ROGERS,ULYSSES KLAUE,1,False
+Avengers: Age of Ultron,LAURA BARTON,ULTRON,1,False
+Avengers: Age of Ultron,LAURA BARTON,STEVE ROGERS,1,False
+Avengers: Age of Ultron,CLINT BARTON,ERIK SELVIG,1,False
+Avengers: Age of Ultron,ERIK SELVIG,TONY STARK,1,True
+Avengers: Age of Ultron,ERIK SELVIG,ULTRON,1,False
+Avengers: Age of Ultron,JAMES RHODES,STEVE ROGERS,1,False
+Avengers: Age of Ultron,FRIDAY,WANDA MAXIMOFF,1,False
+Avengers: Age of Ultron,NATASHA ROMANOFF,VISION,1,False
+Avengers: Age of Ultron,LAURA BARTON,VISION,1,False
+Captain America: Civil War,PETER PARKER,TONY STARK,102,True
+Captain America: Civil War,STEVE ROGERS,TONY STARK,73,True
+Captain America: Civil War,BUCKY BARNES,STEVE ROGERS,40,False
+Captain America: Civil War,SAM WILSON,STEVE ROGERS,38,False
+Captain America: Civil War,VISION,WANDA MAXIMOFF,33,False
+Captain America: Civil War,NATASHA ROMANOFF,STEVE ROGERS,30,False
+Captain America: Civil War,SHARON CARTER,STEVE ROGERS,30,False
+Captain America: Civil War,NATASHA ROMANOFF,TONY STARK,26,True
+Captain America: Civil War,FRIDAY,TONY STARK,25,True
+Captain America: Civil War,NATASHA ROMANOFF,T'CHALLA,20,False
+Captain America: Civil War,STEVE ROGERS,WANDA MAXIMOFF,19,False
+Captain America: Civil War,CLINT BARTON,TONY STARK,18,True
+Captain America: Civil War,NATASHA ROMANOFF,SAM WILSON,15,False
+Captain America: Civil War,BUCKY BARNES,HELMUT ZEMO,15,False
+Captain America: Civil War,BUCKY BARNES,SAM WILSON,15,False
+Captain America: Civil War,SECRETARY ROSS,TONY STARK,15,True
+Captain America: Civil War,JAMES RHODES,TONY STARK,15,True
+Captain America: Civil War,MAY PARKER,PETER PARKER,14,False
+Captain America: Civil War,SAM WILSON,TONY STARK,12,True
+Captain America: Civil War,HELMUT ZEMO,VASILY KARPOV,11,False
+Captain America: Civil War,GERMAN INNKEEPER,HELMUT ZEMO,10,False
+Captain America: Civil War,HELMUT ZEMO,STEVE ROGERS,10,False
+Captain America: Civil War,BROCK RUMLOW,STEVE ROGERS,9,False
+Captain America: Civil War,SCOTT LANG,TONY STARK,9,True
+Captain America: Civil War,T'CHAKA,T'CHALLA,8,False
+Captain America: Civil War,SCOTT LANG,STEVE ROGERS,8,False
+Captain America: Civil War,STEVE ROGERS,VISION,7,False
+Captain America: Civil War,STEVE ROGERS,T'CHALLA,7,False
+Captain America: Civil War,CLINT BARTON,VISION,7,False
+Captain America: Civil War,CLINT BARTON,WANDA MAXIMOFF,7,False
+Captain America: Civil War,PETER PARKER,STEVE ROGERS,7,False
+Captain America: Civil War,HOWARD STARK,YOUNG TONY STARK,6,False
+Captain America: Civil War,NATASHA ROMANOFF,SECRETARY ROSS,6,False
+Captain America: Civil War,CLINT BARTON,STEVE ROGERS,6,False
+Captain America: Civil War,CLINT BARTON,SCOTT LANG,6,False
+Captain America: Civil War,SAM WILSON,SCOTT LANG,6,False
+Captain America: Civil War,JAMES RHODES,SCOTT LANG,6,False
+Captain America: Civil War,PETER PARKER,SAM WILSON,6,False
+Captain America: Civil War,HELMUT ZEMO,T'CHALLA,6,False
+Captain America: Civil War,HOWARD STARK,MARIA STARK,5,False
+Captain America: Civil War,SECRETARY ROSS,STEVE ROGERS,5,False
+Captain America: Civil War,JAMES RHODES,SAM WILSON,5,False
+Captain America: Civil War,SAM WILSON,VISION,5,False
+Captain America: Civil War,JAMES RHODES,STEVE ROGERS,5,False
+Captain America: Civil War,MAY PARKER,TONY STARK,5,True
+Captain America: Civil War,JAMES RHODES,PETER PARKER,5,False
+Captain America: Civil War,HELMUT ZEMO,TONY STARK,5,True
+Captain America: Civil War,NATASHA ROMANOFF,T'CHAKA,4,False
+Captain America: Civil War,SAM WILSON,SHARON CARTER,4,False
+Captain America: Civil War,NATASHA ROMANOFF,PETER PARKER,4,False
+Captain America: Civil War,TONY STARK,VISION,4,True
+Captain America: Civil War,NATASHA ROMANOFF,WANDA MAXIMOFF,3,False
+Captain America: Civil War,BROCK RUMLOW,SAM WILSON,3,False
+Captain America: Civil War,MARIA STARK,YOUNG TONY STARK,3,False
+Captain America: Civil War,JAMES RHODES,VISION,3,False
+Captain America: Civil War,TONY STARK,WANDA MAXIMOFF,3,True
+Captain America: Civil War,NATASHA ROMANOFF,SHARON CARTER,3,False
+Captain America: Civil War,HELMUT ZEMO,SHARON CARTER,3,False
+Captain America: Civil War,EVERETT ROSS,SAM WILSON,3,False
+Captain America: Civil War,BUCKY BARNES,SCOTT LANG,3,False
+Captain America: Civil War,PETER PARKER,T'CHALLA,3,False
+Captain America: Civil War,CLINT BARTON,SAM WILSON,3,False
+Captain America: Civil War,BUCKY BARNES,TONY STARK,3,True
+Captain America: Civil War,BUCKY BARNES,VASILY KARPOV,2,False
+Captain America: Civil War,STEVE ROGERS,VASILY KARPOV,2,False
+Captain America: Civil War,SAM WILSON,WANDA MAXIMOFF,2,False
+Captain America: Civil War,MARIA STARK,STEVE ROGERS,2,False
+Captain America: Civil War,JAMES RHODES,SECRETARY ROSS,2,False
+Captain America: Civil War,JAMES RHODES,NATASHA ROMANOFF,2,False
+Captain America: Civil War,NATASHA ROMANOFF,VISION,2,False
+Captain America: Civil War,EVERETT ROSS,STEVE ROGERS,2,False
+Captain America: Civil War,EVERETT ROSS,TONY STARK,2,True
+Captain America: Civil War,SHARON CARTER,TONY STARK,2,True
+Captain America: Civil War,BUCKY BARNES,SHARON CARTER,2,False
+Captain America: Civil War,JAMES RHODES,T'CHALLA,2,False
+Captain America: Civil War,NATASHA ROMANOFF,SCOTT LANG,2,False
+Captain America: Civil War,PETER PARKER,SCOTT LANG,2,False
+Captain America: Civil War,FRIDAY,STEVE ROGERS,2,False
+Captain America: Civil War,BROCK RUMLOW,NATASHA ROMANOFF,1,False
+Captain America: Civil War,TONY STARK,YOUNG TONY STARK,1,True
+Captain America: Civil War,SECRETARY ROSS,VISION,1,False
+Captain America: Civil War,HELMUT ZEMO,SECRETARY ROSS,1,False
+Captain America: Civil War,JAMES RHODES,VASILY KARPOV,1,False
+Captain America: Civil War,SHARON CARTER,T'CHALLA,1,False
+Captain America: Civil War,EVERETT ROSS,SHARON CARTER,1,False
+Captain America: Civil War,EVERETT ROSS,T'CHALLA,1,False
+Captain America: Civil War,EVERETT ROSS,NATASHA ROMANOFF,1,False
+Captain America: Civil War,SAM WILSON,SECRETARY ROSS,1,False
+Captain America: Civil War,PETER PARKER,WANDA MAXIMOFF,1,False
+Captain America: Civil War,BUCKY BARNES,CLINT BARTON,1,False
+Captain America: Civil War,SCOTT LANG,T'CHALLA,1,False
+Captain America: Civil War,BUCKY BARNES,NATASHA ROMANOFF,1,False
+Captain America: Civil War,CLINT BARTON,FRIDAY,1,False
+Captain America: Civil War,BUCKY BARNES,PETER PARKER,1,False
+Captain America: Civil War,CLINT BARTON,NATASHA ROMANOFF,1,False
+Captain America: Civil War,BUCKY BARNES,WANDA MAXIMOFF,1,False
+Captain America: Civil War,BUCKY BARNES,T'CHALLA,1,False
+Captain America: Civil War,FRIDAY,SCOTT LANG,1,False
+Captain America: Civil War,CLINT BARTON,T'CHALLA,1,False
+Captain America: Civil War,FRIDAY,SAM WILSON,1,False
+Captain America: Civil War,GERMAN INNKEEPER,SAM WILSON,1,False
+Captain America: Civil War,BUCKY BARNES,GERMAN INNKEEPER,1,False
+Captain America: Civil War,CLINT BARTON,SECRETARY ROSS,1,False
+Captain America: Civil War,HOWARD STARK,TONY STARK,1,True
+Captain America: Civil War,FRIDAY,T'CHALLA,1,False
+Captain America: Civil War,EVERETT ROSS,HELMUT ZEMO,1,False
+Captain America: Civil War,MAY PARKER,T'CHALLA,1,False
+Guardians of the Galaxy Vol. 2,GAMORA,PETER QUILL,98,False
+Guardians of the Galaxy Vol. 2,EGO,PETER QUILL,75,False
+Guardians of the Galaxy Vol. 2,PETER QUILL,ROCKET,72,False
+Guardians of the Galaxy Vol. 2,ROCKET,YONDU,65,False
+Guardians of the Galaxy Vol. 2,DRAX,PETER QUILL,49,False
+Guardians of the Galaxy Vol. 2,DRAX,MANTIS,43,False
+Guardians of the Galaxy Vol. 2,GAMORA,NEBULA,35,False
+Guardians of the Galaxy Vol. 2,PETER QUILL,YONDU,28,False
+Guardians of the Galaxy Vol. 2,DRAX,ROCKET,26,False
+Guardians of the Galaxy Vol. 2,GROOT,ROCKET,24,False
+Guardians of the Galaxy Vol. 2,DRAX,GAMORA,22,False
+Guardians of the Galaxy Vol. 2,GAMORA,MANTIS,21,False
+Guardians of the Galaxy Vol. 2,MANTIS,PETER QUILL,20,False
+Guardians of the Galaxy Vol. 2,GAMORA,ROCKET,18,False
+Guardians of the Galaxy Vol. 2,ROCKET,TASERFACE,14,False
+Guardians of the Galaxy Vol. 2,AYESHA,PETER QUILL,12,False
+Guardians of the Galaxy Vol. 2,STAKAR,YONDU,11,False
+Guardians of the Galaxy Vol. 2,EGO,GAMORA,9,False
+Guardians of the Galaxy Vol. 2,EGO,MEREDITH QUILL,8,False
+Guardians of the Galaxy Vol. 2,NEBULA,ROCKET,8,False
+Guardians of the Galaxy Vol. 2,DRAX,EGO,8,False
+Guardians of the Galaxy Vol. 2,KRAGLIN,YONDU,7,False
+Guardians of the Galaxy Vol. 2,KRAGLIN,NEBULA,7,False
+Guardians of the Galaxy Vol. 2,DRAX,NEBULA,6,False
+Guardians of the Galaxy Vol. 2,KRAGLIN,TASERFACE,6,False
+Guardians of the Galaxy Vol. 2,NEBULA,PETER QUILL,5,False
+Guardians of the Galaxy Vol. 2,TASERFACE,YONDU,5,False
+Guardians of the Galaxy Vol. 2,AYESHA,GAMORA,4,False
+Guardians of the Galaxy Vol. 2,NEBULA,YONDU,4,False
+Guardians of the Galaxy Vol. 2,KRAGLIN,PETER QUILL,4,False
+Guardians of the Galaxy Vol. 2,EGO,MANTIS,4,False
+Guardians of the Galaxy Vol. 2,EGO,NEBULA,3,False
+Guardians of the Galaxy Vol. 2,KRAGLIN,ROCKET,3,False
+Guardians of the Galaxy Vol. 2,EGO,YONDU,3,False
+Guardians of the Galaxy Vol. 2,GROOT,PETER QUILL,3,False
+Guardians of the Galaxy Vol. 2,AYESHA,ROCKET,2,False
+Guardians of the Galaxy Vol. 2,NEBULA,TASERFACE,2,False
+Guardians of the Galaxy Vol. 2,GROOT,YONDU,2,False
+Guardians of the Galaxy Vol. 2,MANTIS,ROCKET,2,False
+Guardians of the Galaxy Vol. 2,AYESHA,DRAX,2,False
+Guardians of the Galaxy Vol. 2,AYESHA,YONDU,2,False
+Guardians of the Galaxy Vol. 2,MEREDITH QUILL,PETER QUILL,1,False
+Guardians of the Galaxy Vol. 2,STAKAR,TASERFACE,1,False
+Guardians of the Galaxy Vol. 2,AYESHA,EGO,1,False
+Guardians of the Galaxy Vol. 2,MANTIS,TASERFACE,1,False
+Guardians of the Galaxy Vol. 2,MANTIS,NEBULA,1,False
+Guardians of the Galaxy Vol. 2,DRAX,YONDU,1,False
+Guardians of the Galaxy Vol. 2,GAMORA,GROOT,1,False
+Guardians of the Galaxy Vol. 2,AYESHA,KRAGLIN,1,False
+Guardians of the Galaxy Vol. 2,GAMORA,YONDU,1,False
+Guardians of the Galaxy Vol. 2,GAMORA,KRAGLIN,1,False
+Guardians of the Galaxy Vol. 2,DRAX,STAKAR,1,False
+Spider-Man: Homecoming,NED LEEDS,PETER PARKER,207,False
+Spider-Man: Homecoming,KAREN,PETER PARKER,116,False
+Spider-Man: Homecoming,PETER PARKER,TONY STARK,104,True
+Spider-Man: Homecoming,HAPPY HOGAN,PETER PARKER,69,False
+Spider-Man: Homecoming,LIZ TOOMES,PETER PARKER,63,False
+Spider-Man: Homecoming,ADRIAN TOOMES,PETER PARKER,57,False
+Spider-Man: Homecoming,MAY PARKER,PETER PARKER,45,False
+Spider-Man: Homecoming,ADRIAN TOOMES,PHINEAS MASON,40,False
+Spider-Man: Homecoming,AARON DAVIS,PETER PARKER,38,False
+Spider-Man: Homecoming,HAPPY HOGAN,TONY STARK,32,True
+Spider-Man: Homecoming,ADRIAN TOOMES,LIZ TOOMES,28,False
+Spider-Man: Homecoming,HERMAN SCHULTZ,PETER PARKER,21,False
+Spider-Man: Homecoming,ADRIAN TOOMES,JACKSON BRICE,18,False
+Spider-Man: Homecoming,FLASH THOMPSON,PETER PARKER,16,False
+Spider-Man: Homecoming,MR. DELMAR,PETER PARKER,16,False
+Spider-Man: Homecoming,PETER PARKER,PHINEAS MASON,16,False
+Spider-Man: Homecoming,ADRIAN TOOMES,DORIS TOOMES,13,False
+Spider-Man: Homecoming,ADRIAN TOOMES,HERMAN SCHULTZ,11,False
+Spider-Man: Homecoming,HERMAN SCHULTZ,PHINEAS MASON,10,False
+Spider-Man: Homecoming,MAY PARKER,NED LEEDS,10,False
+Spider-Man: Homecoming,PEPPER POTTS,TONY STARK,10,True
+Spider-Man: Homecoming,"MICHELLE ""MJ"" JONES",NED LEEDS,8,False
+Spider-Man: Homecoming,MAN,PETER PARKER,8,False
+Spider-Man: Homecoming,HAPPY HOGAN,NED LEEDS,7,False
+Spider-Man: Homecoming,"MICHELLE ""MJ"" JONES",PETER PARKER,6,False
+Spider-Man: Homecoming,ABRAHAM BROWN,LIZ TOOMES,6,False
+Spider-Man: Homecoming,LIZ TOOMES,MR. HARRINGTON,6,False
+Spider-Man: Homecoming,MAY PARKER,NEWS ANCHOR,6,False
+Spider-Man: Homecoming,LIZ TOOMES,NED LEEDS,6,False
+Spider-Man: Homecoming,HERMAN SCHULTZ,JACKSON BRICE,6,False
+Spider-Man: Homecoming,CHARLES MURPHY,LIZ TOOMES,5,False
+Spider-Man: Homecoming,MR. HARRINGTON,PETER PARKER,5,False
+Spider-Man: Homecoming,FLASH THOMPSON,NED LEEDS,5,False
+Spider-Man: Homecoming,AARON DAVIS,JACKSON BRICE,5,False
+Spider-Man: Homecoming,DORIS TOOMES,LIZ TOOMES,5,False
+Spider-Man: Homecoming,DORIS TOOMES,PETER PARKER,5,False
+Spider-Man: Homecoming,BETTY BRANT,JASON IONELLO,4,False
+Spider-Man: Homecoming,LIZ TOOMES,"MICHELLE ""MJ"" JONES",4,False
+Spider-Man: Homecoming,FLASH THOMPSON,LIZ TOOMES,4,False
+Spider-Man: Homecoming,ABRAHAM BROWN,FLASH THOMPSON,4,False
+Spider-Man: Homecoming,PETER PARKER,STEVE ROGERS,4,False
+Spider-Man: Homecoming,BETTY BRANT,CHARLES MURPHY,4,False
+Spider-Man: Homecoming,BETTY BRANT,LIZ TOOMES,4,False
+Spider-Man: Homecoming,FLASH THOMPSON,MR. HARRINGTON,4,False
+Spider-Man: Homecoming,"MICHELLE ""MJ"" JONES",MR. HARRINGTON,4,False
+Spider-Man: Homecoming,ABRAHAM BROWN,PETER PARKER,3,False
+Spider-Man: Homecoming,HAPPY HOGAN,PEPPER POTTS,3,False
+Spider-Man: Homecoming,HERMAN SCHULTZ,NEWS ANCHOR,2,False
+Spider-Man: Homecoming,ABRAHAM BROWN,CHARLES MURPHY,2,False
+Spider-Man: Homecoming,CINDY MOON,FLASH THOMPSON,2,False
+Spider-Man: Homecoming,NED LEEDS,STEVE ROGERS,2,False
+Spider-Man: Homecoming,CHARLES MURPHY,FLASH THOMPSON,2,False
+Spider-Man: Homecoming,HAPPY HOGAN,LIZ TOOMES,2,False
+Spider-Man: Homecoming,CHARLES MURPHY,MR. HARRINGTON,2,False
+Spider-Man: Homecoming,CINDY MOON,PETER PARKER,2,False
+Spider-Man: Homecoming,KAREN,LIZ TOOMES,2,False
+Spider-Man: Homecoming,ADRIAN TOOMES,KAREN,2,False
+Spider-Man: Homecoming,ADRIAN TOOMES,TONY STARK,2,True
+Spider-Man: Homecoming,ADRIAN TOOMES,HAPPY HOGAN,2,False
+Spider-Man: Homecoming,ADRIAN TOOMES,NEWS ANCHOR,1,False
+Spider-Man: Homecoming,NEWS ANCHOR,PHINEAS MASON,1,False
+Spider-Man: Homecoming,JACKSON BRICE,PHINEAS MASON,1,False
+Spider-Man: Homecoming,BETTY BRANT,FLASH THOMPSON,1,False
+Spider-Man: Homecoming,ABRAHAM BROWN,CINDY MOON,1,False
+Spider-Man: Homecoming,ABRAHAM BROWN,MR. HARRINGTON,1,False
+Spider-Man: Homecoming,HAPPY HOGAN,MR. DELMAR,1,False
+Spider-Man: Homecoming,HAPPY HOGAN,MAY PARKER,1,False
+Spider-Man: Homecoming,JACKSON BRICE,PETER PARKER,1,False
+Spider-Man: Homecoming,AARON DAVIS,HERMAN SCHULTZ,1,False
+Spider-Man: Homecoming,HERMAN SCHULTZ,NED LEEDS,1,False
+Spider-Man: Homecoming,ABRAHAM BROWN,"MICHELLE ""MJ"" JONES",1,False
+Spider-Man: Homecoming,CINDY MOON,LIZ TOOMES,1,False
+Spider-Man: Homecoming,CHARLES MURPHY,CINDY MOON,1,False
+Spider-Man: Homecoming,KAREN,PHINEAS MASON,1,False
+Spider-Man: Homecoming,HERMAN SCHULTZ,KAREN,1,False
+Spider-Man: Homecoming,KAREN,NED LEEDS,1,False
+Spider-Man: Homecoming,MR. HARRINGTON,NED LEEDS,1,False
+Spider-Man: Homecoming,CHARLES MURPHY,PETER PARKER,1,False
+Spider-Man: Homecoming,ABRAHAM BROWN,KAREN,1,False
+Spider-Man: Homecoming,CHARLES MURPHY,KAREN,1,False
+Spider-Man: Homecoming,KAREN,MR. HARRINGTON,1,False
+Spider-Man: Homecoming,FLASH THOMPSON,PHINEAS MASON,1,False
+Spider-Man: Homecoming,LIZ TOOMES,NEWS ANCHOR,1,False
+Spider-Man: Homecoming,DORIS TOOMES,MAY PARKER,1,False
+Spider-Man: Homecoming,ABRAHAM BROWN,JASON IONELLO,1,False
+Spider-Man: Homecoming,JASON IONELLO,MR. HARRINGTON,1,False
+Spider-Man: Homecoming,JASON IONELLO,NED LEEDS,1,False
+Spider-Man: Homecoming,"MICHELLE ""MJ"" JONES",STEVE ROGERS,1,False
+Spider-Man: Homecoming,KAREN,TONY STARK,1,True
+Spider-Man: Homecoming,MAN,TONY STARK,1,True
+Spider-Man: Homecoming,ADRIAN TOOMES,MAY PARKER,1,False
+Spider-Man: Homecoming,BETTY BRANT,PETER PARKER,1,False
+Spider-Man: Homecoming,PEPPER POTTS,PETER PARKER,1,False
+Thor: Ragnarok,BRUCE BANNER,THOR,97,False
+Thor: Ragnarok,LOKI,THOR,96,False
+Thor: Ragnarok,THOR,VALKYRIE,87,False
+Thor: Ragnarok,HULK,THOR,73,False
+Thor: Ragnarok,ODIN,THOR,44,False
+Thor: Ragnarok,GRANDMASTER,THOR,34,False
+Thor: Ragnarok,KORG,THOR,34,False
+Thor: Ragnarok,STEPHEN STRANGE,THOR,32,False
+Thor: Ragnarok,SURTUR,THOR,22,False
+Thor: Ragnarok,ACTOR LOKI,ACTOR THOR,20,False
+Thor: Ragnarok,HELA,THOR,19,False
+Thor: Ragnarok,GRANDMASTER,TOPAZ,19,False
+Thor: Ragnarok,BRUCE BANNER,VALKYRIE,19,False
+Thor: Ragnarok,LOKI,VALKYRIE,17,False
+Thor: Ragnarok,HEIMDALL,THOR,15,False
+Thor: Ragnarok,QUINJET,THOR,15,False
+Thor: Ragnarok,SKURGE,THOR,12,False
+Thor: Ragnarok,HELA,SKURGE,12,False
+Thor: Ragnarok,HELA,LOKI,8,False
+Thor: Ragnarok,GRANDMASTER,LOKI,8,False
+Thor: Ragnarok,KORG,LOKI,6,False
+Thor: Ragnarok,KORG,VALKYRIE,6,False
+Thor: Ragnarok,GRANDMASTER,VALKYRIE,5,False
+Thor: Ragnarok,LOKI,STEPHEN STRANGE,4,False
+Thor: Ragnarok,HEIMDALL,HELA,4,False
+Thor: Ragnarok,HULK,VALKYRIE,4,False
+Thor: Ragnarok,BRUCE BANNER,GRANDMASTER,4,False
+Thor: Ragnarok,LOKI,SKURGE,3,False
+Thor: Ragnarok,HELA,KORG,3,False
+Thor: Ragnarok,BRUCE BANNER,LOKI,3,False
+Thor: Ragnarok,HEIMDALL,LOKI,3,False
+Thor: Ragnarok,ACTOR THOR,ODIN,2,False
+Thor: Ragnarok,HELA,VALKYRIE,2,False
+Thor: Ragnarok,BRUCE BANNER,QUINJET,2,False
+Thor: Ragnarok,HEIMDALL,VALKYRIE,2,False
+Thor: Ragnarok,HELA,ODIN,2,False
+Thor: Ragnarok,ACTOR LOKI,THOR,1,False
+Thor: Ragnarok,LOKI,ODIN,1,False
+Thor: Ragnarok,TOPAZ,VALKYRIE,1,False
+Thor: Ragnarok,HEIMDALL,HULK,1,False
+Thor: Ragnarok,HULK,QUINJET,1,False
+Thor: Ragnarok,GRANDMASTER,KORG,1,False
+Thor: Ragnarok,SKURGE,VALKYRIE,1,False
+Thor: Ragnarok,HEIMDALL,SKURGE,1,False
+Thor: Ragnarok,BRUCE BANNER,HELA,1,False
+Thor: Ragnarok,HELA,SURTUR,1,False
+Thor: Ragnarok,SURTUR,VALKYRIE,1,False
+Thor: Ragnarok,HULK,SURTUR,1,False
+Thor: Ragnarok,KORG,SURTUR,1,False
+Avengers: Infinity War,ROCKET,THOR,54,False
+Avengers: Infinity War,STEPHEN STRANGE,TONY STARK,52,True
+Avengers: Infinity War,PETER PARKER,TONY STARK,45,True
+Avengers: Infinity War,PEPPER POTTS,TONY STARK,41,True
+Avengers: Infinity War,VISION,WANDA MAXIMOFF,39,False
+Avengers: Infinity War,BRUCE BANNER,TONY STARK,38,True
+Avengers: Infinity War,GAMORA,THANOS,35,False
+Avengers: Infinity War,GAMORA,PETER QUILL,28,False
+Avengers: Infinity War,DRAX,PETER QUILL,28,False
+Avengers: Infinity War,PETER QUILL,THOR,25,False
+Avengers: Infinity War,EITRI,THOR,23,False
+Avengers: Infinity War,PETER QUILL,TONY STARK,20,True
+Avengers: Infinity War,STEPHEN STRANGE,THANOS,20,False
+Avengers: Infinity War,RED SKULL,THANOS,15,False
+Avengers: Infinity War,PETER QUILL,ROCKET,14,False
+Avengers: Infinity War,STEPHEN STRANGE,WONG,12,False
+Avengers: Infinity War,MANTIS,PETER QUILL,12,False
+Avengers: Infinity War,GAMORA,THOR,12,False
+Avengers: Infinity War,PETER QUILL,THANOS,12,False
+Avengers: Infinity War,MARIA HILL,NICK FURY,12,False
+Avengers: Infinity War,EBONY MAW,TONY STARK,10,True
+Avengers: Infinity War,JAMES RHODES,SECRETARY ROSS,10,False
+Avengers: Infinity War,BRUCE BANNER,NATASHA ROMANOFF,10,False
+Avengers: Infinity War,OKOYE,T'CHALLA,10,False
+Avengers: Infinity War,THANOS,TONY STARK,10,True
+Avengers: Infinity War,THANOS,THOR,9,False
+Avengers: Infinity War,PETER PARKER,STEPHEN STRANGE,9,False
+Avengers: Infinity War,DRAX,MANTIS,8,False
+Avengers: Infinity War,COLLECTOR,THANOS,8,False
+Avengers: Infinity War,PETER PARKER,PETER QUILL,8,False
+Avengers: Infinity War,PETER QUILL,STEPHEN STRANGE,8,False
+Avengers: Infinity War,LOKI,THANOS,7,False
+Avengers: Infinity War,JAMES RHODES,STEVE ROGERS,7,False
+Avengers: Infinity War,DRAX,TONY STARK,7,True
+Avengers: Infinity War,STEVE ROGERS,VISION,6,False
+Avengers: Infinity War,EITRI,ROCKET,6,False
+Avengers: Infinity War,EBONY MAW,THANOS,5,False
+Avengers: Infinity War,BRUCE BANNER,WONG,5,False
+Avengers: Infinity War,EBONY MAW,STEPHEN STRANGE,5,False
+Avengers: Infinity War,BRUCE BANNER,STEVE ROGERS,5,False
+Avengers: Infinity War,GROOT,THOR,5,False
+Avengers: Infinity War,MANTIS,TONY STARK,5,True
+Avengers: Infinity War,BUCKY BARNES,STEVE ROGERS,5,False
+Avengers: Infinity War,FRIDAY,TONY STARK,4,True
+Avengers: Infinity War,GAMORA,ROCKET,4,False
+Avengers: Infinity War,MANTIS,THOR,4,False
+Avengers: Infinity War,DRAX,THOR,4,False
+Avengers: Infinity War,NATASHA ROMANOFF,PROXIMA MIDNIGHT,4,False
+Avengers: Infinity War,NATASHA ROMANOFF,STEVE ROGERS,4,False
+Avengers: Infinity War,JAMES RHODES,SAM WILSON,4,False
+Avengers: Infinity War,BRUCE BANNER,WANDA MAXIMOFF,4,False
+Avengers: Infinity War,BRUCE BANNER,JAMES RHODES,4,False
+Avengers: Infinity War,BUCKY BARNES,T'CHALLA,4,False
+Avengers: Infinity War,GAMORA,NEBULA,4,False
+Avengers: Infinity War,GROOT,ROCKET,4,False
+Avengers: Infinity War,OKOYE,SAM WILSON,4,False
+Avengers: Infinity War,BRUCE BANNER,SHURI,4,False
+Avengers: Infinity War,LOKI,THOR,3,False
+Avengers: Infinity War,BRUCE BANNER,STEPHEN STRANGE,3,False
+Avengers: Infinity War,TONY STARK,WONG,3,True
+Avengers: Infinity War,FRIDAY,PETER PARKER,3,False
+Avengers: Infinity War,DRAX,GAMORA,3,False
+Avengers: Infinity War,SAM WILSON,STEVE ROGERS,3,False
+Avengers: Infinity War,SECRETARY ROSS,STEVE ROGERS,3,False
+Avengers: Infinity War,GAMORA,RED SKULL,3,False
+Avengers: Infinity War,STEVE ROGERS,T'CHALLA,3,False
+Avengers: Infinity War,NEBULA,THANOS,3,False
+Avengers: Infinity War,THANOS,WANDA MAXIMOFF,3,False
+Avengers: Infinity War,STEPHEN STRANGE,THOR,2,False
+Avengers: Infinity War,BRUCE BANNER,PETER PARKER,2,False
+Avengers: Infinity War,FRIDAY,PEPPER POTTS,2,False
+Avengers: Infinity War,GROOT,PETER QUILL,2,False
+Avengers: Infinity War,MANTIS,ROCKET,2,False
+Avengers: Infinity War,THOR,WANDA MAXIMOFF,2,False
+Avengers: Infinity War,PROXIMA MIDNIGHT,WANDA MAXIMOFF,2,False
+Avengers: Infinity War,PROXIMA MIDNIGHT,SAM WILSON,2,False
+Avengers: Infinity War,COLLECTOR,PETER QUILL,2,False
+Avengers: Infinity War,DRAX,THANOS,2,False
+Avengers: Infinity War,NATASHA ROMANOFF,SECRETARY ROSS,2,False
+Avengers: Infinity War,BRUCE BANNER,SAM WILSON,2,False
+Avengers: Infinity War,NATASHA ROMANOFF,VISION,2,False
+Avengers: Infinity War,OKOYE,STEVE ROGERS,2,False
+Avengers: Infinity War,NEBULA,PETER PARKER,2,False
+Avengers: Infinity War,DRAX,PETER PARKER,2,False
+Avengers: Infinity War,JAMES RHODES,T'CHALLA,2,False
+Avengers: Infinity War,NATASHA ROMANOFF,T'CHALLA,2,False
+Avengers: Infinity War,SHURI,WANDA MAXIMOFF,2,False
+Avengers: Infinity War,SHURI,STEVE ROGERS,2,False
+Avengers: Infinity War,SHURI,T'CHALLA,2,False
+Avengers: Infinity War,PETER PARKER,THANOS,2,False
+Avengers: Infinity War,NEBULA,TONY STARK,2,True
+Avengers: Infinity War,NEBULA,PETER QUILL,2,False
+Avengers: Infinity War,BUCKY BARNES,ROCKET,2,False
+Avengers: Infinity War,STEVE ROGERS,THOR,2,False
+Avengers: Infinity War,EBONY MAW,LOKI,1,False
+Avengers: Infinity War,EBONY MAW,THOR,1,False
+Avengers: Infinity War,PROXIMA MIDNIGHT,THANOS,1,False
+Avengers: Infinity War,BRUCE BANNER,PEPPER POTTS,1,False
+Avengers: Infinity War,EBONY MAW,FRIDAY,1,False
+Avengers: Infinity War,BRUCE BANNER,PETER QUILL,1,False
+Avengers: Infinity War,DRAX,ROCKET,1,False
+Avengers: Infinity War,SAM WILSON,VISION,1,False
+Avengers: Infinity War,NATASHA ROMANOFF,WANDA MAXIMOFF,1,False
+Avengers: Infinity War,SAM WILSON,WANDA MAXIMOFF,1,False
+Avengers: Infinity War,SECRETARY ROSS,THANOS,1,False
+Avengers: Infinity War,JAMES RHODES,WANDA MAXIMOFF,1,False
+Avengers: Infinity War,BRUCE BANNER,VISION,1,False
+Avengers: Infinity War,EBONY MAW,T'CHALLA,1,False
+Avengers: Infinity War,EBONY MAW,PETER PARKER,1,False
+Avengers: Infinity War,GROOT,THANOS,1,False
+Avengers: Infinity War,NEBULA,THOR,1,False
+Avengers: Infinity War,MANTIS,STEPHEN STRANGE,1,False
+Avengers: Infinity War,ROCKET,STEPHEN STRANGE,1,False
+Avengers: Infinity War,MANTIS,PETER PARKER,1,False
+Avengers: Infinity War,GAMORA,STEVE ROGERS,1,False
+Avengers: Infinity War,BRUCE BANNER,OKOYE,1,False
+Avengers: Infinity War,BRUCE BANNER,T'CHALLA,1,False
+Avengers: Infinity War,BUCKY BARNES,SHURI,1,False
+Avengers: Infinity War,OKOYE,SHURI,1,False
+Avengers: Infinity War,BUCKY BARNES,SAM WILSON,1,False
+Avengers: Infinity War,BUCKY BARNES,JAMES RHODES,1,False
+Avengers: Infinity War,JAMES RHODES,VISION,1,False
+Avengers: Infinity War,STEVE ROGERS,WANDA MAXIMOFF,1,False
+Avengers: Infinity War,T'CHALLA,WANDA MAXIMOFF,1,False
+Avengers: Infinity War,ROCKET,T'CHALLA,1,False
+Avengers: Infinity War,NATASHA ROMANOFF,THOR,1,False
+Avengers: Infinity War,PROXIMA MIDNIGHT,STEVE ROGERS,1,False
+Avengers: Infinity War,PROXIMA MIDNIGHT,T'CHALLA,1,False
+Avengers: Infinity War,BUCKY BARNES,PROXIMA MIDNIGHT,1,False
+Avengers: Infinity War,BUCKY BARNES,NATASHA ROMANOFF,1,False
+Avengers: Infinity War,NATASHA ROMANOFF,OKOYE,1,False
+Avengers: Infinity War,T'CHALLA,THOR,1,False
+Avengers: Infinity War,BRUCE BANNER,EITRI,1,False
+Avengers: Infinity War,BRUCE BANNER,THOR,1,False
+Avengers: Infinity War,DRAX,NEBULA,1,False
+Avengers: Infinity War,PETER PARKER,ROCKET,1,False
+Avengers: Infinity War,ROCKET,STEVE ROGERS,1,False
+Avengers: Infinity War,GROOT,STEVE ROGERS,1,False
+Avengers: Infinity War,OKOYE,PROXIMA MIDNIGHT,1,False
+Avengers: Infinity War,BRUCE BANNER,PROXIMA MIDNIGHT,1,False
+Avengers: Infinity War,PETER PARKER,VISION,1,False
+Avengers: Infinity War,THANOS,VISION,1,False
+Avengers: Infinity War,GROOT,OKOYE,1,False
+Avengers: Infinity War,JAMES RHODES,ROCKET,1,False
+Avengers: Infinity War,JAMES RHODES,MANTIS,1,False
+Avengers: Infinity War,JAMES RHODES,NEBULA,1,False
+Avengers: Infinity War,NICK FURY,STEVE ROGERS,1,False
+Black Panther,SHURI,T'CHALLA,65,False
+Black Panther,NAKIA,OKOYE,40,False
+Black Panther,NAKIA,T'CHALLA,34,False
+Black Panther,EVERETT ROSS,SHURI,34,False
+Black Panther,N'JADAKA (KILLMONGER),T'CHALLA,26,False
+Black Panther,EVERETT ROSS,ULYSSES KLAUE,23,False
+Black Panther,T'CHALLA,ZURI,21,False
+Black Panther,EVERETT ROSS,T'CHALLA,21,False
+Black Panther,OKOYE,T'CHALLA,20,False
+Black Panther,MUSEUM DIRECTOR,N'JADAKA (KILLMONGER),15,False
+Black Panther,N'JADAKA (KILLMONGER),ULYSSES KLAUE,15,False
+Black Panther,M'BAKU,T'CHALLA,14,False
+Black Panther,T'CHAKA,T'CHALLA,14,False
+Black Panther,NAKIA,SHURI,14,False
+Black Panther,NAKIA,RAMONDA,13,False
+Black Panther,T'CHALLA,W'KABI,13,False
+Black Panther,EVERETT ROSS,NAKIA,13,False
+Black Panther,OKOYE,SHURI,10,False
+Black Panther,NAKIA,ULYSSES KLAUE,10,False
+Black Panther,N'JOBU,YOUNG ZURI,9,False
+Black Panther,N'JOBU,YOUNG T'CHAKA,8,False
+Black Panther,RAMONDA,T'CHALLA,8,False
+Black Panther,EVERETT ROSS,OKOYE,8,False
+Black Panther,OKOYE,W'KABI,7,False
+Black Panther,N'JADAKA (KILLMONGER),W'KABI,7,False
+Black Panther,N'JADAKA (KILLMONGER),SHURI,7,False
+Black Panther,EVERETT ROSS,GRIOT,7,False
+Black Panther,GRIOT,SHURI,6,False
+Black Panther,M'BAKU,NAKIA,6,False
+Black Panther,M'BAKU,SHURI,6,False
+Black Panther,OKOYE,ULYSSES KLAUE,5,False
+Black Panther,T'CHALLA,ULYSSES KLAUE,5,False
+Black Panther,MINING TRIBE ELDER,N'JADAKA (KILLMONGER),5,False
+Black Panther,N'JADAKA (KILLMONGER),RAMONDA,5,False
+Black Panther,SHURI,ULYSSES KLAUE,4,False
+Black Panther,N'JADAKA (KILLMONGER),OKOYE,4,False
+Black Panther,RAMONDA,SHURI,3,False
+Black Panther,M'BAKU,ZURI,3,False
+Black Panther,M'BAKU,RAMONDA,3,False
+Black Panther,N'JADAKA (KILLMONGER),NAKIA,3,False
+Black Panther,EVERETT ROSS,M'BAKU,3,False
+Black Panther,OKOYE,RAMONDA,2,False
+Black Panther,SHURI,ZURI,2,False
+Black Panther,RAMONDA,ZURI,2,False
+Black Panther,SHURI,W'KABI,2,False
+Black Panther,N'JOBU,ZURI,2,False
+Black Panther,T'CHALLA,YOUNG T'CHAKA,2,False
+Black Panther,YOUNG T'CHAKA,ZURI,2,False
+Black Panther,N'JADAKA (KILLMONGER),ZURI,2,False
+Black Panther,M'BAKU,W'KABI,2,False
+Black Panther,M'BAKU,OKOYE,2,False
+Black Panther,N'JOBU,SON,1,False
+Black Panther,MUSEUM DIRECTOR,RAMONDA,1,False
+Black Panther,MINING TRIBE ELDER,ZURI,1,False
+Black Panther,T'CHAKA,ZURI,1,False
+Black Panther,GRIOT,T'CHALLA,1,False
+Black Panther,W'KABI,ZURI,1,False
+Black Panther,EVERETT ROSS,W'KABI,1,False
+Black Panther,MINING TRIBE ELDER,T'CHALLA,1,False
+Black Panther,RAMONDA,W'KABI,1,False
+Black Panther,MINING TRIBE ELDER,W'KABI,1,False
+Black Panther,OKOYE,ZURI,1,False
+Black Panther,N'JADAKA (KILLMONGER),N'JOBU,1,False
+Black Panther,EVERETT ROSS,N'JADAKA (KILLMONGER),1,False
+Black Panther,NAKIA,T'CHAKA,1,False
+Black Panther,GRIOT,M'BAKU,1,False
+Avengers: Endgame,STEVE ROGERS,TONY STARK,66,True
+Avengers: Endgame,SCOTT LANG,TONY STARK,41,True
+Avengers: Endgame,HOWARD STARK,TONY STARK,39,True
+Avengers: Endgame,CLINT BARTON,NATASHA ROMANOFF,36,False
+Avengers: Endgame,FRIGGA,THOR,32,False
+Avengers: Endgame,ROCKET,THOR,31,False
+Avengers: Endgame,ANCIENT ONE,BRUCE BANNER,29,False
+Avengers: Endgame,NATASHA ROMANOFF,STEVE ROGERS,28,False
+Avengers: Endgame,BRUCE BANNER,STEVE ROGERS,26,False
+Avengers: Endgame,SCOTT LANG,STEVE ROGERS,25,False
+Avengers: Endgame,PEPPER POTTS,TONY STARK,22,True
+Avengers: Endgame,MORGAN STARK,TONY STARK,20,True
+Avengers: Endgame,BRUCE BANNER,SCOTT LANG,20,False
+Avengers: Endgame,BRUCE BANNER,TONY STARK,20,True
+Avengers: Endgame,JAMES RHODES,NEBULA,19,False
+Avengers: Endgame,SAM WILSON,STEVE ROGERS,19,False
+Avengers: Endgame,BRUCE BANNER,THOR,18,False
+Avengers: Endgame,BAD NEBULA,GAMORA,18,False
+Avengers: Endgame,BRUCE BANNER,NATASHA ROMANOFF,14,False
+Avengers: Endgame,BRUCE BANNER,ROCKET,14,False
+Avengers: Endgame,JAMES RHODES,NATASHA ROMANOFF,13,False
+Avengers: Endgame,A1 STEVE,STEVE ROGERS,12,False
+Avengers: Endgame,NATASHA ROMANOFF,SCOTT LANG,11,False
+Avengers: Endgame,BAD NEBULA,THANOS,11,False
+Avengers: Endgame,GAMORA,THANOS,11,False
+Avengers: Endgame,EBONY MAW,THANOS,11,False
+Avengers: Endgame,GAMORA,NEBULA,10,False
+Avengers: Endgame,THOR,TONY STARK,10,True
+Avengers: Endgame,BRUCE BANNER,THANOS,9,False
+Avengers: Endgame,NATASHA ROMANOFF,TONY STARK,9,True
+Avengers: Endgame,THOR,VALKYRIE,9,False
+Avengers: Endgame,ROCKET,TONY STARK,8,True
+Avengers: Endgame,BRUCE BANNER,VALKYRIE,8,False
+Avengers: Endgame,HANK PYM,STEVE ROGERS,8,False
+Avengers: Endgame,BRUCE BANNER,SAM WILSON,8,False
+Avengers: Endgame,CAROL DANVERS,JAMES RHODES,7,False
+Avengers: Endgame,CAROL DANVERS,STEVE ROGERS,7,False
+Avengers: Endgame,BRUCE BANNER,JAMES RHODES,7,False
+Avengers: Endgame,JAMES RHODES,ROCKET,7,False
+Avengers: Endgame,STEVE ROGERS,THOR,7,False
+Avengers: Endgame,FRIDAY,TONY STARK,7,True
+Avengers: Endgame,KORG,THOR,7,False
+Avengers: Endgame,BAD NEBULA,NEBULA,7,False
+Avengers: Endgame,CLINT BARTON,THOR,7,False
+Avengers: Endgame,CLINT BARTON,TONY STARK,6,True
+Avengers: Endgame,CAROL DANVERS,NATASHA ROMANOFF,6,False
+Avengers: Endgame,ROCKET,STEVE ROGERS,6,False
+Avengers: Endgame,ROCKET,SCOTT LANG,6,False
+Avengers: Endgame,JAMES RHODES,SCOTT LANG,6,False
+Avengers: Endgame,BRUCE BANNER,CLINT BARTON,6,False
+Avengers: Endgame,NATASHA ROMANOFF,RED SKULL,6,False
+Avengers: Endgame,NATASHA ROMANOFF,NEBULA,5,False
+Avengers: Endgame,CAROL DANVERS,ROCKET,5,False
+Avengers: Endgame,CLINT BARTON,SCOTT LANG,5,False
+Avengers: Endgame,PETER QUILL,THOR,5,False
+Avengers: Endgame,JAMES RHODES,TONY STARK,4,True
+Avengers: Endgame,NATASHA ROMANOFF,ROCKET,4,False
+Avengers: Endgame,NATASHA ROMANOFF,THANOS,4,False
+Avengers: Endgame,NEBULA,THANOS,4,False
+Avengers: Endgame,NEBULA,SCOTT LANG,4,False
+Avengers: Endgame,ROCKET,VALKYRIE,4,False
+Avengers: Endgame,JAMES RHODES,THOR,4,False
+Avengers: Endgame,FRIGGA,ROCKET,4,False
+Avengers: Endgame,A1 THOR,ALEXANDER PIERCE,4,False
+Avengers: Endgame,BAD NEBULA,CLINT BARTON,4,False
+Avengers: Endgame,CLINT BARTON,RED SKULL,4,False
+Avengers: Endgame,NEBULA,TONY STARK,3,True
+Avengers: Endgame,CAROL DANVERS,NEBULA,3,False
+Avengers: Endgame,NEBULA,ROCKET,3,False
+Avengers: Endgame,BRUCE BANNER,KORG,3,False
+Avengers: Endgame,CLINT BARTON,ROCKET,3,False
+Avengers: Endgame,CLINT BARTON,STEVE ROGERS,3,False
+Avengers: Endgame,STEVE ROGERS,THANOS,3,False
+Avengers: Endgame,JAMES RHODES,THANOS,3,False
+Avengers: Endgame,THANOS,TONY STARK,3,True
+Avengers: Endgame,PEPPER POTTS,PETER PARKER,3,False
+Avengers: Endgame,JAMES RHODES,STEVE ROGERS,2,False
+Avengers: Endgame,NEBULA,STEVE ROGERS,2,False
+Avengers: Endgame,BRUCE BANNER,CAROL DANVERS,2,False
+Avengers: Endgame,ROCKET,THANOS,2,False
+Avengers: Endgame,CLINT BARTON,NEBULA,2,False
+Avengers: Endgame,CLINT BARTON,JAMES RHODES,2,False
+Avengers: Endgame,GAMORA,JAMES RHODES,2,False
+Avengers: Endgame,A1 STEVE,TONY STARK,2,True
+Avengers: Endgame,ALEXANDER PIERCE,SCOTT LANG,2,False
+Avengers: Endgame,NEBULA,PETER QUILL,2,False
+Avengers: Endgame,SCOTT LANG,THANOS,2,False
+Avengers: Endgame,THANOS,THOR,2,False
+Avengers: Endgame,PETER PARKER,PETER QUILL,2,False
+Avengers: Endgame,CAROL DANVERS,PETER PARKER,2,False
+Avengers: Endgame,FRIDAY,PEPPER POTTS,2,False
+Avengers: Endgame,CAROL DANVERS,TONY STARK,1,True
+Avengers: Endgame,CAROL DANVERS,THOR,1,False
+Avengers: Endgame,CAROL DANVERS,THANOS,1,False
+Avengers: Endgame,PEPPER POTTS,SCOTT LANG,1,False
+Avengers: Endgame,BRUCE BANNER,NEBULA,1,False
+Avengers: Endgame,ALEXANDER PIERCE,TONY STARK,1,True
+Avengers: Endgame,A1 THOR,TONY STARK,1,True
+Avengers: Endgame,A1 THOR,SCOTT LANG,1,False
+Avengers: Endgame,ANCIENT ONE,STEVE ROGERS,1,False
+Avengers: Endgame,ANCIENT ONE,THANOS,1,False
+Avengers: Endgame,FRIGGA,THANOS,1,False
+Avengers: Endgame,FRIGGA,JAMES RHODES,1,False
+Avengers: Endgame,JAMES RHODES,PETER QUILL,1,False
+Avengers: Endgame,BAD NEBULA,EBONY MAW,1,False
+Avengers: Endgame,HANK PYM,HOWARD STARK,1,False
+Avengers: Endgame,HANK PYM,TONY STARK,1,True
+Avengers: Endgame,BAD NEBULA,HOWARD STARK,1,False
+Avengers: Endgame,SCOTT LANG,THOR,1,False
+Avengers: Endgame,BRUCE BANNER,GAMORA,1,False
+Avengers: Endgame,CLINT BARTON,GAMORA,1,False
+Avengers: Endgame,CLINT BARTON,FRIDAY,1,False
+Avengers: Endgame,FRIDAY,JAMES RHODES,1,False
+Avengers: Endgame,PETER PARKER,THOR,1,False
+Avengers: Endgame,GAMORA,PETER QUILL,1,False
+Avengers: Endgame,STEVE ROGERS,VALKYRIE,1,False
+Avengers: Endgame,TONY STARK,VALKYRIE,1,True
+Avengers: Endgame,EBONY MAW,TONY STARK,1,True
+Avengers: Endgame,PETER PARKER,THANOS,1,False
+Avengers: Endgame,PEPPER POTTS,THANOS,1,False
+Avengers: Endgame,PETER PARKER,STEVE ROGERS,1,False
+Avengers: Endgame,PEPPER POTTS,STEVE ROGERS,1,False
+Avengers: Endgame,PETER PARKER,ROCKET,1,False
+Avengers: Endgame,ROCKET,SAM WILSON,1,False
+Avengers: Endgame,SAM WILSON,TONY STARK,1,True
+Avengers: Endgame,CAROL DANVERS,SCOTT LANG,1,False
+Avengers: Endgame,PETER PARKER,SCOTT LANG,1,False
+Avengers: Endgame,PETER QUILL,TONY STARK,1,True
+Avengers: Endgame,PETER QUILL,ROCKET,1,False
+Avengers: Endgame,BRUCE BANNER,PETER QUILL,1,False
+Captain Marvel,CAROL DANVERS,NICK FURY,148,False
+Captain Marvel,CAROL DANVERS,YON-ROGG,83,False
+Captain Marvel,CAROL DANVERS,TALOS,49,False
+Captain Marvel,CAROL DANVERS,MARIA RAMBEAU,38,False
+Captain Marvel,CAROL DANVERS,WENDY LAWSON,31,False
+Captain Marvel,CAROL DANVERS,SUPREME INTELLIGENCE,23,False
+Captain Marvel,CAROL DANVERS,MONICA RAMBEAU,20,False
+Captain Marvel,MARIA RAMBEAU,TALOS,19,False
+Captain Marvel,NICK FURY,TALOS,17,False
+Captain Marvel,NICK FURY,PHIL COULSON,16,False
+Captain Marvel,DIRECTOR,NICK FURY,14,False
+Captain Marvel,MINN-ERVA,YON-ROGG,12,False
+Captain Marvel,MARIA RAMBEAU,NICK FURY,12,False
+Captain Marvel,BRON-CHAR,YON-ROGG,10,False
+Captain Marvel,MARIA RAMBEAU,MONICA RAMBEAU,10,False
+Captain Marvel,RONAN,YON-ROGG,9,False
+Captain Marvel,SKRULL SCIENTIST,TALOS,7,False
+Captain Marvel,MONICA RAMBEAU,NICK FURY,7,False
+Captain Marvel,CAROL DANVERS,KORATH,6,False
+Captain Marvel,CAROL DANVERS,TOM,6,False
+Captain Marvel,KORATH,YON-ROGG,4,False
+Captain Marvel,TALOS,WENDY LAWSON,4,False
+Captain Marvel,MARIA RAMBEAU,TOM,4,False
+Captain Marvel,ATT-LASS,KORATH,3,False
+Captain Marvel,BRON-CHAR,KORATH,3,False
+Captain Marvel,CAROL DANVERS,SKRULL SCIENTIST,3,False
+Captain Marvel,NICK FURY,YON-ROGG,3,False
+Captain Marvel,SUPREME INTELLIGENCE,YON-ROGG,2,False
+Captain Marvel,BRON-CHAR,MINN-ERVA,2,False
+Captain Marvel,KORATH,MINN-ERVA,2,False
+Captain Marvel,ATT-LASS,YON-ROGG,2,False
+Captain Marvel,ATT-LASS,CAROL DANVERS,2,False
+Captain Marvel,SKRULL SCIENTIST,WENDY LAWSON,2,False
+Captain Marvel,NICK FURY,WENDY LAWSON,2,False
+Captain Marvel,DIRECTOR,YON-ROGG,2,False
+Captain Marvel,CAROL DANVERS,DIRECTOR,2,False
+Captain Marvel,CAROL DANVERS,MINN-ERVA,2,False
+Captain Marvel,TALOS,YON-ROGG,2,False
+Captain Marvel,MINN-ERVA,NICK FURY,2,False
+Captain Marvel,ATT-LASS,SUPREME INTELLIGENCE,1,False
+Captain Marvel,ATT-LASS,MINN-ERVA,1,False
+Captain Marvel,MARIA RAMBEAU,SKRULL SCIENTIST,1,False
+Captain Marvel,MINN-ERVA,PHIL COULSON,1,False
+Captain Marvel,DIRECTOR,PHIL COULSON,1,False
+Captain Marvel,KORATH,RONAN,1,False
+Captain Marvel,WENDY LAWSON,YON-ROGG,1,False
+Captain Marvel,NICK FURY,SKRULL SCIENTIST,1,False
+Captain Marvel,CAROL DANVERS,RONAN,1,False
+Captain Marvel,KORATH,TALOS,1,False
+Captain Marvel,MINN-ERVA,SUPREME INTELLIGENCE,1,False
+Captain Marvel,MARIA RAMBEAU,YON-ROGG,1,False
+Captain Marvel,NICK FURY,RONAN,1,False
+Captain Marvel,MONICA RAMBEAU,TALOS,1,False
+Captain Marvel,MARIA RAMBEAU,PHIL COULSON,1,False

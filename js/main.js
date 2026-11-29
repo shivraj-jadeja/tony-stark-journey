@@ -1,7 +1,7 @@
 // Entry point. Starts the scroll reactor right away, then mounts each view only when its section
 // is about to scroll into view (core/lazy.js). To add a view: write js/views/<name>.js exporting a
 // mount function, give its section an id in index.html, and register it below.
-import { loadArmors, loadComicsByYear, loadFilms, loadSuits, loadVariants } from "./core/data.js";
+import { loadArmors, loadComicSales, loadComicsByYear, loadDialogueByFilm, loadDialogueNetwork, loadEndgameDaily, loadEndgameTerritories, loadFilms, loadReception, loadSuits, loadVariants, loadWorld } from "./core/data.js";
 import { mountWhenNear, whenIdle } from "./core/lazy.js";
 import { initScrollReactor } from "./core/scrollReactor.js";
 import { selectSuit } from "./core/selection.js";
@@ -24,6 +24,12 @@ mountWhenNear("#comics", async () => {
   mountComicsByYear({ svg: $("#comicsChart"), box: $("#comicsBox"), tip: $("#comicsTip"), legend: $("#comicsLegend"), rows });
 });
 
+// Chapter 1 add-on · comic sales per issue, on the comics chart's year axis
+mountWhenNear("#comicSales", async () => {
+  const [{ mountComicSales }, rows, comics] = await Promise.all([import("./views/comicSales.js"), loadComicSales(), loadComicsByYear()]);
+  mountComicSales({ svg: $("#comicSalesChart"), box: $("#comicSalesBox"), tip: $("#comicSalesTip"), rows, years: comics.map(d => d.year) });
+});
+
 // Chapter 2 · Mark I
 mountWhenNear("#mk1Spec", async () => {
   const suits = await loadSuits();
@@ -41,6 +47,19 @@ mountWhenNear("#hall", async () => {
 mountWhenNear("#surge", async () => {
   const [{ mountSuitTimeline }, suits, films] = await Promise.all([import("./views/suitTimeline.js"), loadSuits(), loadFilms()]);
   mountSuitTimeline({ svg: $("#timeline"), box: $("#timelineBox"), tip: $("#timelineTip"), suits, films });
+});
+
+// Interlude · His voice: dialogue share per film, linked to that film's talk network
+mountWhenNear("#voice", async () => {
+  const [{ mountVoiceNetwork }, films, network] = await Promise.all([import("./views/voiceNetwork.js"), loadDialogueByFilm(), loadDialogueNetwork()]);
+  mountVoiceNetwork({ bars: $("#voiceBars"), net: $("#voiceNet"), box: $("#voiceBox"), tip: $("#voiceTip"),
+    title: $("#voiceTitle"), summary: $("#voiceSummary"), films, network });
+});
+
+// Interlude · Box office: critics score vs worldwide gross
+mountWhenNear("#business", async () => {
+  const [{ mountReceptionScatter }, films] = await Promise.all([import("./views/receptionScatter.js"), loadReception()]);
+  mountReceptionScatter({ svg: $("#businessChart"), box: $("#businessBox"), tip: $("#businessTip"), legend: $("#businessLegend"), films });
 });
 
 // The thread river and Chapter 5 · Temporal Loom share one model of the variants (core/loomLayout.js).
@@ -76,4 +95,14 @@ mountWhenNear("#snap", async () => {
 mountWhenNear("#mk85Spec", async () => {
   const suits = await loadSuits();
   renderSpec($("#mk85Spec"), suitSpecRows(suits.find(s => s.mark === 85), suits.length));
+});
+
+// Chapter 6 add-on · Endgame daily box office and gross by territory
+mountWhenNear("#endgameRun", async () => {
+  const [{ mountEndgameRun }, daily] = await Promise.all([import("./views/endgameReach.js"), loadEndgameDaily()]);
+  mountEndgameRun({ svg: $("#endgameRunChart"), box: $("#endgameRunBox"), tip: $("#endgameRunTip"), daily });
+});
+mountWhenNear("#endgameMap", async () => {
+  const [{ mountEndgameMap }, world, territories] = await Promise.all([import("./views/endgameReach.js"), loadWorld(), loadEndgameTerritories()]);
+  mountEndgameMap({ svg: $("#endgameMapChart"), box: $("#endgameMapBox"), tip: $("#endgameMapTip"), world, territories });
 });

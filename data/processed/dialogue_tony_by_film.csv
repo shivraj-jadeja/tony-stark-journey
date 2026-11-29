@@ -1,0 +1,19 @@
+movie,short,year,runtime_min,film_lines,tony_lines,tony_words,tony_share,tony_rank,top_speaker,source_is_transcript
+Iron Man,IM,2008,126,687,252,3488,0.3668,1,Tony Stark,False
+Iron Man 2,IM2,2010,124,990,339,3807,0.3424,1,Tony Stark,True
+Captain America: The First Avenger,,2011,124,674,0,0,0.0,,Steve Rogers,True
+Thor,,2011,114,843,0,0,0.0,,Thor,False
+The Avengers,AVG,2012,143,949,152,1899,0.1602,1,Tony Stark,False
+Iron Man 3,IM3,2013,131,994,371,4499,0.3732,1,Tony Stark,True
+Thor: The Dark World,,2013,112,708,0,0,0.0,,Thor,True
+Captain America: The Winter Soldier,,2014,136,808,0,0,0.0,,Steve Rogers,True
+Ant-Man,,2015,117,828,0,0,0.0,,Scott Lang,True
+Avengers: Age of Ultron,AoU,2015,141,960,173,2189,0.1802,1,Tony Stark,True
+Captain America: Civil War,CW,2016,147,930,168,2227,0.1806,1,Tony Stark,True
+Guardians of the Galaxy Vol. 2,,2017,137,815,0,0,0.0,,Peter Quill,False
+Spider-Man: Homecoming,HC,2017,133,1314,75,1007,0.0571,4,Peter Parker,True
+Thor: Ragnarok,,2017,130,804,0,0,0.0,,Thor,False
+Avengers: Infinity War,IW,2018,149,939,119,1274,0.1267,1,Tony Stark,True
+Black Panther,,2018,134,694,0,0,0.0,,T'Challa,False
+Avengers: Endgame,EG,2019,181,1088,139,2200,0.1278,1,Tony Stark,False
+Captain Marvel,,2019,124,699,0,0,0.0,,Carol Danvers,True

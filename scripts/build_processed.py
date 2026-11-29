@@ -531,8 +531,226 @@ def build_variants():
           ["key", "value"])
 
 
+# ---------------------------------------------------------------- MCU dialogue (Kaggle, pdunton)
+TONY_SPEAKER = "TONY STARK"  # only the adult MCU Tony; "YOUNG TONY STARK", "A1 TONY" etc. stay separate
+NET_MIN_LINES = 5            # a character needs this many lines in a film to be a node in that film's network
+
+
+def title_case(name):
+    """'TONY STARK' -> 'Tony Stark', "T'CHALLA" -> "T'Challa", 'A.I.M. AGENT' stays readable."""
+    def word(w, i):
+        if w.lower() in {"of", "the", "and"} and i:
+            return w.lower()
+        w = w.capitalize()
+        if len(w) > 2 and w[1] in "'’":  # T'Challa, M'Baku
+            w = w[:2] + w[2:].capitalize()
+        return w
+    return " ".join(word(w, i) for i, w in enumerate(name.split()))
+
+
+def build_dialogue():
+    """Lines and words per character per film, Tony's share of each film, and a who-speaks-after-whom network.
+
+    Network rule: the source has no scene breaks, so two characters are linked when one speaks the line
+    right after the other in the same film (A then B, A != B). Edge weight = number of such hand-offs,
+    counted in both directions. Only characters with >= NET_MIN_LINES lines in that film become nodes.
+    """
+    src = RAW / "kaggle" / "mcu_dialogue"
+    rows = read_csv(src / "mcu.csv")
+    films = {r["movie"]: r for r in read_csv(src / "movies.csv")}
+    short = {r["title"]: r["short"] for r in read_csv(OUT / "films.csv")}
+    order = sorted(films, key=lambda m: (int(films[m]["year"]), m))
+
+    lines, words = Counter(), Counter()
+    for r in rows:
+        k = (r["movie"], r["character"])
+        lines[k] += 1
+        words[k] += int(r["words"] or 0)
+    film_lines = Counter(r["movie"] for r in rows)
+
+    by_char = []
+    for m in order:
+        chars = sorted({c for (mm, c) in lines if mm == m}, key=lambda c: -lines[(m, c)])
+        for rank, c in enumerate(chars, 1):
+            by_char.append({"movie": m, "short": short.get(m, ""), "year": films[m]["year"], "character": c,
+                            "name": title_case(c), "lines": lines[(m, c)], "words": words[(m, c)],
+                            "share": round(lines[(m, c)] / film_lines[m], 4), "rank": rank,
+                            "is_tony": c == TONY_SPEAKER})
+    write("dialogue_by_character.csv", by_char, list(by_char[0]))
+
+    tony = []
+    for m in order:
+        chars = sorted({c for (mm, c) in lines if mm == m}, key=lambda c: -lines[(m, c)])
+        t = lines[(m, TONY_SPEAKER)]
+        tony.append({"movie": m, "short": short.get(m, ""), "year": films[m]["year"],
+                     "runtime_min": films[m]["runtime min"], "film_lines": film_lines[m],
+                     "tony_lines": t, "tony_words": words[(m, TONY_SPEAKER)],
+                     "tony_share": round(t / film_lines[m], 4),
+                     "tony_rank": chars.index(TONY_SPEAKER) + 1 if t else "",
+                     "top_speaker": title_case(chars[0]), "source_is_transcript": films[m]["is transcript"]})
+    write("dialogue_tony_by_film.csv", tony, list(tony[0]))
+
+    nodes, edges = [], []
+    for m in order:
+        seq = [r["character"] for r in rows if r["movie"] == m]  # rows are already in script order
+        keep = {c for c in set(seq) if lines[(m, c)] >= NET_MIN_LINES}
+        w = Counter()
+        for a, b in zip(seq, seq[1:]):
+            if a != b and a in keep and b in keep:
+                w[tuple(sorted((a, b)))] += 1
+        deg = Counter()
+        for (a, b), n in w.items():
+            deg[a] += n
+            deg[b] += n
+        for c in sorted(keep, key=lambda c: -lines[(m, c)]):
+            nodes.append({"movie": m, "short": short.get(m, ""), "year": films[m]["year"], "character": c,
+                          "name": title_case(c), "lines": lines[(m, c)], "weighted_degree": deg[c],
+                          "is_tony": c == TONY_SPEAKER})
+        for (a, b), n in sorted(w.items(), key=lambda kv: -kv[1]):
+            edges.append({"movie": m, "source": a, "target": b, "weight": n,
+                          "touches_tony": TONY_SPEAKER in (a, b)})
+    write("dialogue_network_nodes.csv", nodes, list(nodes[0]))
+    write("dialogue_network_edges.csv", edges, list(edges[0]))
+
+
+# ---------------------------------------------------------------- Marvel movies reception (Kaggle, joebeachcapital)
+KAGGLE_TITLES = {  # Kaggle spelling -> films.csv title
+    "Ant-Man": "Ant-Man", "Ant-Man & The Wasp": "Ant-Man and the Wasp", "Avengers: End Game": "Avengers: Endgame",
+    "Black Panther 2": "Black Panther: Wakanda Forever", "Captain America": "Captain America: The First Avenger",
+    "Captain America: Winter Soldier": "Captain America: The Winter Soldier", "Dr Strange": "Doctor Strange",
+    "Dr Strange: Multiverse of Madness": "Doctor Strange in the Multiverse of Madness",
+    "Guardians of the Galaxy 2": "Guardians of the Galaxy Vol. 2", "Incredible Hulk": "The Incredible Hulk",
+    "Shang-Chi": "Shang-Chi and the Legend of the Ten Rings", "Spider-Man: Far from Home": "Spider-Man: Far From Home",
+    "Thor: Dark World": "Thor: The Dark World", "Thor: Love & Thunder": "Thor: Love and Thunder",
+}
+
+
+def pct(s):
+    s = (s or "").strip().rstrip("%")
+    return float(s) if s not in ("", "-") else ""
+
+
+def num(s):
+    s = (s or "").replace("$", "").replace(",", "").strip()
+    return float(s) if s not in ("", "-") else ""
+
+
+def build_reception():
+    """One row per Marvel film: budget, grosses (US$ millions, unadjusted), critics/audience scores; Tony flag from films.csv."""
+    films = {r["title"]: r for r in read_csv(OUT / "films.csv")}
+    rows = []
+    for r in read_csv(RAW / "kaggle" / "marvel_movies.csv"):
+        k = r["film"].strip()
+        title = KAGGLE_TITLES.get(k, k)
+        f = films.get(title)
+        if f is None:
+            raise SystemExit(f"build_reception: no films.csv match for {k!r}")
+        rows.append({"title": title, "short": f["short"], "year": r["year"], "release_date": f["release_date"],
+                     "category": r["category"].strip(), "tony": f["rdj_role"] == "Tony Stark",
+                     "budget_musd": num(r["budget"]), "worldwide_musd": num(r["worldwide gross ($m)"]),
+                     "domestic_musd": num(r["domestic gross ($m)"]), "international_musd": num(r["international gross ($m)"]),
+                     "opening_weekend_musd": num(r["opening weekend ($m)"]), "second_weekend_musd": num(r["second weekend ($m)"]),
+                     "pct_budget_recovered": pct(r["% budget recovered"]),
+                     "critics_pct": pct(r["critics % score"]), "audience_pct": pct(r["audience % score"]),
+                     "imdb_rating": f["imdb_rating"]})
+    rows.sort(key=lambda r: r["release_date"])
+    write("film_reception.csv", rows, list(rows[0]))
+
+
+# ---------------------------------------------------------------- The Numbers: Avengers: Endgame
+TERRITORY_ISO3 = {  # The Numbers territory -> id in the course demo world.geojson (ISO 3166 alpha-3)
+    "Argentina": "ARG", "Australia": "AUS", "Austria": "AUT", "Belgium": "BEL", "Brazil": "BRA", "Bulgaria": "BGR",
+    "Chile": "CHL", "China": "CHN", "Colombia": "COL", "Croatia": "HRV", "Czech Republic": "CZE", "Denmark": "DNK",
+    "Egypt": "EGY", "Finland": "FIN", "France": "FRA", "Germany": "DEU", "Hong Kong": "HKG", "Hungary": "HUN",
+    "India": "IND", "Indonesia": "IDN", "Italy": "ITA", "Japan": "JPN", "Lithuania": "LTU", "Malaysia": "MYS",
+    "Mexico": "MEX", "Netherlands": "NLD", "New Zealand": "NZL", "Norway": "NOR", "Philippines": "PHL",
+    "Poland": "POL", "Portugal": "PRT", "Romania": "ROU", "Russia (CIS)": "RUS", "Serbia and Montenegro": "SRB",
+    "Singapore": "SGP", "Slovakia": "SVK", "South Africa": "ZAF", "South Korea": "KOR", "Spain": "ESP",
+    "Sweden": "SWE", "Switzerland": "CHE", "Taiwan": "TWN", "Thailand": "THA", "Turkey": "TUR",
+    "United Kingdom": "GBR",
+}
+NOT_IN_WORLD_MAP = {"HKG", "SGP"}  # too small to be polygons in world.geojson; show them in a list or as dots
+
+
+def parse_us_date(s):
+    m, d, y = s.split("/")
+    return f"{int(y):04d}-{int(m):02d}-{int(d):02d}"
+
+
+def parse_long_date(s):  # "Apr 26, 2019"
+    mon, day, year = s.replace(",", "").split()
+    return f"{int(year):04d}-{MONTHS[mon]:02d}-{int(day):02d}"
+
+
+def build_endgame():
+    """Endgame's domestic daily/weekend box office (2019 run + 2026 'Encore' re-release) and gross by territory."""
+    src = RAW / "the_numbers"
+    daily = []
+    for r in read_csv(src / "endgame_daily.csv"):
+        d = parse_long_date(r["Date"])
+        daily.append({"date": d, "run": "2019" if d < "2020" else "2026 re-release", "preview": r["Rank"] == "P",
+                      "rank": "" if r["Rank"] in ("P", "-") else r["Rank"], "gross_usd": int(num(r["Gross"])),
+                      "theaters": int(num(r["Theaters"]) or 0), "total_gross_usd": int(num(r["Total Gross"])),
+                      "day": r["Days"].replace(",", "")})
+    write("endgame_daily.csv", daily, list(daily[0]))
+
+    weekend = []
+    for r in read_csv(src / "endgame_weekend.csv"):
+        d = parse_long_date(r["Date"])
+        weekend.append({"weekend_start": d, "run": "2019" if d < "2020" else "2026 re-release",
+                        "rank": "" if r["Rank"] == "-" else r["Rank"], "gross_usd": int(num(r["Gross"])),
+                        "change_pct": pct(r["% Change"]), "theaters": int(num(r["Theaters"])),
+                        "total_gross_usd": int(num(r["Total Gross"])), "week": r["Week"]})
+    write("endgame_weekend.csv", weekend, list(weekend[0]))
+
+    terr = []
+    for r in read_csv(src / "endgame_territories.csv"):
+        name = r["Territory"]
+        if name in ("Rest of World", "International Total"):
+            continue
+        iso = TERRITORY_ISO3[name]
+        opening = int(num(r["OpeningWeekend"]) or 0)
+        terr.append({"territory": name, "iso3": iso, "on_world_map": iso not in NOT_IN_WORLD_MAP,
+                     "release_date": parse_us_date(r["ReleaseDate"]),
+                     "opening_weekend_usd": opening or "",  # 0 in the source means "not reported"
+                     "total_usd": int(num(r["TotalBox Office"])), "report_date": parse_us_date(r["ReportDate"])})
+    terr.sort(key=lambda r: -r["total_usd"])
+    write("endgame_territories.csv", terr, list(terr[0]))
+
+
+# ---------------------------------------------------------------- Comichron: Iron Man postal statements
+def build_comic_sales():
+    """Yearly average circulation of the main Iron Man title, from USPS Statements of Ownership (1980-2011)."""
+    rows = []
+    for r in read_csv(RAW / "comichron" / "iron_man_statements.csv"):
+        y = int(r["year"])
+        note = ""
+        if y == 1983:
+            note = "repeats the 1982 statement (Comichron: filed in error); do not plot as a real value"
+        rows.append({"year": y, "printed_avg": int(num(r["printed_avg"])), "paid_avg": int(num(r["paid_avg"])),
+                     "dealer_sales_avg": int(num(r["dealer_sales_avg"])), "subscription_avg": int(num(r["subscription_avg"])),
+                     "sell_through_pct": pct(r["sell_through"]), "cover_price_usd": num(r["cover_price"]),
+                     "issues": int(r["issues"]), "statement_in": r["statement_in"], "note": note})
+    write("comic_sales_by_year.csv", rows, list(rows[0]))
+
+
+# ---------------------------------------------------------------- Wikimedia pageviews
+def build_pageviews():
+    """Daily English-Wikipedia views per article, long format (date, article, views). Every file in raw/wikimedia/ is merged."""
+    seen = {}
+    for path in sorted((RAW / "wikimedia").glob("*.csv")):
+        for r in read_csv(path):
+            for article, v in r.items():
+                if article == "Date" or v in ("", None):
+                    continue
+                seen[(r["Date"], article)] = int(v)  # later files win on overlap
+    rows = [{"date": d, "article": a, "views": v} for (d, a), v in sorted(seen.items())]
+    write("pageviews_daily.csv", rows, ["date", "article", "views"])
+
+
 if __name__ == "__main__":
-    for step in (build_suits, build_films, build_media, build_comics, build_characters, build_armors, build_variants):
+    for step in (build_suits, build_films, build_media, build_comics, build_characters, build_armors, build_variants,
+                 build_dialogue, build_reception, build_endgame, build_comic_sales, build_pageviews):
         print(step.__name__)
         step()
     print("done")
