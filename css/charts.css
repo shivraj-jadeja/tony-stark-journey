@@ -148,7 +148,14 @@
 .voice-legend .k-link { width: 22px; height: 4px; border-radius: 2px; background: var(--red); }
 .voice-legend .k-mark { width: 8px; height: 8px; background: var(--arc); }
 
-/* ---------- receptionScatter.js: critics score vs worldwide gross, area = budget, red = Tony's films ---------- */
+/* ---------- receptionScatter.js: critics score vs worldwide gross, area = budget, red = Tony's films ----------
+   Lives in a closed <details> side panel at the end of #voice; built the first time it is opened. */
+.side-panel { margin-top: 40px; }
+.side-panel summary { cursor: pointer; font: 600 12px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-soft); }
+.side-panel summary:hover, .side-panel summary:focus-visible { color: var(--fg); outline: none; }
+.side-panel[open] summary { color: var(--muted); margin-bottom: 18px; }
+.side-panel h3 { font-size: clamp(20px, 2.3vw, 26px); line-height: 1.15; max-width: 40ch; }
+.side-panel .prose-s { max-width: 70ch; margin-top: 12px; color: var(--fg-soft); }
 #businessChart { width: 100%; min-width: 760px; display: block; overflow: visible; }
 #businessChart .axis text { font: 11px var(--f-mono); fill: var(--muted); }
 #businessChart .axis path, #businessChart .axis line { stroke: #2a3947; }
@@ -168,25 +175,16 @@
 .scatter-legend .k-tony { background: var(--red); }
 .scatter-legend .k-other { background: #6b7884; }
 .scatter-legend .k-size { border: 1px solid var(--muted); background: none; }
+.scatter-legend .k-med { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed #6b7884; }
+.scatter-legend .k-med.tony { border-top-color: var(--red); }
 
-/* ---------- endgameReach.js: Endgame daily gross (line + re-release panel) and gross by territory (symbol map) ---------- */
+/* ---------- endgameReach.js: Endgame gross by territory (symbol map) ---------- */
 .endgame-block { margin-top: 72px; }
 .endgame-block h3 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.12; max-width: 30ch; }
 .endgame-block .prose-s { max-width: 62ch; margin-top: 14px; color: var(--fg-soft); }
 .endgame-block .chart-box { margin-top: 22px; }
-#endgameRunChart, #endgameMapChart { width: 100%; min-width: 760px; display: block; overflow: visible; }
-#endgameRunChart .axis text { font: 11px var(--f-mono); fill: var(--muted); }
-#endgameRunChart .axis path, #endgameRunChart .axis line { stroke: #2a3947; }
-#endgameRunChart .gridl { stroke: #18222c; }
-#endgameRunChart .ttl, #endgameMapChart .ttl { font: 11px var(--f-mono); letter-spacing: .1em; fill: var(--muted); text-transform: uppercase; }
-#endgameRunChart .run { fill: none; stroke: var(--red); stroke-width: 2; }
-#endgameRunChart .hit { fill: transparent; cursor: crosshair; }
-#endgameRunChart .rule { stroke: var(--fg); stroke-opacity: .4; pointer-events: none; }
-#endgameRunChart .pt { fill: var(--red); stroke: var(--bg); stroke-width: 1.5; pointer-events: none; }
-#endgameRunChart .pt.on { fill: var(--gold); }
-#endgameRunChart .brace { fill: none; stroke: var(--gold); }
-#endgameRunChart .ann { font: 11.5px var(--f-mono); fill: var(--fg-soft); }
-#endgameRunChart .ann-b { font: 600 14px var(--f-display); fill: var(--fg); }
+#endgameMapChart { width: 100%; min-width: 760px; display: block; overflow: visible; }
+#endgameMapChart .ttl { font: 11px var(--f-mono); letter-spacing: .1em; fill: var(--muted); text-transform: uppercase; }
 #endgameMapChart .sphere { fill: #0a1018; stroke: var(--line); }
 #endgameMapChart .land { fill: #141d27; stroke: #0a1018; stroke-width: .5; }
 #endgameMapChart .land.in { fill: #1e2b38; }
@@ -199,6 +197,15 @@
 #endgameMapChart .size-key circle { fill: none; stroke: var(--muted); }
 #endgameMapChart .size-key line { stroke: var(--muted); stroke-dasharray: 2 2; }
 #endgameMapChart .size-key text { font: 11px var(--f-mono); fill: var(--muted); }
+
+/* ---------- phones: my views draw a compact geometry (js/core/responsive.js), so they no longer need 760px ---------- */
+@media (max-width: 640px) {
+  #businessChart, #endgameMapChart { min-width: 0; }
+  .voice-net figcaption { min-height: 0; }
+  .voice-net figcaption b { font-size: 19px; }
+  .side-panel { padding: 16px; }
+  .endgame-block { margin-top: 48px; }
+}
 
 /* ---------- temporalLoom.js: every Tony Stark variant as a thread through era gates ----------
    Three layers in one box: baked threads (canvas), the touched thread (canvas), gates/labels/axis (SVG). */

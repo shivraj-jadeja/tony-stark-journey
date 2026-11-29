@@ -140,18 +140,6 @@ export const loadDialogueNetwork = () => once("dialogueNetwork", () => Promise.a
   filmsOf: d3.rollup(nodes, v => new Set(v.map(n => n.movie)), n => n.id)
 })));
 
-// Avengers: Endgame North American daily box office, 2019 run and 2026 re-release. Preview rows are dropped: The
-// Numbers folds preview grosses into the next day. Rules: build_endgame().
-export const loadEndgameDaily = () => once("endgameDaily", () =>
-  d3.csv("data/processed/endgame_daily.csv", r => (r.preview === "True" ? null : {
-    date: date(r.date),
-    run: r.run,                           // "2019" | "2026 re-release"
-    gross: +r.gross_usd,
-    total: +r.total_gross_usd,
-    theaters: +r.theaters,
-    day: r.day ? +r.day : null
-  })));
-
 // Endgame total gross in 45 territories outside North America, plus the world map it is drawn on.
 export const loadEndgameTerritories = () => once("endgameTerritories", () =>
   d3.csv("data/processed/endgame_territories.csv", r => ({

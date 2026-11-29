@@ -2,15 +2,20 @@
 // that film's who-speaks-after-whom network (force-directed node-link). Click or Enter on a bar picks the film;
 // hovering or focusing a character marks every film that character speaks in. Layouts are solved once per film
 // with the simulation stopped (d3's seeded random source, fixed start order), cached, and eased between films.
+// `compact` (phones) swaps in a narrower geometry so text stays near its CSS size instead of shrinking with the viewBox.
 import { fmtInt } from "../core/format.js";
 
-const BW = 540, ROW = 27, BAR_TOP = 34, LBL_W = 196, BAR_R = 112;     // bar chart geometry (viewBox units)
-const NW = 600, NH = 560, PAD = 34;                                  // network viewBox
+const WIDE = { BW: 540, ROW: 27, LBL_W: 196, BAR_R: 112, NW: 600, NH: 560, PAD: 34, R: 30, LINK: [190, 110], CHARGE: -520, LABELS: 9 };
+const COMPACT = { BW: 360, ROW: 30, LBL_W: 152, BAR_R: 74, NW: 360, NH: 420, PAD: 22, R: 20, LINK: [120, 70], CHARGE: -230, LABELS: 6 };
+const BAR_TOP = 34;
 const MIN_W = 3;                                                     // links with fewer hand-offs are scene-cut noise
 const TONY = "TONY STARK";
 const pct = v => `${Math.round(v * 100)}%`;
 
-export function mountVoiceNetwork({ bars: barsEl, net: netEl, box, tip: tipEl, title: titleEl, summary: sumEl, films, network }) {
+export function mountVoiceNetwork({ bars: barsEl, net: netEl, box, tip: tipEl, title: titleEl, summary: sumEl, films, network, compact = false, initial = null }) {
+  const { BW, ROW, LBL_W, BAR_R, NW, NH, PAD, R, LINK, CHARGE, LABELS } = compact ? COMPACT : WIDE;
+  d3.select(barsEl).selectAll("*").remove();
+  d3.select(netEl).selectAll("*").remove();
   const tip = d3.select(tipEl);
   const showTipAt = (cx, cy, html) => {
     const r = box.getBoundingClientRect();
@@ -45,9 +50,9 @@ export function mountVoiceNetwork({ bars: barsEl, net: netEl, box, tip: tipEl, t
   rows.append("rect").attr("class", "slot").attr("x", x(0)).attr("width", x(0.4) - x(0)).attr("y", 6).attr("height", ROW - 12);
   rows.append("rect").attr("class", "bar").attr("x", x(0)).attr("width", d => x(d.share) - x(0)).attr("y", 6).attr("height", ROW - 12);
   rows.append("text").attr("class", "lbl").attr("x", LBL_W - 10).attr("y", ROW / 2 + 4).attr("text-anchor", "end")
-    .text(d => `${d.year} · ${shortTitle(d.movie)}`);
+    .text(d => (compact ? `'${String(d.year).slice(2)} ${shortTitle(d.movie).replace(/^The /, "").replace("Thor: The ", "Thor: ")}` : `${d.year} · ${shortTitle(d.movie)}`));
   rows.append("text").attr("class", "val").attr("x", d => (d.tonyLines ? x(d.share) + 6 : x(0) + 6)).attr("y", ROW / 2 + 4)
-    .text(d => (d.tonyLines ? pct(d.share) : "no Tony lines"));
+    .text(d => (d.tonyLines ? pct(d.share) : compact ? "–" : "no Tony lines"));
   rows.append("circle").attr("class", "mark").attr("cx", 6).attr("cy", ROW / 2).attr("r", 4);
 
   const barTip = d => `<b>${d.movie}</b> (${d.year})<br>${d.tonyLines
@@ -77,14 +82,14 @@ export function mountVoiceNetwork({ bars: barsEl, net: netEl, box, tip: tipEl, t
   };
   annotate("Avengers: Endgame", "still #1");
   const im = films.findIndex(f => f.movie === "Iron Man");
-  if (im >= 0) bsvg.append("text").attr("class", "ann-in").attr("x", x(0) + 7).attr("y", y(null, im) + ROW / 2 + 4).text("a third of the film");
+  if (im >= 0 && !compact) bsvg.append("text").attr("class", "ann-in").attr("x", x(0) + 7).attr("y", y(null, im) + ROW / 2 + 4).text("a third of the film");
 
   // ---------- network ----------
   const nsvg = d3.select(netEl).attr("viewBox", `0 0 ${NW} ${NH}`);
   const maxLines = d3.max(network.nodes, n => n.lines);
   const maxW = d3.max(network.edges, e => e.weight);
-  const r = d3.scaleSqrt().domain([0, maxLines]).range([0, 30]);         // area ∝ lines
-  const w = d3.scaleLinear().domain([MIN_W, maxW]).range([0.8, 10]);      // width ∝ hand-offs
+  const r = d3.scaleSqrt().domain([0, maxLines]).range([0, R]);         // area ∝ lines
+  const w = d3.scaleLinear().domain([MIN_W, maxW]).range([0.8, R / 3]);      // width ∝ hand-offs
   const linkG = nsvg.append("g").attr("class", "links");
   const nodeG = nsvg.append("g").attr("class", "nodes");
   const layouts = new Map();
@@ -99,9 +104,9 @@ export function mountVoiceNetwork({ bars: barsEl, net: netEl, box, tip: tipEl, t
     const tony = byId.get(TONY);
     if (tony) { tony.fx = NW / 2; tony.fy = NH / 2; }
     const sim = d3.forceSimulation(nodes)
-      .force("link", d3.forceLink(links).id(n => n.id).distance(l => 190 - 110 * Math.sqrt(l.weight / maxW)).strength(0.25))
-      .force("charge", d3.forceManyBody().strength(-520))
-      .force("collide", d3.forceCollide(n => r(n.lines) + 12).strength(0.9))
+      .force("link", d3.forceLink(links).id(n => n.id).distance(l => LINK[0] - LINK[1] * Math.sqrt(l.weight / maxW)).strength(0.25))
+      .force("charge", d3.forceManyBody().strength(CHARGE))
+      .force("collide", d3.forceCollide(n => r(n.lines) + (compact ? 7 : 12)).strength(0.9))
       .force("x", d3.forceX(NW / 2).strength(0.025))
       .force("y", d3.forceY(NH / 2).strength(0.035))
       .stop();
@@ -142,7 +147,7 @@ export function mountVoiceNetwork({ bars: barsEl, net: netEl, box, tip: tipEl, t
       .attr("x1", l => l.source.x).attr("y1", l => l.source.y).attr("x2", l => l.target.x).attr("y2", l => l.target.y);
 
     const ranked = [...L.nodes].sort((a, b) => b.lines - a.lines);
-    const labelled = new Set(ranked.slice(0, 9).map(n => n.id));
+    const labelled = new Set(ranked.slice(0, LABELS).map(n => n.id));
     node = nodeG.selectAll("g.nd").data(L.nodes, n => n.id)
       .join(enter => {
         const g = enter.append("g").attr("class", "nd").attr("opacity", 0).attr("transform", n => `translate(${n.x},${n.y})`);
@@ -161,6 +166,7 @@ export function mountVoiceNetwork({ bars: barsEl, net: netEl, box, tip: tipEl, t
     node.filter(n => n === first).attr("tabindex", 0);
 
     node.on("mouseenter", (e, n) => setFocus(n.id))
+      .on("click", (e, n) => { setFocus(n.id); showTip(e, nodeTip(n)); })
       .on("mousemove", (e, n) => showTip(e, nodeTip(n)))
       .on("mouseleave", () => { hideTip(); setFocus(null); })
       .on("focus", function (e, n) { setFocus(n.id); tipOnEl(this, nodeTip(n)); })
@@ -216,7 +222,8 @@ export function mountVoiceNetwork({ bars: barsEl, net: netEl, box, tip: tipEl, t
     drawNetwork(animate);
   }
 
-  pickFilm(films.find(f => f.movie === "Avengers: Endgame") || films[0]);
+  pickFilm(films.find(f => f.movie === (initial || "Avengers: Endgame")) || films[0]);
+  return { selected: () => film && film.movie };
 }
 
 const ordinal = n => `${n}${n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th"}`;

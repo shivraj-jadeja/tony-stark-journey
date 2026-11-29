@@ -1,9 +1,11 @@
 // "Was Tony good for business?": 30 Marvel films, Rotten Tomatoes critics score (x) against worldwide gross (y),
 // point area = budget, hue = whether Robert Downey Jr. plays Tony Stark in it (two values only). Dashed lines mark
-// each group's median gross, the comparison the headline makes. Tony's nine films are labelled directly.
+// each group's median gross, the comparison the headline makes. Tony's nine films are labelled directly (four on
+// phones, where the 90–94% cluster is too tight to label; the rest are in the tooltips).
 import { fmtUsd } from "../core/format.js";
 
-const W = 980, H = 540, M = { l: 72, r: 28, t: 40, b: 470 };
+const WIDE = { W: 980, H: 540, M: { l: 72, r: 28, t: 40, b: 470 }, R: 17, xTicks: 6 };
+const COMPACT = { W: 360, H: 410, M: { l: 46, r: 14, t: 36, b: 346 }, R: 10, xTicks: 4, labels: ["EG", "IW", "AoU", "IM2"] };
 const LABEL = {                       // [dx, dy, anchor] per film, placed by hand so the nine labels never collide
   IM: [12, 4, "start"], IM2: [12, 4, "start"], AVG: [12, -6, "start"], IM3: [-12, 4, "end"], AoU: [-12, 4, "end"],
   CW: [-12, 10, "end"], HC: [12, 10, "start"], IW: [-14, 4, "end"], EG: [-16, 4, "end"]
@@ -11,31 +13,37 @@ const LABEL = {                       // [dx, dy, anchor] per film, placed by ha
 const NAME = { IM: "Iron Man", IM2: "Iron Man 2", AVG: "The Avengers", IM3: "Iron Man 3", AoU: "Age of Ultron",
   CW: "Civil War", HC: "Homecoming", IW: "Infinity War", EG: "Endgame" };
 
-export function mountReceptionScatter({ svg: svgEl, box, tip: tipEl, legend, films }) {
+export function mountReceptionScatter({ svg: svgEl, box, tip: tipEl, legend, films, compact = false }) {
+  const { W, H, M, R, xTicks, labels } = compact ? COMPACT : WIDE;
   const svg = d3.select(svgEl).attr("viewBox", `0 0 ${W} ${H}`);
+  svg.selectAll("*").remove();
   const rows = films.filter(f => f.critics != null && f.worldwide != null);
   const skipped = films.length - rows.length;
 
   const x = d3.scaleLinear().domain([40, 100]).range([M.l, W - M.r]);
   const y = d3.scaleLinear().domain([0, 3000]).range([M.b, M.t]);
-  const r = d3.scaleSqrt().domain([0, d3.max(rows, f => f.budget)]).range([0, 17]);
+  const r = d3.scaleSqrt().domain([0, d3.max(rows, f => f.budget)]).range([0, R]);
 
   [0, 500, 1000, 1500, 2000, 2500, 3000].forEach(v => svg.append("line").attr("class", "gridl")
     .attr("x1", M.l).attr("x2", W - M.r).attr("y1", y(v)).attr("y2", y(v)));
   svg.append("g").attr("class", "axis").attr("transform", `translate(${M.l},0)`)
     .call(d3.axisLeft(y).tickValues([0, 500, 1000, 1500, 2000, 2500, 3000]).tickFormat(v => (v ? fmtUsd(v * 1e6) : "0")).tickSize(4));
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${M.b + 8})`)
-    .call(d3.axisBottom(x).ticks(6).tickFormat(v => `${v}%`).tickSize(4));
+    .call(d3.axisBottom(x).ticks(xTicks).tickFormat(v => `${v}%`).tickSize(4));
   svg.append("text").attr("class", "ttl").attr("x", 8).attr("y", M.t - 22).text("Worldwide gross");
-  svg.append("text").attr("class", "ttl").attr("x", W - M.r).attr("y", M.b + 46).attr("text-anchor", "end").text("Rotten Tomatoes critics score →");
+  svg.append("text").attr("class", "ttl").attr("x", W - M.r).attr("y", M.b + 46).attr("text-anchor", "end").text(compact ? "Critics score →" : "Rotten Tomatoes critics score →");
 
   // group medians
-  const groups = [[true, "Tony's 9 films"], [false, `Other ${rows.filter(f => !f.tony).length} films`]];
+  const groups = compact ? [[true, "Tony"], [false, "Others"]]
+    : [[true, "Tony's 9 films"], [false, `Other ${rows.filter(f => !f.tony).length} films`]];
+  const meds = [];
   groups.forEach(([isTony, label]) => {
     const med = d3.median(rows.filter(f => f.tony === isTony), f => f.worldwide);
     svg.append("line").attr("class", `med${isTony ? " tony" : ""}`).attr("x1", M.l).attr("x2", W - M.r).attr("y1", y(med)).attr("y2", y(med));
+    meds.push([isTony, fmtUsd(med * 1e6)]);
+    if (compact) return;                      // on phones the median values go in the legend, not over the points
     svg.append("text").attr("class", `med-l${isTony ? " tony" : ""}`).attr("x", M.l + 8).attr("y", y(med) - 6)
-      .text(`${label}: median ${fmtUsd(med * 1e6)}`);
+      .text(compact ? `${label} median ${fmtUsd(med * 1e6)}` : `${label}: median ${fmtUsd(med * 1e6)}`);
   });
 
   const tip = d3.select(tipEl);
@@ -79,7 +87,7 @@ export function mountReceptionScatter({ svg: svgEl, box, tip: tipEl, legend, fil
       dots.filter(d => d === order[j]).node().focus();
     });
 
-  svg.append("g").attr("class", "labels").selectAll("text").data(rows.filter(f => f.tony && LABEL[f.short])).join("text")
+  svg.append("g").attr("class", "labels").selectAll("text").data(rows.filter(f => f.tony && LABEL[f.short] && (!labels || labels.includes(f.short)))).join("text")
     .attr("x", f => x(f.critics) + Math.sign(LABEL[f.short][0]) * r(f.budget) + LABEL[f.short][0])
     .attr("y", f => y(f.worldwide) + LABEL[f.short][1]).attr("text-anchor", f => LABEL[f.short][2])
     .text(f => NAME[f.short]);
@@ -89,6 +97,8 @@ export function mountReceptionScatter({ svg: svgEl, box, tip: tipEl, legend, fil
   lg.html("");
   lg.append("span").attr("class", "key").html('<i class="k-tony"></i>Tony Stark film');
   lg.append("span").attr("class", "key").html('<i class="k-other"></i>Other Marvel film');
+  if (compact) meds.forEach(([isTony, v]) => lg.append("span").attr("class", "key")
+    .html(`<i class="k-med${isTony ? " tony" : ""}"></i>${isTony ? "Tony" : "Others"}: median ${v}`));
   const sz = lg.append("span").attr("class", "key size");
   [150, 250, 400].forEach(b => sz.append("i").attr("class", "k-size").style("width", `${2 * r(b)}px`).style("height", `${2 * r(b)}px`));
   sz.append("span").text("Circle area = budget ($150M, $250M, $400M)");
