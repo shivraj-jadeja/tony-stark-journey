@@ -111,3 +111,69 @@ export const loadVariants = () => once("variants", () => Promise.all([
   variants.fetched = meta.find(m => m.key === "fetched")?.value || null;   // the day the wiki was read
   return variants;
 }));
+
+// Tony's share of the dialogue in each of the 18 films of the Kaggle MCU dialogue set. Rules: build_dialogue().
+export const loadDialogueByFilm = () => once("dialogueByFilm", () =>
+  d3.csv("data/processed/dialogue_tony_by_film.csv", r => ({
+    movie: r.movie,
+    short: r.short || null,
+    year: +r.year,
+    filmLines: +r.film_lines,
+    tonyLines: +r.tony_lines,
+    share: +r.tony_share,
+    rank: r.tony_rank ? +r.tony_rank : null,
+    topSpeaker: r.top_speaker
+  })));
+
+// Who-speaks-after-whom network per film (nodes: characters with 5+ lines). Counts only; no script text.
+export const loadDialogueNetwork = () => once("dialogueNetwork", () => Promise.all([
+  d3.csv("data/processed/dialogue_network_nodes.csv", r => ({
+    movie: r.movie, id: r.character, name: r.name, lines: +r.lines, degree: +r.weighted_degree, isTony: r.is_tony === "True"
+  })),
+  d3.csv("data/processed/dialogue_network_edges.csv", r => ({
+    movie: r.movie, source: r.source, target: r.target, weight: +r.weight, touchesTony: r.touches_tony === "True"
+  }))
+]).then(([nodes, edges]) => ({
+  nodes, edges,
+  nodesBy: d3.group(nodes, n => n.movie),
+  edgesBy: d3.group(edges, e => e.movie),
+  filmsOf: d3.rollup(nodes, v => new Set(v.map(n => n.movie)), n => n.id)
+})));
+
+// Endgame total gross in 45 territories outside North America, plus the world map it is drawn on.
+export const loadEndgameTerritories = () => once("endgameTerritories", () =>
+  d3.csv("data/processed/endgame_territories.csv", r => ({
+    territory: r.territory,
+    iso3: r.iso3,
+    onMap: r.on_world_map === "True",
+    release: date(r.release_date),
+    opening: r.opening_weekend_usd ? +r.opening_weekend_usd : null,
+    total: +r.total_usd
+  })));
+
+// Course demo world geometry (Code demos/06 - Maps and Layouts); feature ids are ISO-3 codes.
+export const loadWorld = () => once("world", () => d3.json("data/geo/world.geojson"));
+
+// 30 Marvel films with budget, grosses and Rotten Tomatoes scores (Kaggle). Money in US$ millions. Rules: build_reception().
+export const loadReception = () => once("reception", () =>
+  d3.csv("data/processed/film_reception.csv", r => ({
+    title: r.title,
+    short: r.short || null,
+    year: +r.year,
+    tony: r.tony === "True",
+    budget: r.budget_musd ? +r.budget_musd : null,
+    worldwide: r.worldwide_musd ? +r.worldwide_musd : null,
+    critics: r.critics_pct ? +r.critics_pct : null,
+    audience: r.audience_pct ? +r.audience_pct : null
+  })));
+
+// Main Iron Man series, yearly average per issue from USPS statements (Comichron). Rules: build_comic_sales().
+export const loadComicSales = () => once("comicSales", () =>
+  d3.csv("data/processed/comic_sales_by_year.csv", r => ({
+    year: +r.year,
+    paid: +r.paid_avg,
+    printed: +r.printed_avg,
+    sellThrough: +r.sell_through_pct,
+    price: +r.cover_price_usd,
+    unreliable: /repeats/i.test(r.note || "")      // 1983 repeats the 1982 statement
+  })));

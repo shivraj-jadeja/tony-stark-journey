@@ -52,6 +52,28 @@
 #comicsChart circle { stroke: var(--bg); stroke-width: 1.5; pointer-events: none; }
 #comicsLegend button[aria-pressed="false"] { opacity: .4; }
 
+/* ---------- comicSales.js: paid copies per issue, aligned under #comicsChart (same x scale) ---------- */
+.sales-block { margin-top: 48px; }
+.sales-block h3 { font-size: clamp(20px, 2.3vw, 26px); line-height: 1.15; max-width: 40ch; }
+.sales-block .chart-box { margin-top: 14px; }
+#comicSalesChart { width: 100%; min-width: 760px; display: block; outline: none; }
+#comicSalesChart:focus-visible { outline: 1px dashed var(--arc); outline-offset: 4px; }
+#comicSalesChart .axis text { font: 11px var(--f-mono); fill: var(--muted); }
+#comicSalesChart .axis path, #comicSalesChart .axis line { stroke: #2a3947; }
+#comicSalesChart .grid line { stroke: #18222c; }
+#comicSalesChart .ttl { font: 11px var(--f-mono); letter-spacing: .1em; fill: var(--muted); text-transform: uppercase; }
+#comicSalesChart .sales { fill: none; stroke: var(--gold); stroke-width: 2; }
+#comicSalesChart .yr { fill: var(--gold); pointer-events: none; }
+#comicSalesChart .bad { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 2 2; pointer-events: none; }
+#comicSalesChart .film { stroke: var(--red); stroke-dasharray: 3 3; opacity: .8; }
+#comicSalesChart .leader { stroke: var(--muted); stroke-dasharray: 2 2; }
+#comicSalesChart .ann { font: 11.5px var(--f-mono); fill: var(--fg-soft); }
+#comicSalesChart .ann .b { font-weight: 600; fill: var(--fg); }
+#comicSalesChart .ann.muted { fill: var(--muted); font-size: 11px; }
+#comicSalesChart .hit { fill: transparent; }
+#comicSalesChart .rule { stroke: var(--fg); stroke-opacity: .45; pointer-events: none; }
+#comicSalesChart .focus { fill: var(--gold); stroke: var(--bg); stroke-width: 1.5; pointer-events: none; }
+
 /* ---------- suitTimeline.js: zoomed beeswarm + box-office strip ---------- */
 .chart-box { position: relative; margin-top: 34px; overflow-x: auto; overflow-y: hidden; }
 @media (min-width: 861px) { .chart-box { overflow: visible; } }   /* the charts fit at this width: no scrollbars */
@@ -74,6 +96,116 @@
 .tip { position: absolute; pointer-events: none; z-index: 3; background: #0b1118; border: 1px solid var(--live); padding: 8px 11px; font-size: 13px; line-height: 1.4; max-width: 260px; opacity: 0; transition: opacity .12s; }
 .tip b { font: 600 15px var(--f-display); }
 .tip .m { font: 11px var(--f-mono); color: var(--muted); }
+
+/* ---------- voiceNetwork.js: Tony's share of each film's lines (bars) + who-talks-to-whom network ---------- */
+.voice-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+#voiceBars, #voiceNet { width: 100%; display: block; overflow: visible; }
+#voiceBars .axis text { font: 11px var(--f-mono); fill: var(--muted); }
+#voiceBars .axis path, #voiceBars .axis line { stroke: #2a3947; }
+#voiceBars .gridl { stroke: #18222c; }
+#voiceBars .ttl { font: 11px var(--f-mono); letter-spacing: .1em; fill: var(--muted); text-transform: uppercase; }
+#voiceBars .row { cursor: pointer; outline: none; }
+#voiceBars .hit { fill: transparent; }
+#voiceBars .slot { fill: none; stroke: #2a3947; stroke-dasharray: 2 3; }
+#voiceBars .bar { fill: #5a6672; }
+#voiceBars .tony .bar { fill: var(--red); }
+#voiceBars .lbl { font: 11.5px var(--f-mono); fill: var(--fg-soft); }
+#voiceBars .none .lbl { fill: var(--muted); }
+#voiceBars .val { font: 11px var(--f-mono); fill: var(--fg); }
+#voiceBars .none .val { fill: var(--muted); font-style: italic; }
+#voiceBars .ann { font: 11.5px var(--f-mono); fill: var(--gold); }
+#voiceBars .ann-in { font: 600 11px var(--f-mono); fill: #fff4ec; pointer-events: none; }
+#voiceBars .row:hover .hit, #voiceBars .row:focus-visible .hit { fill: rgba(95, 216, 255, .06); }
+#voiceBars .row:focus-visible .hit { stroke: var(--arc); stroke-dasharray: 3 3; }
+#voiceBars .row.on .hit { fill: rgba(228, 235, 242, .07); }
+#voiceBars .row.on .slot { stroke: var(--fg); stroke-dasharray: none; }
+#voiceBars .row.on .lbl { fill: var(--fg); font-weight: 600; }
+#voiceBars .mark { fill: var(--arc); opacity: 0; }
+#voiceBars .row.has .mark { opacity: 1; }
+#voiceBars .row.fade .lbl, #voiceBars .row.fade .bar { opacity: .35; }
+.voice-net { margin: 0; }
+.voice-net figcaption { display: grid; gap: 4px; min-height: 64px; }
+.voice-net figcaption b { font: 700 22px var(--f-display); }
+#voiceNet { background: rgba(12, 17, 25, .6); border: 1px solid var(--line); }
+#voiceNet .links line { stroke: #3a4b5c; stroke-opacity: .55; stroke-linecap: round; transition: stroke-opacity .2s; }
+#voiceNet .links line.tony { stroke: var(--red); stroke-opacity: .7; }
+#voiceNet .links line.hi { stroke-opacity: .95; }
+#voiceNet .links line.dim { stroke-opacity: .12; }
+#voiceNet .nd { cursor: pointer; outline: none; transition: opacity .2s; }
+#voiceNet .nd circle { fill: #5a6672; stroke: var(--bg); stroke-width: 1.5; }
+#voiceNet .nd.tony circle { fill: var(--red); stroke: #fff; stroke-width: 2.5; }
+#voiceNet .nd.dim { opacity: .28; }
+#voiceNet .nd.focus circle, #voiceNet .nd:focus-visible circle { stroke: var(--arc); stroke-width: 2.5; }
+#voiceNet .nm { font: 11px var(--f-mono); fill: var(--fg); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+#voiceNet .nm.off { opacity: 0; }
+#voiceNet .nm.show { opacity: 1; }
+#voiceNet .nd.tony .nm { font-weight: 600; }
+.voice-legend { justify-content: flex-start; gap: 8px 22px; }
+.voice-legend .key { display: inline-flex; align-items: center; gap: 8px; font: 11.5px var(--f-mono); color: var(--muted); }
+.voice-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.voice-legend .k-tony { background: var(--red); box-shadow: 0 0 0 2px #fff; }
+.voice-legend .k-other { background: #5a6672; }
+.voice-legend .k-link { width: 22px; height: 4px; border-radius: 2px; background: var(--red); }
+.voice-legend .k-mark { width: 8px; height: 8px; background: var(--arc); }
+
+/* ---------- receptionScatter.js: critics score vs worldwide gross, area = budget, red = Tony's films ----------
+   Lives in a closed <details> side panel at the end of #voice; built the first time it is opened. */
+.side-panel { margin-top: 40px; }
+.side-panel summary { cursor: pointer; font: 600 12px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-soft); }
+.side-panel summary:hover, .side-panel summary:focus-visible { color: var(--fg); outline: none; }
+.side-panel[open] summary { color: var(--muted); margin-bottom: 18px; }
+.side-panel h3 { font-size: clamp(20px, 2.3vw, 26px); line-height: 1.15; max-width: 40ch; }
+.side-panel .prose-s { max-width: 70ch; margin-top: 12px; color: var(--fg-soft); }
+#businessChart { width: 100%; min-width: 760px; display: block; overflow: visible; }
+#businessChart .axis text { font: 11px var(--f-mono); fill: var(--muted); }
+#businessChart .axis path, #businessChart .axis line { stroke: #2a3947; }
+#businessChart .gridl { stroke: #18222c; }
+#businessChart .ttl { font: 11px var(--f-mono); letter-spacing: .1em; fill: var(--muted); text-transform: uppercase; }
+#businessChart .pt { fill: #6b7884; fill-opacity: .7; stroke: var(--bg); stroke-width: 1.2; cursor: pointer; outline: none; }
+#businessChart .pt.tony { fill: var(--red); fill-opacity: .85; }
+#businessChart .pt.on { stroke: #fff; stroke-width: 2.2; fill-opacity: 1; }
+#businessChart .med { stroke: #6b7884; stroke-dasharray: 5 5; }
+#businessChart .med.tony { stroke: var(--red); }
+#businessChart .med-l { font: 11.5px var(--f-mono); fill: var(--muted); }
+#businessChart .med-l.tony { fill: #ff8a75; }
+#businessChart .labels text { font: 600 12px var(--f-mono); fill: var(--fg); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.scatter-legend { justify-content: flex-start; gap: 8px 22px; align-items: center; }
+.scatter-legend .key { display: inline-flex; align-items: center; gap: 8px; font: 11.5px var(--f-mono); color: var(--muted); }
+.scatter-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.scatter-legend .k-tony { background: var(--red); }
+.scatter-legend .k-other { background: #6b7884; }
+.scatter-legend .k-size { border: 1px solid var(--muted); background: none; }
+.scatter-legend .k-med { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed #6b7884; }
+.scatter-legend .k-med.tony { border-top-color: var(--red); }
+
+/* ---------- endgameReach.js: Endgame gross by territory (symbol map) ---------- */
+.endgame-block { margin-top: 72px; }
+.endgame-block h3 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.12; max-width: 30ch; }
+.endgame-block .prose-s { max-width: 62ch; margin-top: 14px; color: var(--fg-soft); }
+.endgame-block .chart-box { margin-top: 22px; }
+#endgameMapChart { width: 100%; min-width: 760px; display: block; overflow: visible; }
+#endgameMapChart .ttl { font: 11px var(--f-mono); letter-spacing: .1em; fill: var(--muted); text-transform: uppercase; }
+#endgameMapChart .sphere { fill: #0a1018; stroke: var(--line); }
+#endgameMapChart .land { fill: #141d27; stroke: #0a1018; stroke-width: .5; }
+#endgameMapChart .land.in { fill: #1e2b38; }
+#endgameMapChart .land.na { fill: #10161e; }
+#endgameMapChart .sym { fill: var(--red); fill-opacity: .55; stroke: #ff8a75; stroke-width: 1; cursor: pointer; outline: none; }
+#endgameMapChart .sym.on { fill-opacity: .85; stroke: #fff; stroke-width: 2; }
+#endgameMapChart .labels text { font: 11.5px var(--f-mono); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+#endgameMapChart .labels .n { fill: var(--fg); font-weight: 600; }
+#endgameMapChart .labels .v { fill: var(--muted); }
+#endgameMapChart .size-key circle { fill: none; stroke: var(--muted); }
+#endgameMapChart .size-key line { stroke: var(--muted); stroke-dasharray: 2 2; }
+#endgameMapChart .size-key text { font: 11px var(--f-mono); fill: var(--muted); }
+
+/* ---------- phones: my views draw a compact geometry (js/core/responsive.js), so they no longer need 760px ---------- */
+@media (max-width: 640px) {
+  #businessChart, #endgameMapChart { min-width: 0; }
+  .voice-net figcaption { min-height: 0; }
+  .voice-net figcaption b { font-size: 19px; }
+  .side-panel { padding: 16px; }
+  .endgame-block { margin-top: 48px; }
+}
 
 /* ---------- temporalLoom.js: every Tony Stark variant as a thread through era gates ----------
    Three layers in one box: baked threads (canvas), the touched thread (canvas), gates/labels/axis (SVG). */
@@ -202,7 +334,7 @@
 .snap figcaption { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 12px; }
 
 @media (max-width: 860px) {
-  .hall-grid { grid-template-columns: minmax(0, 1fr); }
+  .hall-grid, .voice-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
     .suit-panel dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }

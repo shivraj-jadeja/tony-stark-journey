@@ -7,12 +7,21 @@
   <meta name="description" content="A data story of Tony Stark from the 1963 comics to the MCU to Doctor Doom. CSE 478, Fall 2026.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"></noscript>
   <link rel="preload" as="image" href="assets/img/hero-jericho-1920.webp" imagesrcset="assets/img/hero-jericho-960.webp 960w, assets/img/hero-jericho-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/charts.css">
   <script defer src="js/vendor/d3.v7.9.0.min.js"></script>
   <script type="module" src="js/main.js"></script>
+  <link rel="modulepreload" href="js/core/data.js">
+  <link rel="modulepreload" href="js/core/lazy.js">
+  <link rel="modulepreload" href="js/core/scrollReactor.js">
+  <link rel="modulepreload" href="js/core/selection.js">
+  <link rel="modulepreload" href="js/core/responsive.js">
+  <link rel="modulepreload" href="js/core/format.js">
+  <link rel="modulepreload" href="js/views/storyStats.js">
 </head>
 <body>
   <!-- Fixed background reactor. Charges as the reader scrolls down, discharges scrolling up (js/core/scrollReactor.js). -->
@@ -82,6 +91,15 @@
           <div class="tip" id="comicsTip"></div>
         </div>
         <div class="legend" id="comicsLegend"></div>
+
+        <div class="sales-block" id="comicSales">
+          <h3>Each issue sold about 190,000 copies in the 1980s. By 2003, 41,000. The 2008 film lifted it only to about 50,000.</h3>
+          <div class="chart-box" id="comicSalesBox">
+            <svg id="comicSalesChart" viewBox="0 0 980 270" role="img" aria-label="Line chart of average paid copies per issue of the main Iron Man comic, 1980 to 2011, on the same year axis as the chart above. Gaps where no statement was filed. Focus the chart and use the left and right arrow keys to step through years."></svg>
+            <div class="tip" id="comicSalesTip"></div>
+          </div>
+          <p class="note mt">Source: <a href="https://comichron.com/titlespotlights/ironman.html" target="_blank" rel="noopener">Comichron</a>, Iron Man sales from the yearly USPS Statements of Ownership, copied 2026-11-29. Values are as printed in the statements. No statements for 2005&ndash;07 or after 2011, so those years are gaps, not estimates. The 1983 statement repeats 1982 (filed in error) and is not plotted. Same year axis as the chart above.</p>
+        </div>
       </div>
     </section>
 
@@ -133,6 +151,44 @@
           <div class="tip" id="timelineTip"></div>
         </div>
         <p class="note mt">Suits use in-universe build dates. Films use real-world release dates. Inside the shaded window, horizontal position is not a date: the dataset only says "May–Dec 2012".</p>
+      </div>
+    </section>
+
+    <!-- 4b · His voice: dialogue share + who-talks-to-whom network -->
+    <section id="voice" data-year="2008–19" data-label="His voice">
+      <div class="wrap">
+        <div class="eyebrow">Interlude · His voice</div>
+        <h2>In 2008 Tony spoke a third of the lines. By Endgame, one in eight.</h2>
+        <div class="prose">
+          <p>Tony has the most lines in every Avengers film, but his share falls from 37% in <strong>Iron Man</strong> to 13% in <strong>Endgame</strong>. In Spider-Man: Homecoming he is fourth, at 6%. The films without a bar are ones he does not speak in.</p>
+          <p>The network shows who talks to whom: a link means one character's line directly follows the other's. In Iron Man his strongest link is Pepper Potts, 153 hand-offs. In Endgame it is Steve Rogers. <strong>Click a film</strong> to see its network, and hover a character to mark every film they speak in.</p>
+        </div>
+        <div class="chart-box voice-grid" id="voiceBox">
+          <svg id="voiceBars" viewBox="0 0 540 554" role="img" aria-label="Bar chart of Tony Stark's share of each film's dialogue, 18 MCU films in release order. Use the arrow keys to move between films and Enter to show a film's network."></svg>
+          <figure class="voice-net">
+            <figcaption><b id="voiceTitle">–</b><span class="note" id="voiceSummary" aria-live="polite"></span></figcaption>
+            <svg id="voiceNet" viewBox="0 0 600 560" role="img" aria-label="Who-speaks-after-whom network for the selected film. Circle area is lines spoken, link width is hand-offs. Tab into it and use the arrow keys to move between characters."></svg>
+          </figure>
+          <div class="tip" id="voiceTip"></div>
+        </div>
+        <div class="legend voice-legend" aria-hidden="true">
+          <span class="key"><i class="k-tony"></i>Tony Stark</span>
+          <span class="key"><i class="k-other"></i>Other characters (circle area = lines)</span>
+          <span class="key"><i class="k-link"></i>Tony's links (width = hand-offs)</span>
+          <span class="key"><i class="k-mark"></i>Film the hovered character speaks in</span>
+        </div>
+        <p class="note mt">Source: <a href="https://www.kaggle.com/datasets/pdunton/marvel-cinematic-universe-dialogue" target="_blank" rel="noopener">MCU Dialogue</a> (Kaggle, pdunton), 15,724 lines in 18 films. Counts only, no script text. The source has no scene breaks, so links can cross a scene cut: only links with 3 or more hand-offs are drawn, and only characters with 5 or more lines. Node positions come from a force layout; distance between nodes is not a measured quantity.</p>
+        <details class="panel side-panel" id="business">
+          <summary>Side note: was Tony good for business?</summary>
+          <h3>Tony&rsquo;s nine films made a median $1.2 billion. The other 21 Marvel films: $714 million.</h3>
+          <p class="prose-s">Each circle is a Marvel film from 2008 to 2022, placed by its Rotten Tomatoes critics score and its worldwide gross. Red circles are the films where Robert Downey Jr. plays Tony Stark. Six of his nine passed $1 billion, against four of the other 21. Part of that is the team-ups: four of them are Avengers films, and those had the three biggest budgets in the set (circle area). Good reviews help less than you might expect: <strong>Black Panther</strong> scored 96% and made $1.34 billion, while <strong>Endgame</strong> at 94% made twice that.</p>
+          <div class="chart-box" id="businessBox">
+            <svg id="businessChart" viewBox="0 0 980 540" role="img" aria-label="Scatter plot of 30 Marvel films: Rotten Tomatoes critics score against worldwide gross, circle area is budget, red for the nine Tony Stark films. Dashed lines mark each group's median gross. Tab into the chart and use the arrow keys to move between films, highest gross first."></svg>
+            <div class="tip" id="businessTip"></div>
+          </div>
+          <div class="legend scatter-legend" id="businessLegend" aria-hidden="true"></div>
+          <p class="note mt">Source: Kaggle &ldquo;What Is The Best Performing Marvel Movie&rdquo; (joebeachcapital), figures from The Numbers and Rotten Tomatoes. 30 films, none left out. Grosses and budgets in US dollars, not adjusted for inflation. A film counts as Tony&rsquo;s when Robert Downey Jr. plays Tony Stark in it (from <code>films.csv</code>).</p>
+        </details>
       </div>
     </section>
 
@@ -196,6 +252,16 @@
         </figcaption>
       </figure>
       <dl class="spec" id="mk85Spec"></dl>
+
+      <div class="endgame-block" id="endgameMap">
+        <h3>The world came to say goodbye. China alone paid $632 million to see him go.</h3>
+        <p class="prose-s">Ticket sales are the closest thing this story has to a count of who showed up. On its first day, April 26, 2019, Endgame took $157.5 million in North America. Outside it, audiences paid $2.04 billion. Each circle is one country, sized by what its audiences spent. China gave more than the next five countries combined. Hover a circle, or Tab into the map and use the arrow keys, to read the numbers.</p>
+        <div class="chart-box" id="endgameMapBox">
+          <svg id="endgameMapChart" viewBox="0 0 980 500" role="img" aria-label="Symbol map of Avengers: Endgame total box office in 45 territories outside North America. Circle area is total gross. China is by far the largest. Tab into the map and use the arrow keys to move between territories, largest first."></svg>
+          <div class="tip" id="endgameMapTip"></div>
+        </div>
+        <p class="note mt">Source: <a href="https://www.the-numbers.com/movie/Avengers-Endgame-(2019)#tab=box-office" target="_blank" rel="noopener">The Numbers</a>, box office by territory and the opening-day figure (which includes $60 million of preview shows), copied 2026-11-29. The 45 territories shown add up to $1.82 billion. The other $225.8 million is listed only as &ldquo;Rest of world&rdquo; and is not mapped. Hong Kong and Singapore are placed by coordinates because the map has no shape for them. Map: CSE 478 course demo world.geojson, Equal Earth projection, which keeps areas true but bends shapes near the edges.</p>
+      </div>
       </div>
     </section>
 
@@ -226,10 +292,14 @@
           <h3>Views</h3>
           <ul>
             <li>Comics issues per year<span class="tag done">BUILT</span></li>
+            <li>Iron Man comic sales per issue (line)<span class="tag done">BUILT</span></li>
             <li>Armory Rings (every armor)<span class="tag done">BUILT</span></li>
             <li>Zoomed suit timeline + box office<span class="tag done">BUILT</span></li>
+            <li>Dialogue share + talk network<span class="tag done">BUILT</span></li>
+            <li>Critics score vs box office (scatter, side note)<span class="tag done">BUILT</span></li>
             <li>Temporal Loom (variants)<span class="tag done">BUILT</span></li>
             <li>Mark 85 exploded scan<span class="tag next">REBUILD</span></li>
+            <li>Endgame by territory (symbol map)<span class="tag done">BUILT</span></li>
           </ul>
         </div>
         <div class="panel">
@@ -241,6 +311,11 @@
             <li><a href="https://github.com/fivethirtyeight/data/tree/master/comic-characters" target="_blank" rel="noopener">FiveThirtyEight comic characters</a> (CC BY 4.0)</li>
             <li><a href="https://www.wikidata.org/wiki/Q165524" target="_blank" rel="noopener">Wikidata</a> films, box office, media (CC0)</li>
             <li><a href="https://developer.imdb.com/non-commercial-datasets/" target="_blank" rel="noopener">IMDb ratings</a> (non-commercial)</li>
+            <li><a href="https://www.kaggle.com/datasets/pdunton/marvel-cinematic-universe-dialogue" target="_blank" rel="noopener">MCU Dialogue</a> (Kaggle, pdunton): line counts only</li>
+            <li>Kaggle &ldquo;What Is The Best Performing Marvel Movie&rdquo; (joebeachcapital): budgets, grosses, Rotten Tomatoes scores</li>
+            <li><a href="https://comichron.com/titlespotlights/ironman.html" target="_blank" rel="noopener">Comichron</a> Iron Man sales figures (USPS statements)</li>
+            <li><a href="https://www.the-numbers.com/movie/Avengers-Endgame-(2019)#tab=box-office" target="_blank" rel="noopener">The Numbers</a> Avengers: Endgame box office by territory and opening day</li>
+            <li>World map: world.geojson from the CSE 478 course demos (06 - Maps and Layouts)</li>
           </ul>
         </div>
         <div class="panel">

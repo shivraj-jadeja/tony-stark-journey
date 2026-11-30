@@ -4,7 +4,7 @@ Standard library only, so it runs on any Python 3.9+ without installs:
 
     python scripts/fetch_raw.py            # fetch everything missing
     python scripts/fetch_raw.py --force    # re-download everything
-    python scripts/fetch_raw.py fandom     # fetch one source (fandom, armor, variants, wikidata, fivethirtyeight, imdb)
+    python scripts/fetch_raw.py fandom     # fetch one source (fandom, armor, variants, wikidata, fivethirtyeight, imdb, openintro)
 
 Raw files are kept exactly as downloaded. Cleaning happens in build_processed.py.
 The Kaggle suit CSV cannot be fetched without a Kaggle login, so it is committed by hand
@@ -117,6 +117,16 @@ def fetch_wikidata():
         if needed(out):
             save(out, get("https://query.wikidata.org/sparql", {"query": query}, accept="text/csv"))
             time.sleep(5)
+
+
+# ---------------------------------------------------------------- OpenIntro
+def fetch_openintro():
+    """OpenIntro `mcu_films`: the 23 Infinity Saga films with runtime, rating, release date, opening weekend,
+    US and worldwide gross (OpenIntro cites IMDb). From the openintro R package's data-raw folder."""
+    print("OpenIntro MCU films")
+    out = RAW / "openintro" / "mcu_films.csv"
+    if needed(out):
+        save(out, get("https://raw.githubusercontent.com/OpenIntroStat/openintro/main/data-raw/mcu_films/mcu_films.csv"))
 
 
 # ---------------------------------------------------------------- IMDb
@@ -332,7 +342,7 @@ def fetch_variants():
 
 
 SOURCES = {"fivethirtyeight": fetch_fivethirtyeight, "wikidata": fetch_wikidata, "imdb": fetch_imdb, "fandom": fetch_fandom,
-           "armor": fetch_armor_pages, "variants": fetch_variants}
+           "armor": fetch_armor_pages, "variants": fetch_variants, "openintro": fetch_openintro}
 
 if __name__ == "__main__":
     picked = [a for a in sys.argv[1:] if not a.startswith("--")] or list(SOURCES)
