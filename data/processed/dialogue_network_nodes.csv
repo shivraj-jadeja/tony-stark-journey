@@ -1,0 +1,367 @@
+movie,short,year,character,name,lines,weighted_degree,is_tony
+Iron Man,IM,2008,TONY STARK,Tony Stark,252,463,True
+Iron Man,IM,2008,PEPPER POTTS,Pepper Potts,114,220,False
+Iron Man,IM,2008,JAMES RHODES,James Rhodes,67,126,False
+Iron Man,IM,2008,OBADIAH STANE,Obadiah Stane,52,98,False
+Iron Man,IM,2008,YINSEN,Yinsen,41,82,False
+Iron Man,IM,2008,JARVIS,Jarvis,34,66,False
+Iron Man,IM,2008,PHIL COULSON,Phil Coulson,18,34,False
+Iron Man,IM,2008,CHRISTINE EVERHART,Christine Everhart,16,32,False
+Iron Man,IM,2008,MAJOR ALLEN,Major Allen,15,23,False
+Iron Man,IM,2008,RAZA,Raza,12,22,False
+Iron Man,IM,2008,VIPER 1,Viper 1,8,16,False
+Iron Man,IM,2008,GENERAL GABRIEL,General Gabriel,8,16,False
+Iron Man,IM,2008,VIPER 2,Viper 2,6,10,False
+Iron Man,IM,2008,ABU,Abu,5,10,False
+Iron Man 2,IM2,2010,TONY STARK,Tony Stark,339,650,True
+Iron Man 2,IM2,2010,PEPPER POTTS,Pepper Potts,164,317,False
+Iron Man 2,IM2,2010,JAMES RHODES,James Rhodes,84,167,False
+Iron Man 2,IM2,2010,JUSTIN HAMMER,Justin Hammer,82,157,False
+Iron Man 2,IM2,2010,NATASHA ROMANOFF,Natasha Romanoff,56,111,False
+Iron Man 2,IM2,2010,HAPPY HOGAN,Happy Hogan,42,78,False
+Iron Man 2,IM2,2010,IVAN VANKO,Ivan Vanko,37,72,False
+Iron Man 2,IM2,2010,SENATOR STERN,Senator Stern,29,58,False
+Iron Man 2,IM2,2010,NICK FURY,Nick Fury,28,56,False
+Iron Man 2,IM2,2010,JARVIS,Jarvis,20,39,False
+Iron Man 2,IM2,2010,CHRISTINE EVERHART,Christine Everhart,16,31,False
+Iron Man 2,IM2,2010,PHIL COULSON,Phil Coulson,12,23,False
+Iron Man 2,IM2,2010,POLICE OFFICER,Police Officer,8,16,False
+Iron Man 2,IM2,2010,MARSHAL,Marshal,7,14,False
+Iron Man 2,IM2,2010,NEWS REPORTER,News Reporter,6,12,False
+Iron Man 2,IM2,2010,GENERAL,General,6,12,False
+Iron Man 2,IM2,2010,JACK,Jack,5,9,False
+Iron Man 2,IM2,2010,MAJOR ALLEN,Major Allen,5,10,False
+Iron Man 2,IM2,2010,STRAWBERRY MAN,Strawberry Man,5,10,False
+Captain America: The First Avenger,,2011,STEVE ROGERS,Steve Rogers,187,341,False
+Captain America: The First Avenger,,2011,PEGGY CARTER,Peggy Carter,76,144,False
+Captain America: The First Avenger,,2011,COL. CHESTER PHILLIPS,Col. Chester Phillips,60,107,False
+Captain America: The First Avenger,,2011,BUCKY BARNES,Bucky Barnes,42,76,False
+Captain America: The First Avenger,,2011,RED SKULL,Red Skull,41,62,False
+Captain America: The First Avenger,,2011,DR. ABRAHAM ERSKINE,Dr. Abraham Erskine,37,72,False
+Captain America: The First Avenger,,2011,DR. ARNIM ZOLA,Dr. Arnim Zola,30,58,False
+Captain America: The First Avenger,,2011,HOWARD STARK,Howard Stark,23,39,False
+Captain America: The First Avenger,,2011,SENATOR BRANDT,Senator Brandt,11,19,False
+Captain America: The First Avenger,,2011,DUM DUM DUGAN,Dum Dum Dugan,10,19,False
+Captain America: The First Avenger,,2011,JAMES MONTGOMERY FALSWORTH,James Montgomery Falsworth,8,15,False
+Captain America: The First Avenger,,2011,JIM MORITA,Jim Morita,8,16,False
+Captain America: The First Avenger,,2011,GABE JONES,Gabe Jones,8,15,False
+Captain America: The First Avenger,,2011,TOWER KEEPER,Tower Keeper,7,9,False
+Captain America: The First Avenger,,2011,4F DOCTOR,4f Doctor,7,12,False
+Captain America: The First Avenger,,2011,SHIELD LIEUTENANT,Shield Lieutenant,6,6,False
+Captain America: The First Avenger,,2011,USO SINGER,Uso Singer,6,10,False
+Captain America: The First Avenger,,2011,SEARCH TEAM LEADER,Search Team Leader,5,6,False
+Captain America: The First Avenger,,2011,BRANDT’S AIDE,Brandt’s Aide,5,7,False
+Captain America: The First Avenger,,2011,SHIELD AGENT,Shield Agent,5,8,False
+Captain America: The First Avenger,,2011,NICK FURY,Nick Fury,5,9,False
+Captain America: The First Avenger,,2011,PVT. LORRAINE,Pvt. Lorraine,5,10,False
+Thor,,2011,THOR,Thor,169,318,False
+Thor,,2011,JANE FOSTER,Jane Foster,120,232,False
+Thor,,2011,LOKI,Loki,91,179,False
+Thor,,2011,ERIK SELVIG,Erik Selvig,69,134,False
+Thor,,2011,VOLSTAGG,Volstagg,62,120,False
+Thor,,2011,FANDRAL,Fandral,49,98,False
+Thor,,2011,ODIN,Odin,47,94,False
+Thor,,2011,SIF,Sif,44,87,False
+Thor,,2011,DARCY LEWIS,Darcy Lewis,40,79,False
+Thor,,2011,PHIL COULSON,Phil Coulson,26,47,False
+Thor,,2011,FRIGGA,Frigga,22,44,False
+Thor,,2011,LAUFEY,Laufey,19,37,False
+Thor,,2011,HEIMDALL,Heimdall,18,35,False
+Thor,,2011,HOGUN,Hogun,10,20,False
+Thor,,2011,ADMISSIONS NURSE,Admissions Nurse,8,16,False
+Thor,,2011,ISABELA,Isabela,5,8,False
+Thor,,2011,DRUNK TOWNIE JAKE,Drunk Townie Jake,5,7,False
+Thor,,2011,JAPSER SITWELL,Japser Sitwell,5,3,False
+The Avengers,AVG,2012,TONY STARK,Tony Stark,152,302,True
+The Avengers,AVG,2012,STEVE ROGERS,Steve Rogers,122,235,False
+The Avengers,AVG,2012,NICK FURY,Nick Fury,110,207,False
+The Avengers,AVG,2012,NATASHA ROMANOFF,Natasha Romanoff,97,190,False
+The Avengers,AVG,2012,BRUCE BANNER,Bruce Banner,84,162,False
+The Avengers,AVG,2012,LOKI,Loki,68,130,False
+The Avengers,AVG,2012,THOR,Thor,47,92,False
+The Avengers,AVG,2012,CLINT BARTON,Clint Barton,43,84,False
+The Avengers,AVG,2012,PHIL COULSON,Phil Coulson,42,81,False
+The Avengers,AVG,2012,PEPPER POTTS,Pepper Potts,29,57,False
+The Avengers,AVG,2012,MARIA HILL,Maria Hill,27,46,False
+The Avengers,AVG,2012,ERIK SELVIG,Erik Selvig,19,37,False
+The Avengers,AVG,2012,JARVIS,Jarvis,13,24,False
+The Avengers,AVG,2012,SECURITY GUARD,Security Guard,12,24,False
+The Avengers,AVG,2012,COUNCILMAN,Councilman,11,22,False
+The Avengers,AVG,2012,THE OTHER,The Other,7,12,False
+The Avengers,AVG,2012,INTERCOM VOICE,Intercom Voice,7,12,False
+The Avengers,AVG,2012,COUNCILWOMAN,Councilwoman,6,11,False
+The Avengers,AVG,2012,GEORGI LUCHKOV,Georgi Luchkov,6,10,False
+Iron Man 3,IM3,2013,TONY STARK,Tony Stark,371,697,True
+Iron Man 3,IM3,2013,PEPPER POTTS,Pepper Potts,91,178,False
+Iron Man 3,IM3,2013,JAMES RHODES,James Rhodes,63,117,False
+Iron Man 3,IM3,2013,MAYA HANSEN,Maya Hansen,63,122,False
+Iron Man 3,IM3,2013,ALDRICH KILLIAN,Aldrich Killian,58,112,False
+Iron Man 3,IM3,2013,HAPPY HOGAN,Happy Hogan,54,106,False
+Iron Man 3,IM3,2013,HARLEY KEENER,Harley Keener,53,105,False
+Iron Man 3,IM3,2013,JARVIS,Jarvis,44,87,False
+Iron Man 3,IM3,2013,ERIC SAVIN,Eric Savin,21,40,False
+Iron Man 3,IM3,2013,GARY,Gary,20,39,False
+Iron Man 3,IM3,2013,TREVOR SLATTERY,Trevor Slattery,17,34,False
+Iron Man 3,IM3,2013,THE MANDARIN,The Mandarin,16,23,False
+Iron Man 3,IM3,2013,PRESIDENT ELLIS,President Ellis,11,14,False
+Iron Man 3,IM3,2013,BRANDT,Brandt,10,20,False
+Iron Man 3,IM3,2013,GUARD #2,Guard #2,7,14,False
+Iron Man 3,IM3,2013,MAN,Man,7,9,False
+Iron Man 3,IM3,2013,BRUCE BANNER,Bruce Banner,7,14,False
+Iron Man 3,IM3,2013,MRS. DAVIS,Mrs. Davis,6,12,False
+Iron Man 3,IM3,2013,VICE PRESIDENT,Vice President,6,11,False
+Iron Man 3,IM3,2013,ROSE HILLS SHERIFF,Rose Hills Sheriff,5,10,False
+Iron Man 3,IM3,2013,JACK TAGGART,Jack Taggart,5,10,False
+Thor: The Dark World,,2013,THOR,Thor,149,279,False
+Thor: The Dark World,,2013,JANE FOSTER,Jane Foster,111,202,False
+Thor: The Dark World,,2013,LOKI,Loki,86,167,False
+Thor: The Dark World,,2013,ODIN,Odin,64,117,False
+Thor: The Dark World,,2013,DARCY LEWIS,Darcy Lewis,59,107,False
+Thor: The Dark World,,2013,ERIK SELVIG,Erik Selvig,29,56,False
+Thor: The Dark World,,2013,FRIGGA,Frigga,26,51,False
+Thor: The Dark World,,2013,MALEKITH,Malekith,24,47,False
+Thor: The Dark World,,2013,RICHARD,Richard,23,46,False
+Thor: The Dark World,,2013,IAN BOOTHBY,Ian Boothby,22,39,False
+Thor: The Dark World,,2013,SIF,Sif,17,33,False
+Thor: The Dark World,,2013,HEIMDALL,Heimdall,17,33,False
+Thor: The Dark World,,2013,VOLSTAGG,Volstagg,8,16,False
+Thor: The Dark World,,2013,FANDRAL,Fandral,8,14,False
+Thor: The Dark World,,2013,THE COLLECTOR,The Collector,8,13,False
+Thor: The Dark World,,2013,ALGRIM,Algrim,7,12,False
+Captain America: The Winter Soldier,,2014,STEVE ROGERS,Steve Rogers,224,426,False
+Captain America: The Winter Soldier,,2014,NATASHA ROMANOFF,Natasha Romanoff,112,202,False
+Captain America: The Winter Soldier,,2014,NICK FURY,Nick Fury,69,138,False
+Captain America: The Winter Soldier,,2014,SAM WILSON,Sam Wilson,68,130,False
+Captain America: The Winter Soldier,,2014,ALEXANDER PIERCE,Alexander Pierce,55,87,False
+Captain America: The Winter Soldier,,2014,BROCK RUMLOW,Brock Rumlow,34,50,False
+Captain America: The Winter Soldier,,2014,MARIA HILL,Maria Hill,23,41,False
+Captain America: The Winter Soldier,,2014,JASPER SITWELL,Jasper Sitwell,21,38,False
+Captain America: The Winter Soldier,,2014,FURY'S CAR,Fury's Car,14,28,False
+Captain America: The Winter Soldier,,2014,SHIELD COMPUTER,Shield Computer,13,23,False
+Captain America: The Winter Soldier,,2014,BUCKY BARNES,Bucky Barnes,13,26,False
+Captain America: The Winter Soldier,,2014,DR. ARNIM ZOLA,Dr. Arnim Zola,13,25,False
+Captain America: The Winter Soldier,,2014,SHARON CARTER,Sharon Carter,12,22,False
+Captain America: The Winter Soldier,,2014,COUNCILMAN ROCKWELL,Councilman Rockwell,9,14,False
+Captain America: The Winter Soldier,,2014,DOCTOR,Doctor,8,8,False
+Captain America: The Winter Soldier,,2014,PEGGY CARTER,Peggy Carter,7,13,False
+Captain America: The Winter Soldier,,2014,FRENCH PIRATE #1,French Pirate #1,5,5,False
+Captain America: The Winter Soldier,,2014,CHARLIE WEAPONS TECH,Charlie Weapons Tech,5,6,False
+Captain America: The Winter Soldier,,2014,SENATOR STERN,Senator Stern,5,10,False
+Ant-Man,,2015,SCOTT LANG,Scott Lang,232,439,False
+Ant-Man,,2015,HANK PYM,Hank Pym,141,268,False
+Ant-Man,,2015,HOPE VAN DYNE,Hope Van Dyne,90,178,False
+Ant-Man,,2015,LUIS,Luis,86,168,False
+Ant-Man,,2015,DARREN CROSS,Darren Cross,53,93,False
+Ant-Man,,2015,"JAMES ""JIM"" PAXTON","James ""jim"" Paxton",46,82,False
+Ant-Man,,2015,DAVE,Dave,34,68,False
+Ant-Man,,2015,KURT,Kurt,28,54,False
+Ant-Man,,2015,CASSIE LANG,Cassie Lang,24,48,False
+Ant-Man,,2015,MAGGIE LANG,Maggie Lang,15,30,False
+Ant-Man,,2015,SAM WILSON,Sam Wilson,14,21,False
+Ant-Man,,2015,DALE,Dale,10,20,False
+Ant-Man,,2015,MITCHELL CARSON,Mitchell Carson,9,16,False
+Ant-Man,,2015,HOWARD STARK,Howard Stark,5,9,False
+Avengers: Age of Ultron,AoU,2015,TONY STARK,Tony Stark,173,334,True
+Avengers: Age of Ultron,AoU,2015,STEVE ROGERS,Steve Rogers,133,257,False
+Avengers: Age of Ultron,AoU,2015,BRUCE BANNER,Bruce Banner,83,165,False
+Avengers: Age of Ultron,AoU,2015,ULTRON,Ultron,81,161,False
+Avengers: Age of Ultron,AoU,2015,NATASHA ROMANOFF,Natasha Romanoff,79,150,False
+Avengers: Age of Ultron,AoU,2015,CLINT BARTON,Clint Barton,69,131,False
+Avengers: Age of Ultron,AoU,2015,THOR,Thor,55,100,False
+Avengers: Age of Ultron,AoU,2015,WANDA MAXIMOFF,Wanda Maximoff,36,72,False
+Avengers: Age of Ultron,AoU,2015,NICK FURY,Nick Fury,26,52,False
+Avengers: Age of Ultron,AoU,2015,PIETRO MAXIMOFF,Pietro Maximoff,24,45,False
+Avengers: Age of Ultron,AoU,2015,JARVIS,Jarvis,24,48,False
+Avengers: Age of Ultron,AoU,2015,MARIA HILL,Maria Hill,24,45,False
+Avengers: Age of Ultron,AoU,2015,JAMES RHODES,James Rhodes,20,38,False
+Avengers: Age of Ultron,AoU,2015,VISION,Vision,19,38,False
+Avengers: Age of Ultron,AoU,2015,DR. HELEN CHO,Dr. Helen Cho,17,34,False
+Avengers: Age of Ultron,AoU,2015,LAURA BARTON,Laura Barton,16,32,False
+Avengers: Age of Ultron,AoU,2015,FRIDAY,Friday,13,26,False
+Avengers: Age of Ultron,AoU,2015,BARON WOLFGANG VON STRUCKER,Baron Wolfgang Von Strucker,12,8,False
+Avengers: Age of Ultron,AoU,2015,ULYSSES KLAUE,Ulysses Klaue,7,11,False
+Avengers: Age of Ultron,AoU,2015,ERIK SELVIG,Erik Selvig,6,11,False
+Captain America: Civil War,CW,2016,TONY STARK,Tony Stark,168,321,True
+Captain America: Civil War,CW,2016,STEVE ROGERS,Steve Rogers,154,302,False
+Captain America: Civil War,CW,2016,PETER PARKER,Peter Parker,73,145,False
+Captain America: Civil War,CW,2016,NATASHA ROMANOFF,Natasha Romanoff,64,121,False
+Captain America: Civil War,CW,2016,SAM WILSON,Sam Wilson,63,120,False
+Captain America: Civil War,CW,2016,BUCKY BARNES,Bucky Barnes,45,86,False
+Captain America: Civil War,CW,2016,WANDA MAXIMOFF,Wanda Maximoff,35,69,False
+Captain America: Civil War,CW,2016,HELMUT ZEMO,Helmut Zemo,32,62,False
+Captain America: Civil War,CW,2016,VISION,Vision,31,62,False
+Captain America: Civil War,CW,2016,T'CHALLA,T'Challa,28,53,False
+Captain America: Civil War,CW,2016,CLINT BARTON,Clint Barton,27,52,False
+Captain America: Civil War,CW,2016,SHARON CARTER,Sharon Carter,26,46,False
+Captain America: Civil War,CW,2016,JAMES RHODES,James Rhodes,25,46,False
+Captain America: Civil War,CW,2016,SCOTT LANG,Scott Lang,22,44,False
+Captain America: Civil War,CW,2016,SECRETARY ROSS,Secretary Ross,16,32,False
+Captain America: Civil War,CW,2016,FRIDAY,Friday,16,31,False
+Captain America: Civil War,CW,2016,MAY PARKER,May Parker,10,20,False
+Captain America: Civil War,CW,2016,VASILY KARPOV,Vasily Karpov,9,16,False
+Captain America: Civil War,CW,2016,BROCK RUMLOW,Brock Rumlow,8,13,False
+Captain America: Civil War,CW,2016,T'CHAKA,T'Chaka,7,12,False
+Captain America: Civil War,CW,2016,EVERETT ROSS,Everett Ross,6,11,False
+Captain America: Civil War,CW,2016,HOWARD STARK,Howard Stark,6,12,False
+Captain America: Civil War,CW,2016,GERMAN INNKEEPER,German Innkeeper,6,12,False
+Captain America: Civil War,CW,2016,MARIA STARK,Maria Stark,5,10,False
+Captain America: Civil War,CW,2016,YOUNG TONY STARK,Young Tony Stark,5,10,False
+Guardians of the Galaxy Vol. 2,,2017,PETER QUILL,Peter Quill,187,367,False
+Guardians of the Galaxy Vol. 2,,2017,ROCKET,Rocket,120,234,False
+Guardians of the Galaxy Vol. 2,,2017,GAMORA,Gamora,106,210,False
+Guardians of the Galaxy Vol. 2,,2017,DRAX,Drax,80,158,False
+Guardians of the Galaxy Vol. 2,,2017,YONDU,Yondu,69,129,False
+Guardians of the Galaxy Vol. 2,,2017,EGO,Ego,57,111,False
+Guardians of the Galaxy Vol. 2,,2017,MANTIS,Mantis,46,92,False
+Guardians of the Galaxy Vol. 2,,2017,NEBULA,Nebula,36,71,False
+Guardians of the Galaxy Vol. 2,,2017,TASERFACE,Taserface,17,29,False
+Guardians of the Galaxy Vol. 2,,2017,AYESHA,Ayesha,16,24,False
+Guardians of the Galaxy Vol. 2,,2017,KRAGLIN,Kraglin,15,29,False
+Guardians of the Galaxy Vol. 2,,2017,GROOT,Groot,15,30,False
+Guardians of the Galaxy Vol. 2,,2017,STAKAR,Stakar,9,13,False
+Guardians of the Galaxy Vol. 2,,2017,MEREDITH QUILL,Meredith Quill,5,9,False
+Spider-Man: Homecoming,HC,2017,PETER PARKER,Peter Parker,432,805,False
+Spider-Man: Homecoming,HC,2017,NED LEEDS,Ned Leeds,134,249,False
+Spider-Man: Homecoming,HC,2017,ADRIAN TOOMES,Adrian Toomes,95,175,False
+Spider-Man: Homecoming,HC,2017,TONY STARK,Tony Stark,75,150,True
+Spider-Man: Homecoming,HC,2017,LIZ TOOMES,Liz Toomes,71,137,False
+Spider-Man: Homecoming,HC,2017,KAREN,Karen,67,127,False
+Spider-Man: Homecoming,HC,2017,HAPPY HOGAN,Happy Hogan,60,117,False
+Spider-Man: Homecoming,HC,2017,MAY PARKER,May Parker,35,64,False
+Spider-Man: Homecoming,HC,2017,PHINEAS MASON,Phineas Mason,35,70,False
+Spider-Man: Homecoming,HC,2017,HERMAN SCHULTZ,Herman Schultz,29,53,False
+Spider-Man: Homecoming,HC,2017,FLASH THOMPSON,Flash Thompson,24,39,False
+Spider-Man: Homecoming,HC,2017,AARON DAVIS,Aaron Davis,22,44,False
+Spider-Man: Homecoming,HC,2017,JACKSON BRICE,Jackson Brice,16,31,False
+Spider-Man: Homecoming,HC,2017,MR. HARRINGTON,Mr. Harrington,15,25,False
+Spider-Man: Homecoming,HC,2017,"MICHELLE ""MJ"" JONES","Michelle ""mj"" Jones",14,24,False
+Spider-Man: Homecoming,HC,2017,DORIS TOOMES,Doris Toomes,12,24,False
+Spider-Man: Homecoming,HC,2017,CHARLES MURPHY,Charles Murphy,10,18,False
+Spider-Man: Homecoming,HC,2017,MR. DELMAR,Mr. Delmar,10,17,False
+Spider-Man: Homecoming,HC,2017,ABRAHAM BROWN,Abraham Brown,10,20,False
+Spider-Man: Homecoming,HC,2017,BETTY BRANT,Betty Brant,8,14,False
+Spider-Man: Homecoming,HC,2017,PEPPER POTTS,Pepper Potts,7,14,False
+Spider-Man: Homecoming,HC,2017,STEVE ROGERS,Steve Rogers,7,7,False
+Spider-Man: Homecoming,HC,2017,NEWS ANCHOR,News Anchor,6,11,False
+Spider-Man: Homecoming,HC,2017,CINDY MOON,Cindy Moon,6,7,False
+Spider-Man: Homecoming,HC,2017,JASON IONELLO,Jason Ionello,5,7,False
+Spider-Man: Homecoming,HC,2017,MAN,Man,5,9,False
+Thor: Ragnarok,,2017,THOR,Thor,298,581,False
+Thor: Ragnarok,,2017,VALKYRIE,Valkyrie,78,145,False
+Thor: Ragnarok,,2017,LOKI,Loki,75,149,False
+Thor: Ragnarok,,2017,BRUCE BANNER,Bruce Banner,63,126,False
+Thor: Ragnarok,,2017,HULK,Hulk,41,80,False
+Thor: Ragnarok,,2017,GRANDMASTER,Grandmaster,38,71,False
+Thor: Ragnarok,,2017,HELA,Hela,32,52,False
+Thor: Ragnarok,,2017,KORG,Korg,26,51,False
+Thor: Ragnarok,,2017,ODIN,Odin,25,49,False
+Thor: Ragnarok,,2017,STEPHEN STRANGE,Stephen Strange,18,36,False
+Thor: Ragnarok,,2017,SKURGE,Skurge,15,29,False
+Thor: Ragnarok,,2017,SURTUR,Surtur,13,26,False
+Thor: Ragnarok,,2017,HEIMDALL,Heimdall,13,26,False
+Thor: Ragnarok,,2017,ACTOR THOR,Actor Thor,12,22,False
+Thor: Ragnarok,,2017,ACTOR LOKI,Actor Loki,11,21,False
+Thor: Ragnarok,,2017,TOPAZ,Topaz,10,20,False
+Thor: Ragnarok,,2017,QUINJET,Quinjet,9,18,False
+Avengers: Infinity War,IW,2018,TONY STARK,Tony Stark,119,237,True
+Avengers: Infinity War,IW,2018,PETER QUILL,Peter Quill,81,162,False
+Avengers: Infinity War,IW,2018,THOR,Thor,75,150,False
+Avengers: Infinity War,IW,2018,THANOS,Thanos,70,135,False
+Avengers: Infinity War,IW,2018,STEPHEN STRANGE,Stephen Strange,57,113,False
+Avengers: Infinity War,IW,2018,ROCKET,Rocket,46,92,False
+Avengers: Infinity War,IW,2018,GAMORA,Gamora,45,90,False
+Avengers: Infinity War,IW,2018,BRUCE BANNER,Bruce Banner,45,85,False
+Avengers: Infinity War,IW,2018,PETER PARKER,Peter Parker,39,77,False
+Avengers: Infinity War,IW,2018,WANDA MAXIMOFF,Wanda Maximoff,30,57,False
+Avengers: Infinity War,IW,2018,DRAX,Drax,28,56,False
+Avengers: Infinity War,IW,2018,VISION,Vision,26,52,False
+Avengers: Infinity War,IW,2018,STEVE ROGERS,Steve Rogers,25,48,False
+Avengers: Infinity War,IW,2018,PEPPER POTTS,Pepper Potts,22,44,False
+Avengers: Infinity War,IW,2018,JAMES RHODES,James Rhodes,17,33,False
+Avengers: Infinity War,IW,2018,T'CHALLA,T'Challa,17,29,False
+Avengers: Infinity War,IW,2018,MANTIS,Mantis,17,34,False
+Avengers: Infinity War,IW,2018,EBONY MAW,Ebony Maw,16,25,False
+Avengers: Infinity War,IW,2018,NATASHA ROMANOFF,Natasha Romanoff,15,28,False
+Avengers: Infinity War,IW,2018,EITRI,Eitri,15,30,False
+Avengers: Infinity War,IW,2018,OKOYE,Okoye,11,21,False
+Avengers: Infinity War,IW,2018,WONG,Wong,10,20,False
+Avengers: Infinity War,IW,2018,RED SKULL,Red Skull,9,18,False
+Avengers: Infinity War,IW,2018,SAM WILSON,Sam Wilson,9,18,False
+Avengers: Infinity War,IW,2018,PROXIMA MIDNIGHT,Proxima Midnight,8,14,False
+Avengers: Infinity War,IW,2018,NEBULA,Nebula,8,16,False
+Avengers: Infinity War,IW,2018,BUCKY BARNES,Bucky Barnes,8,16,False
+Avengers: Infinity War,IW,2018,SECRETARY ROSS,Secretary Ross,8,16,False
+Avengers: Infinity War,IW,2018,GROOT,Groot,7,14,False
+Avengers: Infinity War,IW,2018,NICK FURY,Nick Fury,7,13,False
+Avengers: Infinity War,IW,2018,LOKI,Loki,6,11,False
+Avengers: Infinity War,IW,2018,SHURI,Shuri,6,12,False
+Avengers: Infinity War,IW,2018,MARIA HILL,Maria Hill,6,12,False
+Avengers: Infinity War,IW,2018,COLLECTOR,Collector,5,10,False
+Avengers: Infinity War,IW,2018,FRIDAY,Friday,5,10,False
+Black Panther,,2018,T'CHALLA,T'Challa,126,245,False
+Black Panther,,2018,SHURI,Shuri,87,153,False
+Black Panther,,2018,NAKIA,Nakia,71,134,False
+Black Panther,,2018,EVERETT ROSS,Everett Ross,57,111,False
+Black Panther,,2018,N'JADAKA (KILLMONGER),N'Jadaka (killmonger),53,91,False
+Black Panther,,2018,OKOYE,Okoye,53,99,False
+Black Panther,,2018,ULYSSES KLAUE,Ulysses Klaue,33,62,False
+Black Panther,,2018,ZURI,Zuri,21,38,False
+Black Panther,,2018,RAMONDA,Ramonda,21,38,False
+Black Panther,,2018,M'BAKU,M'Baku,20,40,False
+Black Panther,,2018,W'KABI,W'Kabi,20,35,False
+Black Panther,,2018,N'JOBU,N'Jobu,18,21,False
+Black Panther,,2018,MUSEUM DIRECTOR,Museum Director,8,16,False
+Black Panther,,2018,GRIOT,Griot,8,15,False
+Black Panther,,2018,T'CHAKA,T'Chaka,8,16,False
+Black Panther,,2018,YOUNG T'CHAKA,Young T'Chaka,7,12,False
+Black Panther,,2018,YOUNG ZURI,Young Zuri,5,9,False
+Black Panther,,2018,SON,Son,5,1,False
+Black Panther,,2018,MINING TRIBE ELDER,Mining Tribe Elder,5,8,False
+Avengers: Endgame,EG,2019,TONY STARK,Tony Stark,139,268,True
+Avengers: Endgame,EG,2019,STEVE ROGERS,Steve Rogers,119,218,False
+Avengers: Endgame,EG,2019,BRUCE BANNER,Bruce Banner,95,187,False
+Avengers: Endgame,EG,2019,NATASHA ROMANOFF,Natasha Romanoff,70,136,False
+Avengers: Endgame,EG,2019,THOR,Thor,70,135,False
+Avengers: Endgame,EG,2019,SCOTT LANG,Scott Lang,70,127,False
+Avengers: Endgame,EG,2019,ROCKET,Rocket,51,100,False
+Avengers: Endgame,EG,2019,CLINT BARTON,Clint Barton,45,80,False
+Avengers: Endgame,EG,2019,JAMES RHODES,James Rhodes,40,79,False
+Avengers: Endgame,EG,2019,THANOS,Thanos,38,70,False
+Avengers: Endgame,EG,2019,NEBULA,Nebula,33,65,False
+Avengers: Endgame,EG,2019,HOWARD STARK,Howard Stark,23,41,False
+Avengers: Endgame,EG,2019,GAMORA,Gamora,22,44,False
+Avengers: Endgame,EG,2019,BAD NEBULA,Bad Nebula,21,42,False
+Avengers: Endgame,EG,2019,FRIGGA,Frigga,19,38,False
+Avengers: Endgame,EG,2019,CAROL DANVERS,Carol Danvers,18,36,False
+Avengers: Endgame,EG,2019,ANCIENT ONE,Ancient One,16,31,False
+Avengers: Endgame,EG,2019,SAM WILSON,Sam Wilson,16,29,False
+Avengers: Endgame,EG,2019,PEPPER POTTS,Pepper Potts,15,30,False
+Avengers: Endgame,EG,2019,MORGAN STARK,Morgan Stark,13,20,False
+Avengers: Endgame,EG,2019,VALKYRIE,Valkyrie,12,23,False
+Avengers: Endgame,EG,2019,PETER QUILL,Peter Quill,8,14,False
+Avengers: Endgame,EG,2019,A1 STEVE,A1 Steve,8,14,False
+Avengers: Endgame,EG,2019,EBONY MAW,Ebony Maw,7,13,False
+Avengers: Endgame,EG,2019,PETER PARKER,Peter Parker,7,12,False
+Avengers: Endgame,EG,2019,FRIDAY,Friday,6,11,False
+Avengers: Endgame,EG,2019,HANK PYM,Hank Pym,5,10,False
+Avengers: Endgame,EG,2019,ALEXANDER PIERCE,Alexander Pierce,5,7,False
+Avengers: Endgame,EG,2019,RED SKULL,Red Skull,5,10,False
+Avengers: Endgame,EG,2019,A1 THOR,A1 Thor,5,6,False
+Avengers: Endgame,EG,2019,KORG,Korg,5,10,False
+Captain Marvel,,2019,CAROL DANVERS,Carol Danvers,216,414,False
+Captain Marvel,,2019,NICK FURY,Nick Fury,121,223,False
+Captain Marvel,,2019,YON-ROGG,Yon-rogg,69,131,False
+Captain Marvel,,2019,TALOS,Talos,59,100,False
+Captain Marvel,,2019,MARIA RAMBEAU,Maria Rambeau,44,86,False
+Captain Marvel,,2019,WENDY LAWSON,Wendy Lawson,20,40,False
+Captain Marvel,,2019,MONICA RAMBEAU,Monica Rambeau,19,38,False
+Captain Marvel,,2019,SUPREME INTELLIGENCE,Supreme Intelligence,14,27,False
+Captain Marvel,,2019,PHIL COULSON,Phil Coulson,13,19,False
+Captain Marvel,,2019,MINN-ERVA,Minn-erva,12,23,False
+Captain Marvel,,2019,DIRECTOR,Director,12,19,False
+Captain Marvel,,2019,KORATH,Korath,10,20,False
+Captain Marvel,,2019,RONAN,Ronan,9,12,False
+Captain Marvel,,2019,SKRULL SCIENTIST,Skrull Scientist,8,14,False
+Captain Marvel,,2019,BRON-CHAR,Bron-char,8,15,False
+Captain Marvel,,2019,TOM,Tom,5,10,False
+Captain Marvel,,2019,ATT-LASS,Att-lass,5,9,False

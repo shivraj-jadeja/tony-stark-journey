@@ -20,6 +20,12 @@ the limit, so the Wikidata step can take a while.
 | `raw/fivethirtyeight/` | [FiveThirtyEight comic-characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters) | All ~16,000 Marvel characters with appearance counts and first year; Tony and Doom in context | CC BY 4.0 |
 | `raw/wikidata/` | [Wikidata](https://query.wikidata.org/) SPARQL exports (queries are in `fetch_raw.py`) | MCU films (release, box office, IMDb id), Robert Downey Jr.'s filmography and roles, Iron Man across media | CC0 |
 | `raw/imdb/` | [IMDb non-commercial datasets](https://developer.imdb.com/non-commercial-datasets/), `title.ratings` | Film ratings and vote counts | Non-commercial use; git-ignored (9 MB), re-fetch with `fetch_raw.py imdb` |
+| `raw/openintro/` | [OpenIntro `mcu_films`](https://github.com/OpenIntroStat/openintro/tree/main/data-raw/mcu_films) (`fetch_raw.py openintro`) | 22 Infinity Saga films: runtime, rating, opening weekend, US and worldwide gross (OpenIntro cites IMDb) | OpenIntro dataset |
+| `raw/kaggle/mcu_dialogue/` | [MCU Dialogue](https://www.kaggle.com/datasets/pdunton/marvel-cinematic-universe-dialogue) (18 films, 15,724 lines) | Who speaks each line, words per line, lines per character per film; Tony's voice across films and a who-talks-after-whom network | Kaggle dataset page; downloaded by hand (login). Contains script text: summarise, do not republish lines |
+| `raw/kaggle/marvel_movies.csv` | Kaggle "What Is The Best Performing Marvel Movie" (joebeachcapital), figures from The Numbers and Rotten Tomatoes | 29 Marvel films: budget, domestic/international gross, critics and audience scores, weekend drop-off | Kaggle dataset page; downloaded by hand |
+| `raw/the_numbers/` | [The Numbers, Avengers: Endgame](https://www.the-numbers.com/movie/Avengers-Endgame-(2019)#tab=box-office), copied from the page tables on 2026-11-29 | Daily and weekend domestic box office (2019 run + 2026 re-release) and box office by territory (45 countries) | Copied from the public page; cite The Numbers |
+| `raw/comichron/` | [Comichron, Iron Man sales figures](https://comichron.com/titlespotlights/ironman.html), copied on 2026-11-29 | Yearly average print run and paid circulation from USPS Statements of Ownership, 1980–2011 (no filings 2005–07, none after 2011) | Copied from the public page; cite Comichron. The 1983 statement repeats 1982's numbers, and the 1999 total distribution (9,268) is as printed; some rows do not add up in the source |
+| `raw/wikimedia/` | [Wikimedia Pageviews](https://pageviews.wmcloud.org/), downloaded by hand | Daily views of "Tony Stark (Marvel Cinematic Universe)", "Robert Downey Jr." and "Doctor Doom", 2026-10-30 to 2026-11-28 | CC0 |
 
 All sources are public. Nothing in this folder is invented or model-generated.
 
@@ -157,3 +163,47 @@ Database files above are current.
   stored inside each raw JSON file.
 - Wikidata box-office figures come from several sources and are not always labelled worldwide; check headline
   numbers against Box Office Mojo before quoting them.
+
+### New in 2026-11-29 (built by the five steps at the end of `build_processed.py`)
+
+> Do not run the full `build_processed.py` unless `data/raw/imdb/` exists (`python scripts/fetch_raw.py imdb`):
+> without it `build_films()` writes `films.csv` with blank IMDb ratings. To rebuild only the new files:
+> `python -c "import sys; sys.path.insert(0,'scripts'); import build_processed as b; [f() for f in (b.build_dialogue, b.build_reception, b.build_endgame, b.build_comic_sales, b.build_pageviews)]"`
+
+#### `dialogue_tony_by_film.csv`: one row per film in the dialogue set (18, Iron Man 2008 to Endgame 2019)
+`movie, short, year, runtime_min, film_lines, tony_lines, tony_words, tony_share, tony_rank, top_speaker, source_is_transcript`
+- Tony = speaker "TONY STARK" only. "YOUNG TONY STARK", "A1 TONY" and suits ("IRON LEGION") are other speakers.
+- `tony_share` = Tony's lines / all lines in the film. `tony_rank` is blank when he does not speak.
+- Counts are computed from `mcu.csv` line by line, so per-film values can differ by a few lines from the Kaggle `characters.csv` summary.
+- `source_is_transcript`: the Kaggle source used a fan transcript (True) or a published script (False); line counting differs a little between the two.
+
+#### `dialogue_by_character.csv`: every speaking character per film (896 rows)
+`movie, short, year, character, name, lines, words, share, rank, is_tony`. `name` is a title-cased display label.
+
+#### `dialogue_network_nodes.csv`, `dialogue_network_edges.csv`: who-speaks-after-whom network per film
+- The source has no scene breaks, so an edge A–B means B's line directly follows A's (or the reverse) in that film; `weight` counts those hand-offs. Scene cuts can create a few false links; weights of 1–2 are noise.
+- Nodes are characters with at least 5 lines in that film (`NET_MIN_LINES`). `weighted_degree` = sum of a node's edge weights.
+- Abstract type: network (nodes: categorical id + quantitative `lines`; links: quantitative `weight`), one network per film (temporal key `year`).
+
+#### `film_reception.csv`: 30 Marvel films (Kaggle "What Is The Best Performing Marvel Movie")
+`title, short, year, release_date, category, tony, budget_musd, worldwide_musd, domestic_musd, international_musd, opening_weekend_musd, second_weekend_musd, pct_budget_recovered, critics_pct, audience_pct, imdb_rating`
+- Kaggle titles are mapped to `films.csv` titles (`KAGGLE_TITLES`). `tony` and `imdb_rating` come from `films.csv`.
+- Money is US$ millions, not inflation-adjusted. `critics_pct` / `audience_pct` are Rotten Tomatoes scores as the Kaggle author recorded them.
+
+#### `endgame_daily.csv`, `endgame_weekend.csv`: Avengers: Endgame, North American box office
+`date, run, preview, rank, gross_usd, theaters, total_gross_usd, day` and `weekend_start, run, rank, gross_usd, change_pct, theaters, total_gross_usd, week`
+- `run` = "2019" or "2026 re-release" (Avengers: Endgame Encore, Sep 2026). Preview-night grosses (`preview` true) are folded into the next day's total by The Numbers, so `total_gross_usd` is the source's running total, not a sum of rows.
+
+#### `endgame_territories.csv`: total gross in 45 territories outside North America
+`territory, iso3, on_world_map, release_date, opening_weekend_usd, total_usd, report_date`
+- `iso3` matches the `id` of features in the course demo `world.geojson` (Code demos/06). Russia (CIS) → RUS, Serbia and Montenegro → SRB, United Kingdom → GBR (named "England" in that file).
+- Hong Kong and Singapore have no polygon in that file (`on_world_map` false). Blank `opening_weekend_usd` = not reported (0 in the source).
+- The 45 territories plus "Rest of World" ($225.8M) add up exactly to the international total ($2,044.2M).
+
+#### `comic_sales_by_year.csv`: main Iron Man series, yearly average per issue (1980–2011, no filings 2005–07)
+`year, printed_avg, paid_avg, dealer_sales_avg, subscription_avg, sell_through_pct, cover_price_usd, issues, statement_in, note`
+- From USPS Statements of Ownership as transcribed by Comichron. Values are as printed; in five years dealer + subscription ≠ paid in the source.
+- 1983 repeats 1982 (`note`): leave it out of charts or mark it.
+
+#### `pageviews_daily.csv`: daily English Wikipedia views (long format)
+`date, article, views`. Articles: "Tony Stark (Marvel Cinematic Universe)", "Robert Downey Jr.", "Doctor Doom". Every CSV in `raw/wikimedia/` is merged; currently 2026-10-30 to 2026-11-28 only (an all-time download is pending).
