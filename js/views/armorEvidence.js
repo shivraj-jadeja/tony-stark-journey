@@ -2,7 +2,7 @@ import { selectSuit, onSuitSelect } from '../core/selection.js';
 export const features = [
   ['Flight / propulsion', /\b(flight|thrusters?|propulsion|jetpack|rocket booster)\b/i, 'FL'],
   ['AI interface', /J\.A\.R\.V\.I\.S\.|F\.R\.I\.D\.A\.Y\.|\bAI interface\b/i, 'AI'],
-  ['Nanotechnology', /\b(nanotechnology|nano-armor|nanotech)\b/i, 'NT'],
+  ['Nanotechnology', /\b(nanotechnology|nano-armor|nanotech|nanites|nanobots)\b/i, 'NT'],
   ['Stealth', /\b(stealth|chameleon)\b/i, 'ST'],
   ['Rescue', /\brescue\b/i, 'RS'],
   ['Remote / modular', /\b(remote piloting|prehensile|modular|detach)\b/i, 'RM']

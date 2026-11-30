@@ -12,8 +12,8 @@ export function renderSpec(el, rows) {
 export const suitSpecRows = (s, total) => [
   ["Model", s.model],
   ["Built", s.dateLabel],
-  ["Era", s.era],
-  ["Listed films", new Set(s.films).size]
+  ["Est. value", fmtUsd(s.value)],
+  ["Value rank", `#${s.rank} of ${total}`]
 ];
 
 export function comicsSpecRows(byYear) {

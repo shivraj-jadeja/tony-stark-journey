@@ -1,4 +1,4 @@
-// Chapter 4 · "35 armors in eight months": suits by in-universe build date (x) and listed film count (y),
+// Chapter 4 · "35 armors in eight months": suits by in-universe build date (x) and estimated value (y, log),
 // with a piecewise x scale that zooms into May–Dec 2012, plus a worldwide box-office strip for Tony's films.
 // Hovering a dot selects that suit everywhere (core/selection.js); hovering a film highlights its suits.
 import { ERA_COLOR, fmtUsd } from "../core/format.js";
@@ -12,7 +12,7 @@ export function mountSuitTimeline({ svg: svgEl, box, tip: tipEl, suits, films })
   const x = d3.scaleTime()
     .domain([new Date(2007, 6, 1), new Date(2012, 3, 10), new Date(2013, 0, 20), new Date(2024, 3, 1)])
     .range([M.l, 330, 600, W - M.r]);
-  const y = d3.scaleLinear().domain([0, Math.max(1, d3.max(suits, s => new Set(s.films).size))]).range([PLOT_BOT, PLOT_TOP]).clamp(true);
+  const y = d3.scaleLog().domain([5e7, 1.4e10]).range([PLOT_BOT, PLOT_TOP]).clamp(true);
 
   // zoom band
   svg.append("rect").attr("class", "band").attr("x", x(BAND[0])).attr("width", x(BAND[1]) - x(BAND[0]))
@@ -23,11 +23,11 @@ export function mountSuitTimeline({ svg: svgEl, box, tip: tipEl, suits, films })
     .attr("text-anchor", "middle").text("Zoomed: May–Dec 2012");
 
   // axes
-  const yTicks = d3.range(0, y.domain()[1] + 1);
+  const yTicks = [1e8, 3e8, 1e9, 3e9, 1e10];
   yTicks.forEach(v => svg.append("line").attr("class", "gridl").attr("x1", M.l).attr("x2", W - M.r).attr("y1", y(v)).attr("y2", y(v)));
   svg.append("g").attr("class", "axis").attr("transform", `translate(${M.l},0)`)
-    .call(d3.axisLeft(y).tickValues(yTicks).tickFormat(d3.format("d")).tickSize(4));
-  svg.append("text").attr("class", "ttl").attr("x", 8).attr("y", PLOT_TOP - 26).text("Listed films (count)");
+    .call(d3.axisLeft(y).tickValues(yTicks).tickFormat(fmtUsd).tickSize(4));
+  svg.append("text").attr("class", "ttl").attr("x", 8).attr("y", PLOT_TOP - 26).text("Est. suit value (log)");
   const xTicks = [2008, 2009, 2010, 2011].map(yy => new Date(yy, 0, 1))
     .concat([new Date(2012, 4, 1), new Date(2012, 7, 1), new Date(2012, 10, 1)])
     .concat(d3.range(2014, 2025).map(yy => new Date(yy, 0, 1)));
@@ -37,7 +37,7 @@ export function mountSuitTimeline({ svg: svgEl, box, tip: tipEl, suits, films })
 
   // beeswarm, solved once up front (no live simulation)
   const nodes = suits.map(s => {
-    const ty = y(new Set(s.films).size);
+    const ty = y(Math.max(s.value, 5e7));
     return { s, tx: x(s.mid), ty, x: x(s.mid), y: ty };
   });
   const sim = d3.forceSimulation(nodes)
@@ -63,9 +63,9 @@ export function mountSuitTimeline({ svg: svgEl, box, tip: tipEl, suits, films })
 
   const dots = svg.append("g").selectAll("circle").data(nodes).join("circle")
     .attr("class", "dot").attr("cx", d => d.x).attr("cy", d => d.y).attr("r", 6)
-    .attr("fill", d => ERA_COLOR[d.s.era])
+    .attr("fill", d => (d.s.value === 0 ? "#6e6a64" : ERA_COLOR[d.s.era]))
     .on("mouseenter", (e, d) => selectSuit(d.s))
-    .on("mousemove", (e, d) => showTip(e, `<b>${d.s.model}</b>${d.s.codename ? ` · ${d.s.codename}` : ""}<br>${d.s.ability}<div class="m">${d.s.dateLabel} · ${new Set(d.s.films).size} listed films</div>`))
+    .on("mousemove", (e, d) => showTip(e, `<b>${d.s.model}</b>${d.s.codename ? ` · ${d.s.codename}` : ""}<br>${d.s.ability}<div class="m">${d.s.dateLabel} · ${fmtUsd(d.s.value)}</div>`))
     .on("mouseleave", hideTip);
 
   // annotations
@@ -77,12 +77,12 @@ export function mountSuitTimeline({ svg: svgEl, box, tip: tipEl, suits, films })
     svg.append("text").attr("class", "ann-b").attr("x", tx).attr("y", ty).attr("text-anchor", anchor).text(title);
     svg.append("text").attr("class", "ann").attr("x", tx).attr("y", ty + 16).attr("text-anchor", anchor).text(line);
   };
-  annotate(nodeOf(1), 22, -44, "Mark 1", "built in a cave from scrap");
-  annotate(nodeOf(85), -24, 8, "Mark 85", "nano armor, Endgame", "end");
-  annotate(nodeOf(44), -24, -22, "Hulkbuster", "orbital deployment", "end");
+  annotate(nodeOf(1), 22, -44, "Mark 1 · $0", "built in a cave from scrap");
+  annotate(nodeOf(85), -24, 8, "Mark 85 · $10B", "nano armor, Endgame", "end");
+  annotate(nodeOf(44), -24, -22, "Hulkbuster · $1.8B", "first suit over $1B", "end");
   const burst = suits.filter(s => s.interval).length;
-  svg.append("text").attr("class", "ann-b").attr("x", x(BAND[1]) + 14).attr("y", y(0.35)).text(`${burst} suits, Marks 8–42`);
-  svg.append("text").attr("class", "ann").attr("x", x(BAND[1]) + 14).attr("y", y(0.35) + 16).text("the House Party Protocol fleet");
+  svg.append("text").attr("class", "ann-b").attr("x", x(BAND[1]) + 14).attr("y", y(1.4e8)).text(`${burst} suits, Marks 8–42`);
+  svg.append("text").attr("class", "ann").attr("x", x(BAND[1]) + 14).attr("y", y(1.4e8) + 16).text("the House Party Protocol fleet");
 
   // box-office strip: films where Robert Downey Jr. plays Tony Stark
   const tonyFilms = films.filter(f => f.asTony && f.gross && f.date && f.date < new Date(2024, 3, 1));

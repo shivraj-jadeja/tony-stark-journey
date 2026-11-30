@@ -16,7 +16,7 @@ the limit, so the Wikidata step can take a while.
 | Folder | Source | What it gives the story | License |
 |---|---|---|---|
 | `raw/kaggle/` | [MCU Iron Man Suits](https://www.kaggle.com/datasets/butleriii/mcu-iron-man-suits-dataset) (49 suits) | MCU armor: era, codename, ability, build date, estimated value, films | Kaggle dataset page; committed by hand (Kaggle needs a login) |
-| `raw/marvel_fandom/` | [Marvel Database](https://marvel.fandom.com/wiki/Category:Anthony_Stark_(Earth-616)/Appearances), every issue in the Tony Stark (Earth-616) and Victor von Doom (Earth-616) appearance categories, with each issue's categories; plus every page in [Category:Iron Man Armor](https://marvel.fandom.com/wiki/Category:Iron_Man_Armor) (wikitext + appearance count); plus every [Tony Stark variant page](https://marvel.fandom.com/wiki/Special:PrefixIndex?prefix=Anthony+Stark+() with its appearance lists | Comic issues per year, writers, armor models, co-appearing characters, Doom overlap, the Armory Rings, the Temporal Loom | CC BY-SA 3.0 |
+| `raw/marvel_fandom/` | [Marvel Database](https://marvel.fandom.com/wiki/Category:Anthony_Stark_(Earth-616)/Appearances), every issue in the Tony Stark (Earth-616) and Victor von Doom (Earth-616) appearance categories, with each issue's categories; plus every page in [Category:Iron Man Armor](https://marvel.fandom.com/wiki/Category:Iron_Man_Armor) (wikitext + appearance count); plus every [Tony Stark variant page](https://marvel.fandom.com/wiki/Special:PrefixIndex?prefix=Anthony+Stark+() with its appearance lists | Comic issues per year, writers, armor models, co-appearing characters, Doom overlap, the Armory Rings, the Temporal Loom, Armor DNA excerpts | CC BY-SA 3.0 |
 | `raw/fivethirtyeight/` | [FiveThirtyEight comic-characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters) | All ~16,000 Marvel characters with appearance counts and first year; Tony and Doom in context | CC BY 4.0 |
 | `raw/wikidata/` | [Wikidata](https://query.wikidata.org/) SPARQL exports (queries are in `fetch_raw.py`) | MCU films (release, box office, IMDb id), Robert Downey Jr.'s filmography and roles, Iron Man across media | CC0 |
 | `raw/imdb/` | [IMDb non-commercial datasets](https://developer.imdb.com/non-commercial-datasets/), `title.ratings` | Film ratings and vote counts | Non-commercial use; git-ignored (9 MB), re-fetch with `fetch_raw.py imdb` |
@@ -108,6 +108,25 @@ with each page's appearance count) joined to `suits.csv`, `comics_armor_models.c
 Rules: Earth-616 and Earth-199999 only. "Tony wore it" = Anthony Stark in CurrentOwner/PreviousOwners, or the owner is
 written as "Iron Man", or no owner is listed and Tony is lead designer (Models 8, 61, YT1). Ties in the top-12 rank go to
 the higher estimated value. Nothing is filled in: blank fields stay blank.
+
+### `armor_evidence.csv`: wiki sentences that mention a suit feature (Armor DNA view)
+Built by `scripts/build_armor_evidence.py` (run after `build_processed.py`, it reads `armors_all.csv`) from the
+"Capabilities" / "Powers and Abilities" section of each MCU Mark page in `raw/marvel_fandom/iron_man_armor_pages.json`.
+For each of six features (flight/propulsion, AI interface, nanotechnology, stealth, rescue, remote/modular) it keeps the
+first sentence that matches the feature's keywords. The same keywords run in the browser over the `ability` text of
+`suits.csv`, so each cell shows dataset mention, wiki mention, both, or unknown.
+
+| Column | Meaning | Abstract type |
+|---|---|---|
+| `mark` | MCU Mark number (joins `suits.csv`) | categorical identifier |
+| `feature` | one of the six features above | nominal |
+| `excerpt` | the matching sentence, wiki markup removed, max 600 characters | text |
+| `url`, `fetched` | Marvel Database page and the raw file's fetch date | URL, date |
+
+Rules: a sentence with a negation (lack, lacking, without, cannot, unable) is skipped, so "lacking ... flight
+capability" (Mark 5) is not a flight mention. Matches checked by hand and rejected are listed in `REJECTED` in the
+script with the reason (Mark 44 flight: the thruster belongs to the Veronica drop pod). Keyword hits are not verified
+canon: no match means unknown, not absent. 19 rows, 15 suits (2026-11-30).
 
 ### `variants.csv`: every Tony Stark variant in the Marvel Database (786)
 Built by `build_variants()` from `raw/marvel_fandom/tony_variants.json` (fetch with `python scripts/fetch_raw.py variants`:
