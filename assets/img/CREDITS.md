@@ -17,6 +17,7 @@ non-commercial CSE 478 class project. Do not reuse them outside the course.
 | `ghosts/pose2-doom.webp` | Doom before the Doombots (wide), Avengers: Doomsday | Trailer still supplied by Shivraj |
 | `ghosts/pose3-ironman.webp` | Iron Man superhero landing, Iron Man (2008) | Frame from a fan comparison edit supplied by Shivraj |
 | `ghosts/pose3-doom.webp` | Doom crouched, backlit, Avengers: Doomsday | Frame from a fan comparison edit supplied by Shivraj |
+| `docs/img/*.jpg` (repo root) | Screenshots of this site for the README; the hero and snap shots contain the stills above | Captured from the site by the team |
 
 All files were resized and converted to WebP (quality 78). The `ghosts/` files are pose backdrops: grayscale, tinted
 (Iron Man cyan, Doom green), with a feathered alpha edge baked in, so the page shows them with plain opacity and no

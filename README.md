@@ -1,92 +1,115 @@
 # Tony Stark's Journey
 
-A scrollytelling data story for CSE 478 (Foundations of Data Visualization), Fall 2026. It follows Tony Stark
-from his 1963 comic debut, through the Marvel Cinematic Universe and his armors, to Robert Downey Jr.'s
-casting as Doctor Doom.
+**A scrolling data story about one character, told through real data.**
+Tony Stark (Iron Man) was born in a 1963 comic book. He became the face of the Marvel movies, built dozens of
+armored suits, died saving the universe in *Avengers: Endgame* (2019), and in 2026 the same actor, Robert Downey Jr.,
+returned as a villain: Doctor Doom. You don't need to know Marvel. You scroll, and the page explains each chart as it
+goes.
 
-Team: Shivraj Jadeja, Akshith Kumar Dharavath, Khashim Abdirakhman
+CSE 478 Foundations of Data Visualization, Fall 2026, Arizona State University (Dr. Chris Bryan).
+Team: Shivraj Jadeja, Akshith Kumar Dharavath, Khashim Abdirakhman.
+Follows the PacificVis 2027 Visual Data Storytelling Contest rules.
+
+![Opening screen](docs/img/hero.jpg)
 
 ## Run it
 
-No build step and no install. The page loads CSV files with `fetch`, so it must be served over HTTP:
+No install, no build step.
 
-1. Open this folder in VS Code.
-2. Install the **Live Server** extension.
-3. Right-click `index.html` and choose **Open with Live Server**.
+1. Open this folder in VS Code and install the **Live Server** extension.
+2. Right-click `index.html` and choose **Open with Live Server**.
 
-Opening `index.html` straight from disk (`file://`) will not load the data.
+Opening `index.html` by double-click (`file://`) does not work: the browser blocks the data files.
 
-## Folder layout
+## The story
 
-```
-index.html              story markup, one <section> per chapter
-css/base.css            tokens (colors, fonts), layout, hero, HUD, background reactor
-css/charts.css          one block per view, named after its module
-js/main.js              entry point; mounts each view when its section nears the screen
-js/core/                shared code: data loaders, lazy mounting, scroll reactor, formatting, selection
-js/views/               one module per visualization
-js/vendor/              D3 v7.9.0 (kept local so the page works offline)
-assets/img/             WebP stills, see assets/img/CREDITS.md
-data/raw/               downloads exactly as fetched (do not edit by hand)
-data/processed/         cleaned files the site loads
-data/README.md          every dataset: source, license, fields, cleaning rules
-scripts/fetch_raw.py    downloads data/raw/
-scripts/build_processed.py  builds data/processed/ from data/raw/
-```
+| Chapter | What you learn | Chart |
+|---|---|---|
+| 1 · The comic book | How many comics Tony appeared in each year since 1963, and how comic sales fell | Area chart, line chart |
+| 2 · The cave | The first suit, built from scrap | Spec strip |
+| 3 · Hall of Armor | Every armor he wore, in the films and the comics, in one arc reactor | **Armory Rings** (radial partition) |
+| 4 · After New York | He built 35 suits in eight months; suit value next to each film's box office | Beeswarm timeline + bar strip |
+| Armor DNA | Which features each suit's descriptions mention (flight, AI, nanotech…) | Radial fingerprints, bars, matrix |
+| Interlude · His voice | Tony's share of the dialogue per film, who he talks to, and how his films earned | Bar chart, network, scatter plot |
+| 5 · The multiverse | Every version of Tony Stark ever published (786), across comics, TV, films and other media | **Temporal Loom** (our new chart) |
+| 6 · Sacrifice | The final suit and the Infinity Stones; where in the world *Endgame* earned its money | Animated scan, symbol map |
+| Epilogue · A new mask | The actor returns as Doctor Doom | Full-screen photo, countdown |
 
-## Story and view status
+![Armory Rings: hover a segment to pull a suit out](docs/img/armory.jpg)
+*Armory Rings. Right half: film suits. Left half: comic suits. Sweep the mouse to pull one out and read its details.*
 
-| Chapter | Section id | View | Status |
-|---|---|---|---|
-| Hero · Jericho demo (2008) | – | photo + hero numbers | built |
-| 1 · The comic book (1963) | `#comics` | issues per year area chart (`comicsByYear.js`) | built (base) |
-| 2 · The cave | – | Mark I spec strip | built |
-| 3 · Hall of Armor | `#hall` | Armory Rings: every armor Tony wore, MCU + comics (`armoryRings.js`) | built |
-| 4 · After New York | `#surge` | zoomed beeswarm + box office (`suitTimeline.js`) | built |
-| 5 · The multiverse | `#loom` | Temporal Loom: every Tony Stark variant as a thread through era gates (`temporalLoom.js`), the innovative view | built |
-| 6 · Sacrifice | `#snap` | Mark 85 exploded scan (`snapExplode.js`) | built, rebuild planned |
-| Epilogue · Doom | – | full-bleed Doom photo + countdown | built |
+## The innovative view: Temporal Loom
 
-Pose backdrops: faint Iron Man / Doom pose images sit behind the Hall of Armor, Loom and Snap headers
-(`assets/img/ghosts/`, `.ghost` in `css/base.css`). The scroll reactor stays underneath them.
+![Temporal Loom](docs/img/loom.jpg)
 
-The thread river: the threads of the Temporal Loom run behind the whole page (`js/core/threadRiver.js`, one canvas,
-`#thread-river`). They start under the hero image, swing down the page in one slow curve per chapter, enter the loom
-from the left, leave it on the right, turn Doom green and end in the Doom image. Each thread is one variant from
-`variants.csv`. The river finds its way from the page itself: it starts at the element with `data-river-start`, ends
-at the one with `data-river-end`, and bends once for every `main > section`. If you add or reorder a chapter, it
-re-routes on its own. It sits below `<main>`, takes no pointer events, and dims itself under text and charts
-(`shieldOn` in the module lists the selectors it treats as content; add yours if your chart uses a new class).
+Each thread is one version of Tony Stark from the Marvel Database (786 in total). Threads start on the left grouped by
+where that Tony comes from (main comics, other comics, TV, films, the MCU), then pass through a golden gate for each
+decade. A gate's size is how many Tonys appear in that era, and a thread gets brighter in the years that Tony appears
+more. You can search a reality, filter by groups (Avengers members, secret identity, death listed…) or follow the MCU thread.
+The same threads flow behind the whole page, from the first photo to the last.
 
-Other chapters and any extra chart types are open for teammates to extend.
-The course needs at least 5 visualization techniques, one of them innovative.
+Why it is new: timelines usually show one line per item or one total per year. The loom shows both at once: the
+crowd (gate sizes) and every individual (threads), on one time axis, so you can see the multiverse boom of the 2010s
+(283 Tonys) and still pick out a single one.
 
-## Adding a view
+![Mark 85 scan: hover to blow the armor apart](docs/img/snap.jpg)
+*Chapter 6. Hover the final armor to blow it apart and scan the Infinity Stones and the arc reactor underneath.*
 
-1. Create `js/views/myView.js` exporting `mountMyView({ ...elements, ...data })`. Draw once inside it.
-2. Add a loader to `js/core/data.js` if you need a new processed file.
-3. Put the view's markup in its `<section>` in `index.html` and its styles in a new block in `css/charts.css`.
-4. Register it in `js/main.js` with `mountWhenNear("#sectionId", ...)` and a dynamic `import()`.
+![Dialogue share and talk network](docs/img/voice.jpg)
+*Interlude. Tony spoke 37% of the lines in Iron Man (2008), 13% in Endgame (still the most of anyone).*
 
-## Performance rules
+## Course requirements
 
-The first draft lagged. These keep the page smooth:
+| Requirement | How we meet it |
+|---|---|
+| At least 5 visualization techniques | Area, line, bar, scatter/beeswarm, radial partition, network, symbol map, matrix, plus the Loom |
+| One innovative view, justified | Temporal Loom (above) |
+| Interactive or animated | Hover, tap, keyboard, search, filters, scroll-driven transitions |
+| D3.js only (no chart libraries that hide D3) | D3 v7.9.0, kept locally in `js/vendor/` |
+| Real, public, linked data; nothing invented | Every source below; full details in [`data/README.md`](data/README.md) |
+| Runs without installing anything | Plain HTML, CSS and JavaScript with Live Server |
+| Guides the reader (a story, not a dashboard) | Chapters in order, each chart introduced by its text |
 
-- **Nothing heavy runs on scroll.** The background reactor and HUD bar are CSS driven by one `--p` variable, written on `#reactor-bg` and `.hud` only (on `:root` it would restyle the whole page every frame); chapter labels use an `IntersectionObserver`.
-- **Decorative images are pre-baked.** Pose backdrops carry their tint and soft edge in the WebP itself; no `mix-blend-mode`, `filter` or `mask-image` at runtime.
-- **Views mount lazily.** Each view's code and data load only when its section is about 800px away.
-- **Animate on canvas when there are many marks.** The snap explosion pre-renders ~250 shard sprites in idle time and runs an animation frame only while shards move.
-- **Bake what does not change.** The loom draws its 786 threads once into a canvas; a hover redraws one thread. The thread river scrolls natively (an absolutely positioned canvas, not a fixed one), draws threads as yarns of 5, puts its glow in a buffer an eighth of the canvas size, and lowers its own resolution or detail if frames run late (`?debug` in the URL exposes `__river.stats()`).
-- **No `backdrop-filter` and no SVG filters on elements that move.**
-- **Images are WebP with `srcset`, lazy-loaded below the fold.**
-- **Precompute in Python, not in the browser.** Parsing and aggregation happen in `scripts/build_processed.py`.
+## Data
 
-## Updating the data
+| Source | Used for |
+|---|---|
+| [MCU Iron Man Suits](https://www.kaggle.com/datasets/butleriii/mcu-iron-man-suits-dataset) (Kaggle) | Suit build dates, descriptions, films, estimated values (fan estimates, labelled "est.") |
+| [Marvel Database](https://marvel.fandom.com/wiki/Category:Anthony_Stark_(Earth-616)/Appearances) (CC BY-SA) | Comic issues per year, every armor, all 786 Tony variants, armor descriptions |
+| [FiveThirtyEight comic characters](https://github.com/fivethirtyeight/data/tree/master/comic-characters) | Tony and Doom among all Marvel characters |
+| [Wikidata](https://www.wikidata.org/wiki/Q165524) | Films, release dates, box office |
+| [IMDb datasets](https://developer.imdb.com/non-commercial-datasets/) | Film ratings |
+| [MCU Dialogue](https://www.kaggle.com/datasets/pdunton/marvel-cinematic-universe-dialogue) (Kaggle) | Line counts per character and film (counts only, no script text) |
+| Kaggle "What Is The Best Performing Marvel Movie" (joebeachcapital) | Budgets, grosses, Rotten Tomatoes scores |
+| [Comichron](https://comichron.com/titlespotlights/ironman.html) | Iron Man comic sales |
+| [The Numbers](https://www.the-numbers.com/movie/Avengers-Endgame-(2019)#tab=box-office) | Endgame box office by country |
+
+Raw downloads are in `data/raw/`, cleaned files in `data/processed/`. Rebuild them with Python 3.9+ (standard
+library only):
 
 ```
-python scripts/fetch_raw.py          # downloads anything missing into data/raw/
-python scripts/build_processed.py    # rebuilds data/processed/
+python scripts/fetch_raw.py
+python scripts/build_processed.py
+python scripts/build_armor_evidence.py
 ```
 
-Both scripts use only the Python standard library (Python 3.9+). The Kaggle suit CSV is committed by hand
-because Kaggle requires a login.
+Film stills © Marvel Studios, used for a non-commercial class project. See [`assets/img/CREDITS.md`](assets/img/CREDITS.md).
+
+## For developers
+
+```
+index.html          the story, one <section> per chapter
+css/                base.css (layout, theme), charts.css (one block per view)
+js/main.js          loads each view when its section gets near the screen
+js/views/           one file per chart
+js/core/            shared code: data loading, scroll effects, thread river, selection
+data/               raw and processed data, documented in data/README.md
+scripts/            Python data pipeline
+```
+
+To add a chart: write `js/views/myView.js`, put its markup in a `<section>` of `index.html`, its styles in
+`css/charts.css`, and register it in `js/main.js` with `mountWhenNear("#sectionId", ...)`.
+
+Performance: views load lazily, charts with many marks draw on canvas once and redraw only what changes, and nothing
+heavy runs on scroll. If your chart uses a new CSS class, add it to `shieldOn` in `js/core/threadRiver.js` so the
+background threads dim behind it.
