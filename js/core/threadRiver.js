@@ -374,11 +374,11 @@ export function initThreadRiver({ canvas, model, tints, start, stage, end, betwe
       grad.addColorStop(clamp(vh * CFG.fade / span, 0.01, 0.6), rgba(c, 1));
       // dimmed fully before the fan starts and level from there on, so the yarns and the fan meet at one brightness
       grad.addColorStop(1 - dip, rgba(c, 1));
-      grad.addColorStop(1 - Math.min(dip * 0.6, seg.level / span), rgba(c, CFG.dip[0]));
+      grad.addColorStop(1 - clamp(Number.isFinite(seg.level / span) ? seg.level / span : 0, 0, dip * 0.6), rgba(c, CFG.dip[0]));
       grad.addColorStop(1, rgba(c, CFG.dip[0]));
     } else {
       grad.addColorStop(0, rgba(c, CFG.dip[0]));
-      grad.addColorStop(Math.min(dip * 0.6, seg.level / span), rgba(c, CFG.dip[0]));
+      grad.addColorStop(clamp(Number.isFinite(seg.level / span) ? seg.level / span : 0, 0, dip * 0.6), rgba(c, CFG.dip[0]));
       grad.addColorStop(dip, rgba(c, 1));
       grad.addColorStop(0.42, rgba(d3.rgb(d3.interpolateRgb(c, doom[0])(0.85)), 1));
       grad.addColorStop(0.78, rgba(doom[1].brighter(0.5), 0.95));

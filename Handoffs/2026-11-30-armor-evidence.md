@@ -1,0 +1,5 @@
+# Armor evidence contribution — November 30
+
+Adds a D3 evidence matrix and two-suit comparison using explicit keyword mentions in the existing Kaggle ability descriptions. Unknown means no match, not absence. These are derived categories, not verified canon or numeric power scores. The timeline now uses distinct listed film titles rather than fictional prices; its beeswarm displacement is layout only. The existing box-office strip remains separate. Removed displayed price fields from the armor panel and spec strips. Raw and processed price columns and appearance ranking tie-breaks remain legacy data; poster image and exported PDF/PPTX still require regeneration. No claim of four weeks of completed implementation.
+
+Manual checks: open the site, scroll to Armor lab, select two suits, filter era, click a matrix row and inspect linked timeline. Check timeline tooltips and Mark I/85 spec strips. Source descriptions are community dataset records and need independent verification for canon claims.

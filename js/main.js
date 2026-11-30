@@ -77,3 +77,8 @@ mountWhenNear("#mk85Spec", async () => {
   const suits = await loadSuits();
   renderSpec($("#mk85Spec"), suitSpecRows(suits.find(s => s.mark === 85), suits.length));
 });
+
+mountWhenNear("#evidence", async () => {
+  const [{ mountEvidence }, suits] = await Promise.all([import("./views/armorEvidence.js"), loadSuits()]);
+  await mountEvidence(document.querySelector("#evidenceLab"), suits);
+});
