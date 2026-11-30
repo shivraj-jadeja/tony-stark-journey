@@ -221,7 +221,6 @@ function renderPanel(el, p) {
     : a.ring === "outer" ? `#${a.rank} most seen · ${mcu ? "MCU" : "main comics"}` : mcu ? "MCU" : "Main comics (Earth-616)";
   const rows = [
     a.appearances ? [mcu || a.ring === "others" ? "Appearances" : "Issues with Tony", a.appearances.toLocaleString("en-US")] : null,
-    a.value != null ? ["Est. value", fmtUsd(a.value)] : null,
     a.built ? ["Built", a.built] : null,
     a.firstYear ? ["First seen", a.firstYear] : null,
     a.weight ? ["Weight", a.weight] : null,

@@ -339,3 +339,18 @@
 @media (max-width: 480px) {
     .suit-panel dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Armor evidence: explicit mentions, not numerical power scores. */
+.evidence-controls { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+.evidence-controls select, .evidence-table button { background:#111923; color:var(--fg); border:1px solid var(--line); padding:8px; }
+.evidence-scroll { overflow:auto; max-height:420px; margin-top:20px; }
+.evidence-table { width:100%; border-collapse:collapse; font-size:13px; }
+.evidence-table th,.evidence-table td { padding:8px; border:1px solid var(--line); text-align:left; }
+.evidence-table .mentioned { color:#ffe08a; background:#382c17; }
+.evidence-table .unknown { color:var(--muted); }
+.ev-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.ev-card,.ev-stats>div,.ev-detail,.ev-summary {background:#0b141e;border:1px solid #344858;padding:14px;border-radius:8px}
+.ev-card{text-align:center}.ev-card svg{width:100%;max-height:280px}.ev-card path{cursor:pointer}.ev-card path:focus,.ev-card path:hover{stroke:white;stroke-width:3;outline:none}
+.ev-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.ev-stats strong{display:block;font:700 30px var(--f-display);color:var(--arc)}.ev-stats span{font-size:12px}
+.ev-legend{display:flex;flex-wrap:wrap;gap:8px}.ev-legend span{border-left:5px solid;padding:5px 8px;background:#101923;font-size:12px}.ev-detail{margin-bottom:14px;overflow-wrap:anywhere}.ev-detail p{margin:8px 0}.ev-bar{display:grid;grid-template-columns: minmax(100px,1fr) 2fr 52px;gap:10px;align-items:center;margin:10px 0;font-size:12px}.ev-bar>div{height:10px;background:#263442}.ev-bar i{display:block;height:100%;background:var(--arc)}.ev-cell{width:100%;min-width:36px;color:#071019!important;font-weight:bold}.ev-cell[title$="Unknown"]{color:#dce6ef!important}.ev-selected th{border-left:3px solid var(--arc)}.evidence-table button:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:480px){.ev-card{padding:5px}.ev-stats>div{padding:7px}.ev-stats strong{font-size:22px}}

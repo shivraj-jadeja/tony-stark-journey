@@ -104,6 +104,11 @@ mountWhenNear("#mk85Spec", async () => {
   renderSpec($("#mk85Spec"), suitSpecRows(suits.find(s => s.mark === 85), suits.length));
 });
 
+mountWhenNear("#evidence", async () => {
+  const [{ mountEvidence }, suits] = await Promise.all([import("./views/armorEvidence.js"), loadSuits()]);
+  await mountEvidence(document.querySelector("#evidenceLab"), suits);
+});
+
 // Chapter 6 add-on · Endgame gross by territory (symbol map)
 mountWhenNear("#endgameMap", async () => {
   const [{ mountEndgameMap }, world, territories] = await Promise.all([import("./views/endgameReach.js"), loadWorld(), loadEndgameTerritories()]);

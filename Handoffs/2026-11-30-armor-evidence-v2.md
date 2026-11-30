@@ -1,0 +1,5 @@
+# Armor evidence v2 — November 30
+
+Adds equal-area categorical fingerprints, pair summary counts, era-filtered coverage bars, selectable evidence cells and source excerpts. No capability magnitude or absence is inferred. Dataset and cached Marvel Database capability-section matches are separate automated evidence signals; even agreement is not independent verification. The cached source is community-edited and may contain negations or references to other suits. Review excerpts before asserting a capability. Source snapshot date and URL are included per match. Rebuild with `python3 scripts/build_armor_evidence.py` after the existing processed-data pipeline. The original source descriptions remain unchanged.
+
+Also clamps the thread river gradient offsets to the valid range to address the reported CanvasGradient exception. Browser regression checks: resize, scroll through Loom, select two suits, filter eras, inspect segments and matrix cells, check console. Poster exports still need updating.

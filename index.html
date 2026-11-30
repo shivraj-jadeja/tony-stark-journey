@@ -67,7 +67,7 @@
       <div class="wrap hero-copy">
         <div class="eyebrow">CSE 478 · Data story · Fall 2026</div>
         <h1>Tony Stark's<br><span class="gold">Journey</span></h1>
-        <p class="sub">From a 1963 comic book to eleven films to a new mask: Tony Stark, told through his armor, his comics and the data around them.</p>
+        <p class="sub">From a 1963 comic book to the MCU films to a new mask: Tony Stark, told through his armor, his comics and the data around them.</p>
         <div class="meta">
           <div><b data-stat="comicIssues">–</b>Comic issues as Tony</div>
           <div><b data-stat="suits">–</b>MCU armors</div>
@@ -112,7 +112,7 @@
         <p>He builds something else. A miniature arc reactor keeps the shrapnel out of his heart and powers the <strong>Mark I</strong>, the first armor in our dataset and the baseline for every comparison that follows.</p>
       </div>
       <dl class="spec" id="mk1Spec"></dl>
-      <p class="note mt">The suit dataset values the Mark I at $0 because it was built from scrap.</p>
+      <p class="note mt">The source describes the Mark I as armor built from scrap.</p>
     </section>
 
     <!-- 3 · Hall of Armor -->
@@ -147,11 +147,18 @@
           <p>The strip underneath adds a second dataset, worldwide box office for each film Tony appears in, on the same time axis.</p>
         </div>
         <div class="chart-box" id="timelineBox">
-          <svg id="timeline" viewBox="0 0 980 580" role="img" aria-label="Timeline of suit build dates and estimated values with film box office"></svg>
+          <svg id="timeline" viewBox="0 0 980 580" role="img" aria-label="Timeline of suit build dates and listed film counts with film box office"></svg>
           <div class="tip" id="timelineTip"></div>
         </div>
-        <p class="note mt">Suits use in-universe build dates. Films use real-world release dates. Inside the shaded window, horizontal position is not a date: the dataset only says "May–Dec 2012".</p>
+        <p class="note mt">Suits use in-universe build dates. Films use real-world release dates. Dots are displaced to avoid overlap; within the shaded window horizontal position is not a date: the dataset only says "May–Dec 2012".</p>
       </div>
+    </section>
+
+    <section id="evidence" data-year="Armor" data-label="Armor DNA">
+      <div class="wrap"><div class="eyebrow">Armor lab · Evidence comparison</div>
+      <h2>What changed between suits?</h2>
+      <p class="prose">Compare features explicitly mentioned in the source descriptions. A missing mention is unknown, not proof of absence.</p>
+      <div class="panel" id="evidenceLab"></div></div>
     </section>
 
     <!-- 4b · His voice: dialogue share + who-talks-to-whom network -->
@@ -236,7 +243,7 @@
       <div class="eyebrow">Chapter 6 · Sacrifice</div>
       <h2>The last armor held the Infinity Stones.</h2>
       <div class="prose">
-        <p>The <strong>Mark 85</strong> is the most expensive armor in the dataset, built with nanotech that reforms into whatever the fight needs. In Avengers: Endgame its gauntlet takes the Infinity Stones from Thanos.</p>
+        <p>The <strong>Mark 85</strong> is built with nanotech that reforms into whatever the fight needs. In Avengers: Endgame its gauntlet takes the Infinity Stones from Thanos.</p>
         <p>The man who started by building weapons ends by spending his own life to stop one.</p>
       </div>
       <figure class="iam">
@@ -321,7 +328,7 @@
         <div class="panel">
           <h3>Caveats</h3>
           <ul>
-            <li>Suit values are fan estimates of fictional prices.</li>
+            <li>Fictional price estimates are excluded from the displayed analysis.</li>
             <li>35 suits share one build interval (May–Dec 2012).</li>
             <li>Film stills © Marvel Studios, via the MCU Wiki, used for a non-commercial class project.</li>
           </ul>
