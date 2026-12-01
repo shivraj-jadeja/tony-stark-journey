@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tony Stark's Journey poster</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+  #im { position: absolute; background: url(img/ironman-expo.jpg) center / 100% 100% no-repeat;
+        filter: saturate(1.15) brightness(.78) contrast(1.08);
+        -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 55%, transparent 88%); mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 55%, transparent 88%); }
+  #im-shade { position: absolute; inset: 0; background:
+      linear-gradient(90deg, rgba(7,9,13,.94) 0%, rgba(7,9,13,.7) 24%, rgba(7,9,13,0) 44%, rgba(7,9,13,0) 80%, rgba(7,9,13,.5) 100%),
+      linear-gradient(180deg, rgba(7,9,13,.5) 0%, rgba(7,9,13,0) 18%); }
+  #reactor-well { position: absolute; left: 1440px; top: 1150px; width: 1240px; height: 1240px; margin: -620px 0 0 -620px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(7,9,13,.94) 0%, rgba(7,9,13,.9) 60%, rgba(7,9,13,.4) 76%, rgba(7,9,13,0) 100%); }
+  #rings { position: absolute; left: 765px; top: 475px; width: 1350px; height: 1350px; }
+  #rings-glow { position: absolute; left: 1440px; top: 1150px; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(95,216,255,0) 40%, rgba(95,216,255,.10) 56%, rgba(95,216,255,0) 66%); }
+  #loom { position: absolute; }
+  #doom { position: absolute; background: url(img/doom-armsspread.webp) center / 100% 100% no-repeat;
+        filter: grayscale(1) sepia(1) hue-rotate(68deg) saturate(1.9) brightness(.82) contrast(1.1);
+        -webkit-mask-image: radial-gradient(ellipse 20% 46% at 52% 58%, #000 40%, transparent 100%); mask-image: radial-gradient(ellipse 20% 46% at 52% 58%, #000 40%, transparent 100%); }
+  svg.lead { position: absolute; inset: 0; width: 2500px; height: 3000px; pointer-events: none; }
+
+  /* Background holograms: the site's other charts, tinted arc blue, tilted like lab screens, with scanlines */
+  .holo { position: absolute; transform-style: preserve-3d; }
+  .holo .glass { position: absolute; inset: 0; transform: perspective(2400px) rotateY(var(--ry, 0deg)); transform-origin: var(--to, 50% 50%);
+        background: linear-gradient(160deg, rgba(95,216,255,.10), rgba(7,12,18,.78) 40%, rgba(7,12,18,.82));
+        border: 2px solid rgba(95,216,255,.35); }
+  .holo .glass::before, .holo .glass::after { content: ""; position: absolute; width: 46px; height: 46px; border: 4px solid var(--arc); }
+  .holo .glass::before { left: -8px; top: -8px; border-right: 0; border-bottom: 0; }
+  .holo .glass::after { right: -8px; bottom: -8px; border-left: 0; border-top: 0; }
+  .holo img { position: absolute; left: 3%; top: 4%; width: 94%; height: 92%; object-fit: contain; opacity: var(--op, .8); mix-blend-mode: screen;
+        filter: grayscale(1) sepia(1) hue-rotate(160deg) saturate(2.6) brightness(1.25) contrast(1.05); }
+  .holo .scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(7,9,13,.38) 0 2px, transparent 2px 6px); }
+  .holo-tag { position: absolute; padding: 14px 20px 16px; background: rgba(7,9,13,.92); border-left: 5px solid var(--arc); }
+  .holo-tag .t { font: 700 24px/1.2 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--arc); }
+  .holo-tag .d { font: 400 25px/1.35 var(--f-body); color: var(--soft); margin-top: 6px; }
+  .holo-tag .d b { color: var(--fg); font-weight: 600; }
+
+  .holo-tag .t.gold { color: var(--gold); }
+  .holo-tag .biz { margin-top: 12px; padding-top: 10px; border-top: 1.5px solid rgba(95,216,255,.3); }
+
+  /* Built with: one chip per view, the Temporal Loom marked as the innovative view */
+  .built .bt { font: 700 22px/1.2 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--arc); margin-bottom: 12px; }
+  .built .chip { font-size: 19px; letter-spacing: .06em; padding: 8px 11px; margin: 0 7px 8px 0; color: var(--soft); border-color: rgba(95,216,255,.4); background: rgba(7,9,13,.85); }
+  .built .chip.inn { color: var(--loki); border-color: var(--loki); }
+
+  /* Story strip: the eight chapters, the reactor charge filling from arc blue to Doom green */
+  .story { position: absolute; left: 120px; top: 2798px; width: 1720px; height: 170px; }
+  .story .rail { position: absolute; left: 14px; right: 14px; top: 13px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--arc) 0%, var(--arc) 80%, var(--doom) 100%); }
+  .beat { position: absolute; top: 0; width: 208px; }
+  .beat::before { content: ""; display: block; width: 34px; height: 34px; border-radius: 50%; border: 5px solid var(--arc); background: var(--bg); margin-bottom: 9px; }
+  .beat.d::before { border-color: var(--loki); }
+  .beat .y { font: 700 21px/1 var(--f-mono); letter-spacing: .12em; color: var(--gold); }
+  .beat .n { font: 700 28px/1.05 var(--f-display); color: var(--fg); margin: 4px 0 3px; white-space: nowrap; }
+  .beat .l { font: 400 20px/1.22 var(--f-body); color: var(--soft); }
+</style></head>
+<body><div class="poster" id="P">
+  <div id="im"></div><div id="im-shade"></div>
+
+
+  <div id="reactor-well"></div><div id="rings-glow"></div>
+  <img id="loom" class="screen" src="img/chart-loom.png" alt="">
+  <div id="doom"></div>
+  <canvas class="threads" id="T"></canvas>
+  <img id="rings" class="screen" src="img/chart-armory.png" alt="">
+
+  <!-- Ch1 hologram, top right -->
+  <div class="holo" id="h-comics" style="left:1720px;top:100px;width:730px;height:470px;--ry:-16deg;--to:100% 50%;--op:.9">
+    <div class="glass"><img src="img/chart-comics.png" alt=""><div class="scan"></div></div>
+  </div>
+  <div class="holo-tag" id="t-comics" style="left:1720px;top:586px;width:730px">
+    <div class="t">Ch. 1 · Comics by year</div>
+    <div class="d"><b>3,726 issues</b> with Tony since 1963. Each issue sold about <b>190,000</b> copies in the 1980s, <b>41,000</b> by 2003. The 2008 film lifted it only to about <b>50,000</b>.</div>
+  </div>
+
+  <!-- Interlude hologram (Tony share of each film lines + Endgame network), right of the reactor -->
+  <div class="holo-tag" id="t-voice" style="left:2090px;top:790px;width:360px">
+    <div class="t" style="letter-spacing:.08em">Interlude · Voice</div>
+    <div class="d">Tony speaks <b>37%</b> of Iron Man's lines, <b>13%</b> of Endgame's. Still <b>#1</b> in every Avengers film. His closest partner: <b>Pepper</b> in 2008, <b>Steve Rogers</b> by 2019.</div>
+    <div class="biz"><div class="t gold">Business</div>
+    <div class="d">Tony's 9 films: median <b>$1.2 billion</b> worldwide. The other 21 Marvel films: <b>$714 million</b>.</div></div>
+  </div>
+  <div class="holo" id="h-voice" style="left:1880px;top:1262px;width:570px;height:322px;--ry:-16deg;--to:100% 50%;--op:.95">
+    <div class="glass"><img src="img/chart-voice.png" alt=""><div class="scan"></div></div>
+  </div>
+
+  <!-- Ch6 hologram (Endgame by country), between the reactor and the loom -->
+  <div class="holo" id="h-endgame" style="left:1930px;top:1748px;width:520px;height:290px;--ry:-16deg;--to:100% 50%;--op:.95">
+    <div class="glass"><img src="img/chart-endgame.png" alt=""><div class="scan"></div></div>
+  </div>
+  <div class="holo-tag" id="t-endgame" style="left:1840px;top:1600px;width:610px">
+    <div class="t">Ch. 6 · The world says goodbye</div>
+    <div class="d">Endgame ticket sales by country. <b>China alone: $632M.</b> One circle per territory.</div>
+  </div>
+
+  <!-- header -->
+  <div class="abs small" style="left:120px;top:56px;letter-spacing:.2em">ASU · CSE 478 FOUNDATIONS OF DATA VISUALIZATION · FALL 2026</div>
+  <div class="abs small" style="right:60px;top:58px;font-size:21px;letter-spacing:.04em;color:var(--soft)">Shivraj Jadeja · Akshith Kumar Dharavath · Khashim Abdirakhman</div>
+  <div class="abs" style="left:120px;top:150px">
+    <div class="kicker" style="margin-bottom:26px">A scrollytelling data story · 1963 to 2026</div>
+    <div class="h-title" style="font-size:180px">Tony<br>Stark's<br><span style="color:var(--arc)">Journey</span></div>
+    <div class="body" style="font-size:46px;max-width:1120px;margin-top:40px;color:var(--fg)">From a 1963 comic to 140 armors,<br>786 realities, and one Doom.</div>
+  </div>
+  <!-- QR to the live site, beside the title -->
+  <div class="abs" id="qr" style="left:990px;top:212px;width:236px">
+    <div style="padding:10px;background:#fff;border:4px solid var(--arc);box-shadow:0 0 28px rgba(95,216,255,.35)"><img src="img/qr-site.svg" alt="QR code to the live site" style="display:block;width:100%;image-rendering:pixelated"></div>
+    <div style="font:700 21px/1.25 var(--f-mono);letter-spacing:.14em;color:var(--arc);text-align:center;margin-top:12px">SCAN TO EXPLORE</div>
+  </div>
+  <div class="abs" style="left:120px;top:880px;display:flex;gap:56px">
+    <div class="stat" style="color:var(--gold)">3,726<small>comic issues</small></div>
+    <div class="stat" style="color:#ff6a4d">140<small>armors worn</small></div>
+    <div class="stat" style="color:var(--arc)">786<small>Tonys</small></div>
+  </div>
+
+  <!-- armory callout (left) -->
+  <div class="abs" style="left:120px;top:1140px;width:600px">
+    <div class="kicker gold">Ch. 3 · Hall of Armor</div>
+    <div class="h2" style="margin:14px 0 18px">The reactor<br>is the chart.</div>
+    <div class="body" style="font-size:32px">Every armor Tony wore, wired into one arc reactor. <b style="color:#ff6a4d">Right: 50 MCU suits.</b> <b style="color:var(--gold)">Left: 90 comic suits.</b> The outer ring holds each side's 12 most seen, sized by appearances.</div>
+  </div>
+  <div class="abs act arc" style="left:120px;top:1032px;font-size:22px"><i>↻</i>Sweep to pull a suit out</div>
+
+  <!-- loom header (left, above the entry) -->
+  <div class="abs" style="left:120px;top:1600px;width:620px">
+    <div class="kicker">Ch. 5 · The Temporal Loom</div>
+    <div class="h2" style="margin:12px 0 12px;font-size:56px">786 Tonys. One loom.</div>
+    <div class="body" style="font-size:28px">Every Tony variant on record is a thread. Each gold gate is a decade.</div>
+  </div>
+  <div class="abs act loki" style="left:740px;top:2515px;font-size:24px"><i>●</i>Click a thread</div>
+  <div class="abs small" style="left:1130px;top:2506px;width:640px;color:var(--soft)">It glows Loki green across its whole life. Here: the MCU Tony, first seen 2008, death 2019.</div>
+
+  <!-- story strip -->
+  <!-- built with: the nine views and their chart types -->
+  <div class="abs built" id="built" style="left:120px;top:2524px;width:620px">
+    <div class="bt">Built with · 9 views</div>
+    <span class="chip">Area chart</span><span class="chip">Line chart</span><span class="chip">Radial rings</span><span class="chip">Beeswarm</span><span class="chip">Bar chart</span><span class="chip">Scatter plot</span><span class="chip">Node-link network</span><span class="chip">Symbol map</span><span class="chip inn">Temporal Loom · innovative</span>
+  </div>
+
+  <!-- story strip -->
+  <div class="story">
+    <div class="rail"></div>
+    <div class="beat" style="left:0"><div class="y">1963</div><div class="n">The comic</div><div class="l">Tales of Suspense #39</div></div>
+    <div class="beat" style="left:216px"><div class="y">2008</div><div class="n">The cave</div><div class="l">Mark I, built from scrap</div></div>
+    <div class="beat" style="left:432px"><div class="y">1963–2023</div><div class="n">Hall of Armor</div><div class="l">140 suits, one reactor</div></div>
+    <div class="beat" style="left:648px"><div class="y">2012</div><div class="n">House Party</div><div class="l">35 suits in one year</div></div>
+    <div class="beat" style="left:864px"><div class="y">2008–19</div><div class="n">His voice</div><div class="l">Tony's share of lines: 37% → 13%</div></div>
+    <div class="beat" style="left:1080px"><div class="y">Multiverse</div><div class="n">The Loom</div><div class="l">786 Tonys, one each</div></div>
+    <div class="beat" style="left:1296px"><div class="y">2023</div><div class="n">Sacrifice</div><div class="l">"I am Iron Man."</div></div>
+    <div class="beat d" style="left:1512px"><div class="y" style="color:var(--loki)">2026</div><div class="n">Doomsday</div><div class="l">RDJ becomes Doom</div></div>
+  </div>
+  <div class="abs" style="left:120px;top:2758px;font:600 21px var(--f-mono);letter-spacing:.2em;color:var(--muted)">THE STORY · ONE SCROLL, EIGHT CHAPTERS, THE REACTOR CHARGES AS YOU GO</div>
+  <div class="abs small" id="credits" style="left:120px;top:2966px;font:400 17px/1.3 var(--f-body);letter-spacing:.02em;white-space:nowrap">Data: Marvel Database (Fandom) · Kaggle MCU suits · Kaggle MCU dialogue · Kaggle Marvel movies · The Numbers · Comichron · FiveThirtyEight · Wikidata · IMDb. D3 v7 + Canvas. Stills © Marvel Studios, class use only.</div>
+
+  <svg class="lead" id="L"></svg>
+</div>
+<script type="module">
+  import { ribbon, hero, setup, at, place } from "./threads.js";
+  const IM = { x: 48, y: 198, w: 2900, h: 1622 };
+  const LOOM = { x: -40, y: 1770, w: 2400, h: 960 };
+  const DOOM = { x: 1092, y: 2192, w: 2000, h: 857 };
+  place(document.getElementById("im"), IM); place(document.getElementById("loom"), LOOM); place(document.getElementById("doom"), DOOM);
+  const ctx = setup(document.getElementById("T"));
+  const gate = at(LOOM, 0.245, 0.46), exit = at(LOOM, 0.80, 0.47), med = at(DOOM, 0.574, 0.546);
+  // reactor -> loom entry (one wide S, stays inside the page)
+  ribbon(ctx, { pts: [[1440, 1250], [1420, 1600], [1260, 1830], [900, 1900], [560, 1940], [300, 2070], [400, 2230], gate], n: 240, seed: 3, lw: 1.3,
+    width: [[0, 90], [0.45, 230], [0.78, 300], [0.9, 420], [1, 600]], color: [[0, "#bff1ff"], [1, "#5fd8ff"]],
+    alpha: [[0, 0], [0.1, 0], [0.2, 0.3], [0.7, 0.26], [0.88, 0.1], [1, 0.05]] });
+  // loom exit -> Doom
+  ribbon(ctx, { lw: 1.3, pts: [exit, [exit[0] + 200, exit[1] + 30], [2160, 2380], [med[0] - 20, med[1] - 70], med], n: 180, seed: 9, strands: 6,
+    width: [[0, 330], [0.6, 160], [1, 30]], color: [[0, "#5fd8ff"], [0.35, "#59f36b"], [1, "#2f8a45"]],
+    alpha: [[0, 0.05], [0.15, 0.28], [0.85, 0.34], [1, 0]] });
+  hero(ctx, [at(LOOM, 0.79, 0.58), [exit[0] + 230, exit[1] + 120], [2180, 2460], med], "#59f36b", 5);
+  // leaders
+  const L = document.getElementById("L"), line = (a, b, c) => L.insertAdjacentHTML("beforeend",
+    `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="3"/><circle cx="${b[0]}" cy="${b[1]}" r="12" fill="#07090d" stroke="${c}" stroke-width="4"/>`);
+  line([640, 1066], [765 + 0.24 * 1350, 475 + 0.505 * 1350], "#5fd8ff");
+  line([830, 2515], at(LOOM, 0.36, 0.505), "#59f36b");
+</script>
+</body></html>
