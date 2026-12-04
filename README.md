@@ -23,17 +23,16 @@ Opening `index.html` by double-click (`file://`) does not work: the browser bloc
 
 ## The story
 
-| Chapter | What you learn | Chart |
+The documentary follows one question: **Can a man who builds armor to keep himself alive choose to give his life to save everyone else?** The three acts widen and then return the lens; the charts describe records around the story, not Tony's motives.
+
+| Act | Story movement | Views |
 |---|---|---|
-| 1 · The comic book | How many comics Tony appeared in each year since 1963, and how comic sales fell | Area chart, line chart |
-| 2 · The cave | The first suit, built from scrap | Spec strip |
-| 3 · Hall of Armor | Every armor he wore, in the films and the comics, in one arc reactor | **Armory Rings** (radial partition) |
-| 4 · After New York | He built 35 suits in eight months; suit value next to each film's box office | Beeswarm timeline + bar strip |
-| Armor DNA | Which features each suit's descriptions mention (flight, AI, nanotech…) | Radial fingerprints, bars, matrix |
-| Interlude · His voice | Tony's share of the dialogue per film, who he talks to, and how his films earned | Bar chart, network, scatter plot |
-| 5 · The multiverse | Every version of Tony Stark ever published (786), across comics, TV, films and other media | **Temporal Loom** (our new chart) |
-| 6 · Sacrifice | The final suit and the Infinity Stones; where in the world *Endgame* earned its money | Animated scan, symbol map |
-| Epilogue · A new mask | The actor returns as Doctor Doom | Full-screen photo, countdown |
+| I · The Man Behind the Armor | From Tony's comic-book history to his first MCU suit and the full armor archive | Comics appearances and sales; Mark I spec strip; Armory Rings |
+| II · The Evolution | From a documented 2012 build cluster to armor descriptions, film dialogue and the wider multiverse | Suit timeline and film grosses; Armor Intelligence Lab; dialogue share and speaker network; optional franchise scatter; **Temporal Loom** and thread river |
+| III · Sacrifice and Legacy | Return to the MCU's final armor, then separate what the data can show from the story's meaning | Mark 85 scan; *Endgame* territory map; conclusion returning to the opening question |
+| Separate epilogue | Robert Downey Jr.'s casting as Victor von Doom is about the actor and a different character—not a return of Tony Stark | Full-screen photo and countdown |
+
+Chapter introductions pose a question, transitions explain the next lens, and short readings distinguish recorded findings from narrative interpretation. See the [technical handoff](Handoffs/2026-12-04-akshith-narrative-integration.md) for implementation details.
 
 ![Armory Rings: hover a segment to pull a suit out](docs/img/armory.jpg)
 *Armory Rings. Right half: film suits. Left half: comic suits. Sweep the mouse to pull one out and read its details.*
@@ -68,7 +67,7 @@ crowd (gate sizes) and every individual (threads), on one time axis, so you can 
 | D3.js only (no chart libraries that hide D3) | D3 v7.9.0, kept locally in `js/vendor/` |
 | Real, public, linked data; nothing invented | Every source below; full details in [`data/README.md`](data/README.md) |
 | Runs without installing anything | Plain HTML, CSS and JavaScript with Live Server |
-| Guides the reader (a story, not a dashboard) | Chapters in order, each chart introduced by its text |
+| Guides the reader (a story, not a dashboard) | Three acts, a central question, chapter-to-chapter transitions, and interpretations after major views |
 
 ## Data
 

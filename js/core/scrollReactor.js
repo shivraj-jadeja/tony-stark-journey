@@ -10,10 +10,13 @@ const DOOM_FROM = 0.8, DOOM_TO = 0.9;
 
 export function initScrollReactor() {
   const root = document.documentElement;
-  const pTargets = [document.getElementById("reactor-bg"), document.querySelector(".hud")].filter(Boolean);
+  const hud = document.querySelector(".hud");
+  const pTargets = [document.getElementById("reactor-bg"), hud].filter(Boolean);
   const coils = document.getElementById("rbCoils");
   const ticks = document.getElementById("rbTicks");
   const pct = document.getElementById("hudPct");
+  const act = document.getElementById("hudAct");
+  const step = document.getElementById("hudStep");
   const year = document.getElementById("hudYear");
   const label = document.getElementById("hudLabel");
 
@@ -64,13 +67,33 @@ export function initScrollReactor() {
   frame();
 
   // HUD chapter: the last section whose top has crossed the middle of the screen
-  const chapters = [...document.querySelectorAll("main [data-year]")];
+  const chapters = [...document.querySelectorAll("main [data-story-step]")];
   const visible = new Set();
+  let current = chapters[0];
+  hud.classList.toggle("at-hero", current.dataset.storyStep === "01");
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-    const cur = chapters.filter(c => visible.has(c)).pop() || chapters[0];
-    year.textContent = cur.dataset.year;
-    label.textContent = cur.dataset.label;
+    current = chapters.filter(c => visible.has(c)).pop()
+      || chapters.filter(c => c.getBoundingClientRect().top <= innerHeight / 2).pop()
+      || current;
+    hud.classList.toggle("at-hero", current.dataset.storyStep === "01");
+    act.textContent = current.dataset.act;
+    year.textContent = current.dataset.year;
+    label.textContent = current.dataset.label;
+    step.textContent = `STORY ${current.dataset.storyStep} / ${String(chapters.length).padStart(2, "0")}`;
   }, { rootMargin: "0px 0px -50% 0px" });
   chapters.forEach(c => io.observe(c));
+
+  const reveals = [...document.querySelectorAll("[data-reveal]")];
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.documentElement.classList.add("narrative-ready");
+    reveals.forEach(el => revealObserver.observe(el));
+  }
 }

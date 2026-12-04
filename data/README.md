@@ -182,6 +182,9 @@ Database files above are current.
   stored inside each raw JSON file.
 - Wikidata box-office figures come from several sources and are not always labelled worldwide; check headline
   numbers against Box Office Mojo before quoting them.
+- The narrative frames a self-preservation-to-sacrifice arc as an interpretation of the films, not a measured
+  property of these files. Appearance counts, dialogue sequences, text matches and box-office gross describe
+  their respective records; none establish motivation, audience sentiment or causation.
 
 ### New in 2026-11-29 (built by the five steps at the end of `build_processed.py`)
 
