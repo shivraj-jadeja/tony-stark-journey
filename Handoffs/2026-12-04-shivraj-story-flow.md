@@ -20,6 +20,20 @@ that stayed blank after a fast scroll.
 | `assets/img/seq/` | Frame sequences from Shivraj's clips: Tony 1:03.0–1:06.3 (82 frames), Doom 2:18.3–2:20.4, front-facing shot (50 frames); 1920 px and 960 px sets (WebP q78-80; Tony denoised + sharpened), desktop 6.6 MB, phone 2.7 MB, loaded progressively. |
 | `assets/img/CREDITS.md`, `README.md` | Layer credits and recipe note; story table in the new order. |
 
+### Performance pass (same day)
+
+| File | Change |
+|---|---|
+| `js/core/scrollReactor.js` | Writes transform/opacity directly on the moving reactor parts and the HUD bar instead of an inherited `--p` (that restyled ~170 SVG elements every frame). The Doom-green colour goes on the reactor and HUD only; page accents switch once via `html.doom-tone` (it used to rewrite `--live` on `:root` every frame near the end, restyling the whole page: 60 ms a frame at 4× CPU in the Loom chapter). |
+| `css/base.css` | Reactor/HUD rules no longer read `--p`; `html.doom-tone` sets the accent green. |
+| `js/core/threadRiver.js` | Frame cap: 60 fps while scrolling or stirring, 30 fps when idle (it redrew on every frame of a 144 Hz screen). Resolution stepping judged on busy frames only. |
+| `js/views/temporalLoom.js` | Glint loop capped at 60 fps. |
+| `js/core/scrollScenes.js` | Playhead ease 140 ms, 3 decodes in flight, larger decode window. |
+
+Numbers (4× CPU throttle, avg frame gap, committed build → now): Loom 70 → 28 ms, Doom 46 → 25 ms, other chapters
+21-25 → 15-20 ms, hero pin 24 → 27 ms (now scrubs 1920 px frames). Style recalc in the Loom chapter: 5,006 → 249 ms
+per 80 frames. Idle (page still, 3 s): main thread busy 2,950 → 1,244 ms (Comics) and 2,964 → 1,742 ms (Loom).
+
 ## 2. Story order
 
 Opening (Jericho) → 1 Comics per year + sales → 2 Cave / Mark I → 3 Hall of Armor → 4 Armor DNA → 5 Suit timeline +

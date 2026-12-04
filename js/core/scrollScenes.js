@@ -15,8 +15,8 @@
 // only in a window around the playhead, so memory stays bounded. The hero frames load after the page has loaded,
 // the Doom frames only when the epilogue gets near. Reduced motion: no pin, no scrubbing; the poster is the last frame.
 const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
-const TAU = 110;             // ms: how quickly the playhead catches up with the scroll (63% in TAU)
-const AHEAD = 10, KEEP = 16; // decode frames within AHEAD of the target; free decoded frames further than KEEP
+const TAU = 140;             // ms: how quickly the playhead catches up with the scroll (63% in TAU)
+const AHEAD = 12, KEEP = 18; // decode frames within AHEAD of the target; free decoded frames further than KEEP
 let y = 0;                   // scroll position, read in the scroll event (layout is clean there), used in the frame
 
 function sequence(fig) {
@@ -53,11 +53,11 @@ function sequence(fig) {
     if (drawn < 0) canvas.classList.add("on");
     drawn = pos; dirty = false;
   }
-  function decodeMore() {   // two decodes in flight, nearest to the target first; free far frames
+  function decodeMore() {   // three decodes in flight, nearest to the target first; free far frames
     if (!active) return;
     const t = Math.round(want);
     for (let k = 0; k < n; k++) if (Math.abs(k - t) > KEEP && Math.abs(k - pos) > KEEP && bits[k] && bits[k] !== "pending") { bits[k].close(); bits[k] = null; }
-    while (decoding < 2) {
+    while (decoding < 3) {
       let i = -1;
       for (let d = 0; d <= AHEAD && i < 0; d++) {
         if (blobs[t + d] && !bits[t + d]) i = t + d;

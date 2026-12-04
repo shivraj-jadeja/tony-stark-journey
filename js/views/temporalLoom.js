@@ -289,8 +289,10 @@ export function mountTemporalLoom({ stage, panel, tip, search, options, quick, l
     }
     return growing || glints.length > 0;
   }
+  // at most 60 draws a second (Dec 4): on a 120/144 Hz screen the glints used to redraw the whole canvas every frame
   function loop(now) {
     raf = 0;
+    if (lastT && now - lastT < 15) { if (inView && !document.hidden) raf = requestAnimationFrame(loop); return; }
     if (drawFrame(now) && inView && !document.hidden) raf = requestAnimationFrame(loop);
     else lastT = 0;
   }

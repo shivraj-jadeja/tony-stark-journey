@@ -14,12 +14,12 @@
   --doom: #4f9a5c;
   --doom-deep: #0a1a0f;
   --doom-line: #24502e;
-  --live: #5fd8ff;          /* reactor color; JS shifts it toward Doom green at the end */
-  --p: 0;                   /* scroll progress 0..1; default only. scrollReactor.js writes it on #reactor-bg and .hud */
+  --live: #5fd8ff;          /* accent; scrollReactor.js shifts it toward Doom green on the reactor and HUD at the end */
   --f-display: "Chakra Petch", "Arial Narrow", sans-serif;
   --f-body: "Barlow", "Segoe UI", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", Consolas, monospace;
 }
+html.doom-tone { --live: #4f9a5c; }   /* page accents near the end: switched once (scrollReactor.js), not per frame */
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
@@ -42,17 +42,16 @@ a { color: var(--arc); }
   translate: 0 -50%;
   z-index: 0;
   pointer-events: none;
-  opacity: calc(.55 - .4 * min(var(--p) * 12.5, 1));
+  opacity: .55;   /* scrollReactor.js fades it as the reader scrolls */
   contain: strict;
 }
 #reactor-bg .house { stroke: #22303d; fill: none; }
 #reactor-bg .stroke { stroke: var(--live); fill: none; }
-#reactor-bg .coil { fill: var(--live); opacity: clamp(.08, calc((var(--p) * 12 - var(--i)) * 3), .95); }
+#reactor-bg .coil { fill: var(--live); opacity: .08; }
 #reactor-bg .coil-bed { fill: #121b25; }
-#reactor-bg .ticks { transform: rotate(calc(var(--p) * 540deg)); will-change: transform; }
-#reactor-bg .inner { transform: rotate(calc(var(--p) * -900deg)); will-change: transform; }
-#reactor-bg .tri { opacity: clamp(0, calc((var(--p) - .3) * 8), 1); }
-#reactor-bg .core { transform: scale(calc(.75 + var(--p) * .45)); transform-origin: 0 0; }
+#reactor-bg .ticks, #reactor-bg .inner { will-change: transform; }   /* rotated by scrollReactor.js */
+#reactor-bg .tri { opacity: 0; }
+#reactor-bg .core { transform: scale(.75); transform-origin: 0 0; }
 #reactor-bg stop.live { stop-color: var(--live); }
 
 /* ---------- thread river (js/core/threadRiver.js): one canvas behind the story ----------
@@ -86,7 +85,7 @@ a { color: var(--arc); }
 .hud .yr { font-family: var(--f-display); font-size: 26px; color: var(--live); letter-spacing: .02em; line-height: 1.1; }
 .hud .lbl { color: var(--fg); margin-bottom: 8px; }
 .hud .bar { height: 3px; background: var(--line); overflow: hidden; }
-.hud .bar i { display: block; height: 100%; background: var(--live); transform: scaleX(var(--p)); transform-origin: left; }
+.hud .bar i { display: block; height: 100%; background: var(--live); transform: scaleX(0); transform-origin: left; }
 .hud .row { display: flex; justify-content: space-between; margin-top: 6px; font-variant-numeric: tabular-nums; }
 
 /* ---------- story column ---------- */

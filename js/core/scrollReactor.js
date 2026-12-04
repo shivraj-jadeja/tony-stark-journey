@@ -1,8 +1,10 @@
 // Scroll-driven background reactor and HUD.
-// Performance: the only per-frame work is writing one CSS variable (--p). Coil lighting, ring rotation,
-// core size and the HUD bar are all CSS calc() off --p, so the browser composites them without layout.
-// --p is written on the reactor and the HUD only, never on :root: a custom property on :root is
-// inherited by every element, so changing it there restyles the whole page on every scroll frame.
+// Performance (Dec 4 profile): per frame, JS writes transform / opacity directly on the handful of elements that
+// move (ring rotation, core size, triangle, the coils that are changing, the HUD bar), and only when a value changed.
+// It used to write a CSS variable (--p) that every reactor element inherited, so ~170 SVG elements were restyled on
+// every scroll frame; and near the end it wrote the colour --live on :root every frame, which restyled the whole
+// document (60 ms a frame at 4x CPU in the Loom chapter). Now the colour shift is written on the reactor and HUD only,
+// and the page's own accents (eyebrows, bridges) switch to Doom green once, with a class on <html>.
 // Chapter labels come from an IntersectionObserver instead of measuring sections on every scroll.
 const NS = "http://www.w3.org/2000/svg";
 const COILS = 12;
@@ -10,7 +12,8 @@ const DOOM_FROM = 0.8, DOOM_TO = 0.9;
 
 export function initScrollReactor() {
   const root = document.documentElement;
-  const pTargets = [document.getElementById("reactor-bg"), document.querySelector(".hud")].filter(Boolean);
+  const reactor = document.getElementById("reactor-bg"), hud = document.querySelector(".hud");
+  const tone = [reactor, hud].filter(Boolean);
   const coils = document.getElementById("rbCoils");
   const ticks = document.getElementById("rbTicks");
   const pct = document.getElementById("hudPct");
@@ -25,7 +28,6 @@ export function initScrollReactor() {
       const p = document.createElementNS(NS, "path");
       p.setAttribute("d", arc({ startAngle: a0, endAngle: a1 }));
       p.setAttribute("class", cls);
-      p.style.setProperty("--i", i);
       coils.appendChild(p);
     }
   }
@@ -39,24 +41,42 @@ export function initScrollReactor() {
     ticks.appendChild(l);
   }
 
-  // per-frame: one CSS variable, plus text/color only when they actually change
+  // moving parts, written directly (no inherited variable)
+  const ringA = reactor.querySelector(".ticks"), ringB = reactor.querySelector(".inner");
+  const tri = reactor.querySelector(".tri"), core = reactor.querySelector(".core"), bar = hud?.querySelector(".bar i");
+  const coilEls = [...coils.querySelectorAll(".coil")], coilOp = coilEls.map(() => -1);
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const r3 = v => Math.round(v * 1000) / 1000;
   const toDoom = d3.interpolateRgb("#5fd8ff", "#3f8a4e");
-  let lastP = -1, lastPct = -1, lastMix = -1, queued = false;
+  let lastP = -1, lastPct = -1, lastMix = -1, lastOp = -1, lastTri = -1, doomTone = false, queued = false;
   const frame = () => {
     queued = false;
     const max = root.scrollHeight - innerHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
     if (Math.abs(p - lastP) < 0.0005) return;
     lastP = p;
-    const pv = p.toFixed(4);
-    for (const el of pTargets) el.style.setProperty("--p", pv);
+    const op = r3(.55 - .4 * Math.min(p * 12.5, 1));
+    if (op !== lastOp) { reactor.style.opacity = op; lastOp = op; }
+    ringA.style.transform = `rotate(${r3(p * 540)}deg)`;
+    ringB.style.transform = `rotate(${r3(p * -900)}deg)`;
+    core.style.transform = `scale(${r3(.75 + p * .45)})`;
+    const t = r3(clamp((p - .3) * 8, 0, 1));
+    if (t !== lastTri) { tri.style.opacity = t; lastTri = t; }
+    coilEls.forEach((c, i) => {   // only the one or two coils that are lighting up change
+      const o = r3(clamp((p * 12 - i) * 3, .08, .95));
+      if (o !== coilOp[i]) { c.style.opacity = o; coilOp[i] = o; }
+    });
+    if (bar) bar.style.transform = `scaleX(${r3(p)})`;
     const n = Math.round(p * 100);
     if (n !== lastPct) { lastPct = n; pct.textContent = String(n).padStart(3, "0") + "%"; }
     const mix = Math.min(1, Math.max(0, (p - DOOM_FROM) / (DOOM_TO - DOOM_FROM)));
-    if (Math.abs(mix - lastMix) > 0.01 || (mix !== lastMix && (mix === 0 || mix === 1))) {
+    if (Math.abs(mix - lastMix) > 0.02 || (mix !== lastMix && (mix === 0 || mix === 1))) {
       lastMix = mix;
-      root.style.setProperty("--live", toDoom(mix));
+      const c = toDoom(mix);
+      for (const el of tone) el.style.setProperty("--live", c);   // reactor + HUD subtrees only
     }
+    const dt = doomTone ? mix > 0.3 : mix > 0.6;   // page accents: one switch, with hysteresis
+    if (dt !== doomTone) { doomTone = dt; root.classList.toggle("doom-tone", dt); }
   };
   const request = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
   addEventListener("scroll", request, { passive: true });

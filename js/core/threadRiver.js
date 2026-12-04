@@ -119,7 +119,12 @@ export function initThreadRiver({ canvas, model, tints, start, stage, end, betwe
   let segs = [], junction = null, sprites = null, shields = new Float32Array(0);
   const glowCanvas = document.createElement("canvas"), glow = glowCanvas.getContext("2d");
   const maskCanvas = document.createElement("canvas"), mask = maskCanvas.getContext("2d");
-  let running = false, raf = 0, last = 0, cost = 0, highlight = null, shown = false;
+  let running = false, raf = 0, last = 0, cost = 0, highlight = null, shown = false, busyUntil = 0;
+  // Frame cap (Dec 4): the flow is slow, so it is drawn at most 60 times a second while the page scrolls or the
+  // pointer stirs it, and 30 times a second when nothing else moves. On a 120/144 Hz screen it used to redraw on every
+  // display frame. The canvas scrolls natively with the page between draws, so a skipped frame never shows a gap.
+  const CAP = { busy: 1000 / 60, idle: 1000 / 30 };
+  const busy = () => { busyUntil = performance.now() + 400; };
   let refresh = Infinity, pace = 0, late = 0, settle = 0;   // display interval (ms), smoothed frame interval, late-frame run
   let lite = 0, heavy = 0;                                  // slow CPU: 1 = half the samples and yarns, 2 = a third
 
@@ -601,6 +606,7 @@ export function initThreadRiver({ canvas, model, tints, start, stage, end, betwe
   // ---- frame ----
   function frame(now) {
     raf = 0;
+    if (!reduced && last && now - last < (now < busyUntil ? CAP.busy : CAP.idle) - 1.5) { raf = requestAnimationFrame(frame); return; }
     const t0 = performance.now(), gap = last ? now - last : 0, dt = Math.min(0.05, gap ? gap / 1000 : 0.016), t = reduced ? 0 : now / 1000;
     last = now;
     // put the canvas back under the viewport (it scrolls with the page between frames), never past the story's end
@@ -629,14 +635,15 @@ export function initThreadRiver({ canvas, model, tints, start, stage, end, betwe
     // that, lower the canvas resolution one step. It never steps back up, so it cannot oscillate.
     cost += (performance.now() - t0 - cost) * 0.08;
     if (lite < 2 && drew && cost > CFG.cpu.ms) { if (++heavy > CFG.cpu.frames) { lite++; heavy = -CFG.cpu.frames; } } else if (heavy > 0) heavy = 0;
-    if (drew && gap > 3 && gap < 100 && dprLevel < CFG.dpr.length - 1 && dpr > 1) {
+    // (judged only on busy frames: idle frames are capped at 30 fps on purpose and would look "late")
+    if (drew && now < busyUntil && gap > 3 && gap < 100 && dprLevel < CFG.dpr.length - 1 && dpr > 1) {
       if (++settle > 20) {                                 // skip the first frames after a start or a resize
         refresh = Math.min(refresh, gap);
         pace = pace ? pace + (gap - pace) * 0.1 : gap;
         late = pace > refresh * CFG.pace.slack + 0.5 ? late + 1 : 0;
         if (late > CFG.pace.frames) { late = 0; pace = 0; settle = 0; dprLevel++; layout(); return; }
       }
-    } else if (!drew) { settle = 0; pace = 0; late = 0; }
+    } else if (!drew || now >= busyUntil) { settle = 0; pace = 0; late = 0; }
     running = drew && !reduced && !document.hidden;
     if (running) raf = requestAnimationFrame(frame);
     else last = 0;
@@ -648,13 +655,14 @@ export function initThreadRiver({ canvas, model, tints, start, stage, end, betwe
   let timer = 0;
   const relayout = () => { clearTimeout(timer); timer = setTimeout(layout, 140); };
   addEventListener("resize", relayout, { passive: true });
-  addEventListener("scroll", wake, { passive: true });
+  addEventListener("scroll", () => { busy(); wake(); }, { passive: true });
   document.addEventListener("visibilitychange", wake);
   new ResizeObserver(relayout).observe(mainEl);            // lazy views change section heights
   if (!reduced) addEventListener("pointermove", e => {
     stir.cx = e.clientX; stir.cy = e.clientY;
     if (!stir.has) { stir.px = stir.lx = stir.cx; stir.py = stir.ly = stir.cy + over; stir.has = true; }
     stir.moved = true;
+    busy();
   }, { passive: true });
   layout();
   performance.measure("river-init", { start: born, end: performance.now() });
