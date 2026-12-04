@@ -51,7 +51,7 @@ mountWhenNear("#surge", async () => {
   mountSuitTimeline({ svg: $("#timeline"), box: $("#timelineBox"), tip: $("#timelineTip"), suits, films });
 });
 
-// Interlude · His voice: dialogue share per film, linked to that film's talk network
+// Chapter 6 · His voice: dialogue share per film, linked to that film's talk network
 mountWhenNear("#voice", async () => {
   const [{ mountVoiceNetwork }, films, network] = await Promise.all([import("./views/voiceNetwork.js"), loadDialogueByFilm(), loadDialogueNetwork()]);
   responsive((compact, prev) => mountVoiceNetwork({ bars: $("#voiceBars"), net: $("#voiceNet"), box: $("#voiceBox"), tip: $("#voiceTip"),
@@ -68,7 +68,7 @@ $("#business")?.addEventListener("toggle", async function once(e) {
   } catch (err) { console.error("[view business]", err); }
 });
 
-// The thread river and Chapter 5 · Temporal Loom share one model of the variants (core/loomLayout.js).
+// The thread river and Chapter 7 · Temporal Loom share one model of the variants (core/loomLayout.js).
 // The river starts once the first paint is done; the loom chart mounts when its section is near. The variants
 // (~270 KB of CSV) are fetched and modelled at the first idle moment too, so they never compete with first paint.
 const loom = new Promise(resolve => whenIdle(() => resolve(Promise.all([import("./core/loomLayout.js"), loadVariants()])
@@ -94,7 +94,7 @@ mountWhenNear("#loom", async () => {
     quick: document.querySelectorAll(".loom-quick"), legend: $("#loomLegend"), lensBox: $("#loomLens"), lensNote: $("#loomLensNote"), model, river: flow });
 });
 
-// Chapter 6 · the snap
+// Chapter 8 · the snap
 mountWhenNear("#snap", async () => {
   const { mountSnapExplode } = await import("./views/snapExplode.js");
   await mountSnapExplode({ stage: $("#snapStage"), keys: $("#snapKeys"), src: "assets/img/endgame-snap-1920.webp" });
@@ -104,12 +104,13 @@ mountWhenNear("#mk85Spec", async () => {
   renderSpec($("#mk85Spec"), suitSpecRows(suits.find(s => s.mark === 85), suits.length));
 });
 
+// Chapter 5 · Armor Intelligence Lab: explicit description evidence, not capability scores.
 mountWhenNear("#evidence", async () => {
   const [{ mountEvidence }, suits] = await Promise.all([import("./views/armorEvidence.js"), loadSuits()]);
   await mountEvidence(document.querySelector("#evidenceLab"), suits);
 });
 
-// Chapter 6 add-on · Endgame gross by territory (symbol map)
+// Chapter 8 add-on · Endgame gross by territory (symbol map)
 mountWhenNear("#endgameMap", async () => {
   const [{ mountEndgameMap }, world, territories] = await Promise.all([import("./views/endgameReach.js"), loadWorld(), loadEndgameTerritories()]);
   responsive(compact => mountEndgameMap({ svg: $("#endgameMapChart"), box: $("#endgameMapBox"), tip: $("#endgameMapTip"), world, territories, compact }));
