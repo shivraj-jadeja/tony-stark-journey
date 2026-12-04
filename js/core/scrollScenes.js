@@ -6,55 +6,70 @@
 // Both play backwards when scrolling up. Frames are WebP stills in assets/img/seq/<name>-<width>/NNN.webp, cut from
 // Shivraj's clips (recipe in Handoffs/2026-12-04-shivraj-story-flow.md). A frame sequence on a canvas is used instead
 // of seeking a <video>: video seeking on scroll stutters, while a decoded frame draws in well under a millisecond.
+// Smoothness: the scroll sets a target frame; the playhead eases toward it (time constant TAU), so one wheel notch
+// plays through the frames in between instead of jumping, and the playhead sits between two frames most of the time:
+// the next frame is blended over the current one by that fraction, so the motion is continuous, not 24 steps a second.
 // Performance (Rule.md §5): sizes are measured on resize, never in the scroll handler; the scroll position is read
-// in the scroll event and used in one rAF; a frame is drawn only when the frame index changes; canvas DPR is capped
-// at 1.5. The hero frames load after the page has loaded, the Doom frames only when the epilogue gets near.
-// Reduced motion: no pin and no scrubbing; the poster shows the last frame.
+// in the scroll event; the rAF loop runs only while the playhead is moving and the scene is near the screen; canvas
+// DPR is capped at 1.5 and the canvas is never bigger than the frames' own resolution. Frames are fetched once (encoded) and decoded off the main thread with createImageBitmap,
+// only in a window around the playhead, so memory stays bounded. The hero frames load after the page has loaded,
+// the Doom frames only when the epilogue gets near. Reduced motion: no pin, no scrubbing; the poster is the last frame.
 const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
-let y = 0;   // scroll position, read in the scroll event (layout is clean there), used in the frame
+const TAU = 110;             // ms: how quickly the playhead catches up with the scroll (63% in TAU)
+const AHEAD = 10, KEEP = 16; // decode frames within AHEAD of the target; free decoded frames further than KEEP
+let y = 0;                   // scroll position, read in the scroll event (layout is clean there), used in the frame
 
 function sequence(fig) {
   const n = +fig.dataset.frames, base = fig.dataset.seq;
   const [px, py] = (fig.dataset.pos || "50% 50%").split(" ").map(s => parseFloat(s) / 100);
   const canvas = fig.querySelector("canvas"), poster = fig.querySelector("img");
+  const aspect = +poster.getAttribute("height") / +poster.getAttribute("width");   // frame height / width
   const ctx = canvas.getContext("2d", { alpha: false });
-  // Each frame is fetched once as a Blob (encoded, ~25 KB) and decoded with createImageBitmap(blob), which decodes
-  // off the main thread. Decoded bitmaps are kept only while the scene is near the screen and closed when it scrolls
-  // away, so only one scene holds decoded frames at a time. (Drawing plain <img> frames made the browser discard and
-  // re-decode them on the main thread during the scroll.)
   const blobs = new Array(n).fill(null), bits = new Array(n).fill(null);
-  let width = 1280, started = false, active = false, shown = -1, want = 0, cw = 0, ch = 0, decoding = 0;
+  let width = 1920, started = false, active = false, cw = 0, ch = 0, decoding = 0;
+  let pos = -1, want = 0, drawn = -1, last = 0, dirty = true;
   const src = i => `${base}-${width}/${String(i + 1).padStart(3, "0")}.webp`;
-  const nearest = i => {
-    const ok = k => bits[k] && bits[k] !== "pending";
-    for (let d = 0; d < n; d++) { if (ok(i - d)) return i - d; if (ok(i + d)) return i + d; }
-    return -1;
-  };
-  function draw() {
-    const i = nearest(want);
-    if (i < 0 || i === shown || !cw) return;
-    const b = bits[i];
-    // object-fit: cover with object-position (px, py): the same crop as the poster <img> under the canvas
-    const s = Math.max(cw / b.width, ch / b.height);
-    const w = cw / s, h = ch / s;
+  const ready = k => k >= 0 && k < n && bits[k] && bits[k] !== "pending";
+
+  function paint(b, alpha) {   // object-fit: cover with object-position (px, py): the poster's crop
+    const s = Math.max(cw / b.width, ch / b.height), w = cw / s, h = ch / s;
+    ctx.globalAlpha = alpha;
     ctx.drawImage(b, (b.width - w) * px, (b.height - h) * py, w, h, 0, 0, cw, ch);
-    if (shown === -1) canvas.classList.add("on");
-    shown = i;
   }
-  function decodeMore() {   // two decodes in flight, nearest to the wanted frame first
-    while (active && decoding < 2) {
+  function draw() {
+    if (!cw || pos < 0) return;
+    const i = Math.min(n - 1, Math.floor(pos)), f = pos - i;
+    if (!dirty && Math.abs(pos - drawn) < 0.004) return;
+    let a = i, b = i + 1;
+    if (!ready(a)) {   // the frame is not decoded yet: show the nearest one that is, unblended
+      for (let d = 1; d < n; d++) { if (ready(i - d)) { a = i - d; break; } if (ready(i + d)) { a = i + d; break; } }
+      if (!ready(a)) return;
+      b = -1;
+    }
+    paint(bits[a], 1);
+    // blend in the next frame only while the playhead is slow; in a fast move the blend is invisible and doubles fill
+    if (b > 0 && f > 0.03 && Math.abs(want - pos) < 1.5 && ready(b)) paint(bits[b], f);
+    ctx.globalAlpha = 1;
+    if (drawn < 0) canvas.classList.add("on");
+    drawn = pos; dirty = false;
+  }
+  function decodeMore() {   // two decodes in flight, nearest to the target first; free far frames
+    if (!active) return;
+    const t = Math.round(want);
+    for (let k = 0; k < n; k++) if (Math.abs(k - t) > KEEP && Math.abs(k - pos) > KEEP && bits[k] && bits[k] !== "pending") { bits[k].close(); bits[k] = null; }
+    while (decoding < 2) {
       let i = -1;
-      for (let d = 0; d < n && i < 0; d++) {
-        if (blobs[want - d] && !bits[want - d]) i = want - d;
-        else if (blobs[want + d] && !bits[want + d]) i = want + d;
+      for (let d = 0; d <= AHEAD && i < 0; d++) {
+        if (blobs[t + d] && !bits[t + d]) i = t + d;
+        else if (blobs[t - d] && !bits[t - d]) i = t - d;
       }
       if (i < 0) return;
       decoding++;
       bits[i] = "pending";
-      createImageBitmap(blobs[i]).then(b => {
-        if (!active) { b.close(); bits[i] = null; return; }
-        bits[i] = b;
-        if (shown < 0 || Math.abs(i - want) < Math.abs(shown - want)) { if (shown >= 0) shown = -2; draw(); }
+      createImageBitmap(blobs[i]).then(bm => {
+        if (!active) { bm.close(); bits[i] = null; return; }
+        bits[i] = bm;
+        if (Math.abs(i - pos) < 2) { dirty = true; draw(); }
       }).catch(() => { bits[i] = null; }).finally(() => { decoding--; decodeMore(); });
     }
   }
@@ -68,23 +83,43 @@ function sequence(fig) {
         if (next >= order.length) return;
         const i = order[next++];
         fetch(src(i)).then(r => (r.ok ? r.blob() : Promise.reject(r.status)))
-          .then(b => { blobs[i] = b; decodeMore(); }).catch(() => {}).finally(pump);
+          .then(bl => { blobs[i] = bl; decodeMore(); }).catch(() => {}).finally(pump);
       };
       for (let k = 0; k < 4; k++) pump();
     },
     measure() {
       const dpr = Math.min(devicePixelRatio || 1, 1.5);
-      const w = Math.round(fig.clientWidth * dpr), h = Math.round(fig.clientHeight * dpr);
-      if (w !== cw || h !== ch) { cw = canvas.width = w; ch = canvas.height = h; if (shown >= 0) shown = -2; }
-      if (!started) width = cw > 760 ? 1280 : 640;   // pick the frame size once, before loading
+      let w = fig.clientWidth * dpr, h = fig.clientHeight * dpr;
+      if (!started) width = w > 1000 ? 1920 : 960;   // pick the frame size once, before loading
+      // Never draw above the frames' own resolution: if the cover crop would upscale them, shrink the canvas instead
+      // and let the browser scale it on screen. Same picture (the extra pixels would hold no detail), far less fill.
+      const iw = width, ih = width * aspect, up = Math.max(w / iw, h / ih);
+      if (up > 1) { w /= up; h /= up; }
+      w = Math.round(w); h = Math.round(h);
+      if (w !== cw || h !== ch) {
+        cw = canvas.width = w; ch = canvas.height = h;
+        ctx.imageSmoothingQuality = "high";
+        dirty = true;
+      }
       draw();
     },
     activate(on) {
       if (on === active) return;
       active = on;
-      if (on) decodeMore(); else bits.forEach((b, i) => { if (b && b !== "pending") { b.close(); bits[i] = null; } });
+      if (on) decodeMore(); else bits.forEach((bm, i) => { if (bm && bm !== "pending") { bm.close(); bits[i] = null; } });
     },
-    show(p) { want = Math.round(clamp01(p) * (n - 1)); draw(); decodeMore(); },
+    target(p) { want = clamp01(p) * (n - 1); if (pos < 0) pos = want; decodeMore(); },
+    // one animation step; returns true while the playhead is still moving
+    tick(now) {
+      const dt = last ? Math.min(64, now - last) : 16;
+      last = now;
+      const gap = want - pos;
+      if (Math.abs(gap) < 0.01) { pos = want; draw(); last = 0; return false; }
+      pos += gap * (1 - Math.exp(-dt / TAU));
+      draw();
+      return true;
+    },
+    jump() { pos = want; dirty = true; draw(); },   // settle at once (off screen)
     poster() { if (!poster) return; poster.removeAttribute("srcset"); poster.src = src(n - 1); }
   };
 }
@@ -97,7 +132,7 @@ function heroScene() {
   return {
     el: fig, seq,
     measure() { top = track.getBoundingClientRect().top + scrollY; len = Math.max(1, track.offsetHeight - pin.offsetHeight); seq.measure(); },
-    update() { seq.show((y - top) / (len * 0.9)); }   // the last frame holds for the final tenth of the pin
+    update() { seq.target((y - top) / (len * 0.9)); }   // the last frame holds for the final tenth of the pin
   };
 }
 
@@ -110,7 +145,7 @@ function doomScene() {
     el: fig, seq,
     measure() { const r = fig.getBoundingClientRect(); top = r.top + scrollY; h = Math.max(1, r.height); vh = innerHeight; seq.measure(); },
     // 0 when the image's top edge enters at the bottom of the screen, 1 when (nearly) all of it is on screen
-    update() { seq.show((y + vh - top) / (Math.min(h, vh) * 0.92)); }
+    update() { seq.target((y + vh - top) / (Math.min(h, vh) * 0.92)); }
   };
 }
 
@@ -120,9 +155,14 @@ export function initScrollScenes() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { scenes.forEach(s => s.seq.poster()); return; }
   const near = new Set();
   let queued = false;
-  const frame = () => { queued = false; for (const s of near) s.update(); };
-  const request = () => { if (!queued && near.size) { queued = true; requestAnimationFrame(frame); } };
-  const measure = () => { y = scrollY; for (const s of scenes) { s.measure(); s.update(); } };
+  const frame = now => {
+    queued = false;
+    let moving = false;
+    for (const s of near) { s.update(); if (s.seq.tick(now)) moving = true; }
+    if (moving) request();
+  };
+  function request() { if (!queued && near.size) { queued = true; requestAnimationFrame(frame); } }
+  const measure = () => { y = scrollY; for (const s of scenes) { s.measure(); s.update(); } request(); };
   measure();
   addEventListener("scroll", () => { y = scrollY; request(); }, { passive: true });
   addEventListener("resize", measure, { passive: true });
@@ -140,7 +180,7 @@ export function initScrollScenes() {
     for (const e of entries) {
       const s = scenes.find(x => x.el === e.target);
       if (e.isIntersecting) { near.add(s); s.seq.activate(true); }
-      else { near.delete(s); s.update(); s.seq.activate(false); }   // settle the frame on the way out, free the bitmaps
+      else { near.delete(s); s.update(); s.seq.jump(); s.seq.activate(false); }   // settle on the way out, free memory
     }
     request();
   }, { rootMargin: "60% 0px" });
