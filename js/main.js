@@ -16,7 +16,7 @@ const load = path => import(path).catch(() => import(`${path}?retry=${Date.now()
 
 initScrollReactor();
 initScrollScenes();
-initCountdown($("#days"), $("#daysLbl"));
+initCountdown($("#countdown"));
 
 // hero numbers
 loadSuits().then(suits => fillStat("suits", suits.length));

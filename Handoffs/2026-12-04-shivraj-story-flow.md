@@ -34,6 +34,13 @@ Numbers (4× CPU throttle, avg frame gap, committed build → now): Loom 70 → 
 21-25 → 15-20 ms, hero pin 24 → 27 ms (now scrubs 1920 px frames). Style recalc in the Loom chapter: 5,006 → 249 ms
 per 80 frames. Idle (page still, 3 s): main thread busy 2,950 → 1,244 ms (Comics) and 2,964 → 1,742 ms (Loom).
 
+### Live countdown (same day)
+
+`js/views/storyStats.js` `initCountdown(box)`: days : hours : minutes : seconds to Avengers: Doomsday (Dec 18, 2026,
+local midnight, same target as before). Ticks once a second only while on screen and the tab is visible; writes only
+changed digits (tabular figures, no layout shift); screen readers get it in words once a minute; after release it
+reads "in theaters now". Markup `#countdown` in `index.html`, styles `.countdown` / `.cd-*` in `css/base.css`.
+
 ## 2. Story order
 
 Opening (Jericho) → 1 Comics per year + sales → 2 Cave / Mark I → 3 Hall of Armor → 4 Armor DNA → 5 Suit timeline +

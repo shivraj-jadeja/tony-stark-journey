@@ -28,8 +28,37 @@ export function comicsSpecRows(byYear) {
   ];
 }
 
-export function initCountdown(numEl, labelEl, release = new Date(2026, 11, 18)) {
-  const days = Math.ceil((release - new Date()) / 864e5);
-  if (days > 0) numEl.textContent = days;
-  else { numEl.textContent = "Now"; labelEl.innerHTML = "Avengers: Doomsday<br>in theaters"; }
+// Live countdown to Avengers: Doomsday (Dec 18, 2026, local midnight): days, hours, minutes, seconds.
+// It ticks once a second only while the countdown is on screen and the tab is visible; each tick writes the text of
+// the units that changed (fixed-width digits, so nothing moves). Screen readers get the time in words once a minute.
+export function initCountdown(box, release = new Date(2026, 11, 18)) {
+  if (!box) return;
+  const el = u => box.querySelector(`[data-u="${u}"]`);
+  const units = { d: el("d"), h: el("h"), m: el("m"), s: el("s") }, last = {};
+  const said = box.querySelector(".cd-sr");
+  let timer = 0, lastMinute = -1;
+  const pad = n => String(n).padStart(2, "0");
+  function tick() {
+    const ms = release - Date.now();
+    if (ms <= 0) {
+      box.classList.add("released");
+      box.querySelector(".cd-note").textContent = "Avengers: Doomsday is in theaters now";
+      stop();
+      return;
+    }
+    const sec = Math.floor(ms / 1000);
+    const v = { d: String(Math.floor(sec / 86400)), h: pad(Math.floor(sec / 3600) % 24), m: pad(Math.floor(sec / 60) % 60), s: pad(sec % 60) };
+    for (const k in v) if (v[k] !== last[k]) { units[k].textContent = v[k]; last[k] = v[k]; }
+    const minute = Math.floor(sec / 60);
+    if (minute !== lastMinute) {
+      lastMinute = minute;
+      said.textContent = `${v.d} days, ${+v.h} hours and ${+v.m} minutes until Avengers: Doomsday`;
+    }
+  }
+  function start() { if (!timer) { tick(); timer = setInterval(tick, 1000); } }
+  function stop() { clearInterval(timer); timer = 0; }
+  tick();
+  let visible = false;
+  new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); visible && !document.hidden ? start() : stop(); }).observe(box);
+  document.addEventListener("visibilitychange", () => (visible && !document.hidden ? start() : stop()));
 }

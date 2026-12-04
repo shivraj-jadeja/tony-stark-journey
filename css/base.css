@@ -188,9 +188,17 @@ p { margin: 0; }
 .doom .prose { color: #b7c7b4; }
 .doom-hero { position: relative; padding-block: 0 12vh; }
 .doom-copy { position: relative; margin-top: -3vh; }   /* under the image: Doom's spread arms are low in the frame */
-.countdown { display: inline-flex; gap: 14px; align-items: baseline; margin-top: 30px; border: 1px solid var(--doom-line); background: rgba(5,14,8,.6); padding: 12px 18px; }
-.countdown b { font: 700 44px/1 var(--f-display); color: var(--doom); font-variant-numeric: tabular-nums; }
-.countdown span { font: 12px var(--f-mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+.countdown { display: inline-grid; gap: 10px; margin-top: 30px; border: 1px solid var(--doom-line); background: rgba(5,14,8,.6); padding: 14px 20px 12px; }
+.cd-units { display: flex; align-items: flex-start; gap: 10px; }
+.cd-units > div { display: grid; justify-items: center; }
+.cd-units > i { font: 700 38px/1.1 var(--f-display); font-style: normal; color: var(--doom-line); }
+.cd-units b { font: 700 44px/1 var(--f-display); color: var(--doom); font-variant-numeric: tabular-nums; min-width: 2ch; text-align: center; }
+.cd-units span, .cd-note { font: 11px var(--f-mono); color: var(--muted); letter-spacing: .12em; text-transform: uppercase; margin-top: 6px; }
+.cd-note { margin: 0; letter-spacing: .08em; }
+.cd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.countdown.released .cd-units { display: none; }
+.countdown.released .cd-note { color: var(--doom); font-size: 13px; }
+@media (max-width: 480px) { .cd-units b { font-size: 34px; } .cd-units > i { font-size: 29px; } .cd-units { gap: 7px; } }
 
 /* notes */
 .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 30px; }
