@@ -10,6 +10,7 @@ export const features = [
 export const mentions = (s, pattern) => pattern.test(s.ability || '');
 export async function mountEvidence(root, suits) {
   const ui = d3.select(root);
+  ui.selectAll('*').remove();   // safe to re-run if a lazy mount is retried
   const secondary = await d3.csv('data/processed/armor_evidence.csv').catch(() => []);
   const lookup = new Map(secondary.map(r => [`${r.mark}:${r.feature}`, r]));
   const state = (s,f) => { const primary = mentions(s,f[1]), ref = lookup.get(`${s.mark}:${f[0]}`); return {primary,ref,level:primary && ref ? 3 : ref ? 2 : primary ? 1 : 0}; };
@@ -22,7 +23,7 @@ export async function mountEvidence(root, suits) {
     return select.property('value',initial);
   }
   const options=suits.map(s=>({value:s.mark,label:s.model}));
-  const a=picker('Suit A',options,2), b=picker('Suit B',options,50);
+  const a=picker('Suit A',options,1), b=picker('Suit B',options,85);   // story default: the cave suit vs the snap suit
   const era=picker('Matrix era',[{value:'all',label:'All eras'},...Array.from(new Set(suits.map(s=>s.era)),e=>({value:e,label:e}))],'all');
   const legend=ui.append('div').attr('class','ev-legend');
   legend.selectAll('span').data(labels).join('span').style('border-left-color',(_,i)=>colors[i]).text(d=>d);
@@ -31,7 +32,9 @@ export async function mountEvidence(root, suits) {
   const stats=ui.append('div').attr('class','ev-stats').attr('aria-live','polite');
   const detail=ui.append('div').attr('class','ev-detail').attr('aria-live','polite');
   const summary=ui.append('div').attr('class','ev-summary');
-  const matrix=ui.append('div').attr('class','evidence-scroll');
+  const fold=ui.append('details').attr('class','ev-fold');
+  fold.append('summary').text(`Show the full evidence matrix (all ${suits.length} suits)`);
+  const matrix=fold.append('div').attr('class','evidence-scroll');
   let selectedMark=null;
   function inspect(s,f) {
     const v=state(s,f); detail.selectAll('*').remove();

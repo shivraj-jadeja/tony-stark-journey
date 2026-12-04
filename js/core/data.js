@@ -2,8 +2,10 @@
 // Columns are documented in data/README.md; regenerate the files with scripts/build_processed.py.
 const d3 = window.d3;
 const cache = new Map();
+// A failed load is dropped from the cache, so the next caller (a lazy-mount retry) fetches it again instead of
+// receiving the same rejected promise forever.
 const once = (key, fn) => {
-  if (!cache.has(key)) cache.set(key, fn());
+  if (!cache.has(key)) cache.set(key, fn().catch(err => { cache.delete(key); throw err; }));
   return cache.get(key);
 };
 const date = s => (s ? new Date(`${s}T00:00:00`) : null);

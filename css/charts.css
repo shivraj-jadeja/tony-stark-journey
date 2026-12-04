@@ -149,7 +149,7 @@
 .voice-legend .k-mark { width: 8px; height: 8px; background: var(--arc); }
 
 /* ---------- receptionScatter.js: critics score vs worldwide gross, area = budget, red = Tony's films ----------
-   Lives in a closed <details> side panel at the end of #voice; built the first time it is opened. */
+   Its own chapter (#business, Chapter 6) since Dec 4; it used to be a closed side panel in #voice. */
 .side-panel { margin-top: 40px; }
 .side-panel summary { cursor: pointer; font: 600 12px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-soft); }
 .side-panel summary:hover, .side-panel summary:focus-visible { color: var(--fg); outline: none; }
@@ -354,3 +354,9 @@
 .ev-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.ev-stats strong{display:block;font:700 30px var(--f-display);color:var(--arc)}.ev-stats span{font-size:12px}
 .ev-legend{display:flex;flex-wrap:wrap;gap:8px}.ev-legend span{border-left:5px solid;padding:5px 8px;background:#101923;font-size:12px}.ev-detail{margin-bottom:14px;overflow-wrap:anywhere}.ev-detail p{margin:8px 0}.ev-bar{display:grid;grid-template-columns: minmax(100px,1fr) 2fr 52px;gap:10px;align-items:center;margin:10px 0;font-size:12px}.ev-bar>div{height:10px;background:#263442}.ev-bar i{display:block;height:100%;background:var(--arc)}.ev-cell{width:100%;min-width:36px;color:#071019!important;font-weight:bold}.ev-cell[title$="Unknown"]{color:#dce6ef!important}.ev-selected th{border-left:3px solid var(--arc)}.evidence-table button:focus-visible{outline:2px solid white;outline-offset:2px}
 @media(max-width:480px){.ev-card{padding:5px}.ev-stats>div{padding:7px}.ev-stats strong{font-size:22px}}
+
+/* Armor DNA: the 50-row matrix is folded away so the chapter reads as one comparison, not a table */
+.ev-fold { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.ev-fold summary { cursor: pointer; font: 600 12px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-soft); }
+.ev-fold summary:hover, .ev-fold summary:focus-visible { color: var(--fg); outline: none; }
+.ev-fold[open] summary { color: var(--muted); }

@@ -59,7 +59,7 @@ const CFG = {
   glow: { every: 3, radius: 2.9, alpha: 0.15, scale: 8 },   // drawn into a buffer 1/scale the size, then stretched once
   shield: { scale: 40, grow: 26, strength: 0.72 },          // dimming behind content: mask buffer 1/scale the size (its
                                                             // stretch is the soft edge), box growth px, light removed
-  shieldOn: "h1, h2, h3, .eyebrow, .sub, .meta, .prose, .prose-s, .spec, .chart-box, .hall-grid, .panel, .iam, .snap, .loom-tools, .loom-lens, .legend, .note, .notes-grid, .countdown, .slot, .ghost",
+  shieldOn: "h1, h2, h3, .eyebrow, .sub, .meta, .prose, .prose-s, .spec, .chart-box, .hall-grid, .panel, .iam, .snap, .loom-tools, .loom-lens, .legend, .note, .notes-grid, .countdown, .slot, .ghost, .bridge",
   shieldInset: { ".ghost": 0.1 },                           // images with a feathered edge: the box is this much smaller
   reach: 1.1,               // the selected thread stays green this many viewport heights up and down the river
   motes: 36,                // sparks riding the threads downstream

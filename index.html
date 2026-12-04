@@ -10,7 +10,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"></noscript>
-  <link rel="preload" as="image" href="assets/img/hero-jericho-1920.webp" imagesrcset="assets/img/hero-jericho-960.webp 960w, assets/img/hero-jericho-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/anim/hero-plate-1920.webp" imagesrcset="assets/img/anim/hero-plate-960.webp 960w, assets/img/anim/hero-plate-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/charts.css">
   <script defer src="js/vendor/d3.v7.9.0.min.js"></script>
@@ -18,6 +18,7 @@
   <link rel="modulepreload" href="js/core/data.js">
   <link rel="modulepreload" href="js/core/lazy.js">
   <link rel="modulepreload" href="js/core/scrollReactor.js">
+  <link rel="modulepreload" href="js/core/scrollScenes.js">
   <link rel="modulepreload" href="js/core/selection.js">
   <link rel="modulepreload" href="js/core/responsive.js">
   <link rel="modulepreload" href="js/core/format.js">
@@ -57,25 +58,53 @@
   </div>
 
   <main>
-    <!-- 0 · Hero -->
+    <!-- 0 · Hero. The image is pinned for about one screen of scrolling while Tony's arms rise and the Jericho
+         warheads go off (js/core/scrollScenes.js). The layers are cut from the one still (assets/img/anim/). -->
     <header class="hero" data-year="2008" data-label="Stark Industries">
-      <figure class="hero-img" data-river-start="1 1">
-        <img src="assets/img/hero-jericho-1920.webp" srcset="assets/img/hero-jericho-960.webp 960w, assets/img/hero-jericho-1920.webp 1920w" sizes="100vw" width="1920" height="1008" fetchpriority="high"
-             alt="Tony Stark in a suit, arms spread wide, as Jericho missiles explode across the mountains behind him">
-        <figcaption>Iron Man (2008) · The Jericho demonstration</figcaption>
-      </figure>
+      <div class="hero-track" id="heroTrack">
+        <div class="hero-pin">
+          <figure class="hero-img scene" id="heroScene">
+            <div class="scene-stage" style="--sw:1920; --sh:1008; --oy:.3">
+              <img class="plate" src="assets/img/anim/hero-plate-1920.webp" srcset="assets/img/anim/hero-plate-960.webp 960w, assets/img/anim/hero-plate-1920.webp 1920w" sizes="100vw" width="1920" height="1008" fetchpriority="high"
+                   alt="Tony Stark in a suit, arms spread wide, as Jericho missiles explode across the mountains behind him">
+              <i class="flash" style="left:9.95%;top:51.64%;width:24.00%" data-blast="0"></i>
+              <img class="lyr blast" src="assets/img/anim/hero-blast-1.webp" style="left:2.448%;top:45.139%;width:15.000%;height:12.996%;transform-origin:50% 85%" data-blast="0" alt="" decoding="async">
+              <i class="flash" style="left:28.75%;top:50.00%;width:25.17%" data-blast="1"></i>
+              <img class="lyr blast" src="assets/img/anim/hero-blast-2.webp" style="left:20.885%;top:42.262%;width:15.729%;height:15.476%;transform-origin:50% 85%" data-blast="1" alt="" decoding="async">
+              <i class="flash" style="left:65.91%;top:48.02%;width:17.92%" data-blast="2"></i>
+              <img class="lyr blast" src="assets/img/anim/hero-blast-3.webp" style="left:60.312%;top:43.452%;width:11.198%;height:9.127%;transform-origin:50% 85%" data-blast="2" alt="" decoding="async">
+              <i class="flash" style="left:77.29%;top:47.42%;width:9.67%" data-blast="3"></i>
+              <img class="lyr blast" src="assets/img/anim/hero-blast-4.webp" style="left:74.271%;top:42.560%;width:6.042%;height:9.722%;transform-origin:50% 85%" data-blast="3" alt="" decoding="async">
+              <i class="flash" style="left:87.97%;top:49.80%;width:9.00%" data-blast="4"></i>
+              <img class="lyr blast" src="assets/img/anim/hero-blast-5.webp" style="left:86.875%;top:47.817%;width:2.188%;height:3.968%;transform-origin:50% 85%" data-blast="4" alt="" decoding="async">
+              <img class="lyr arm armL" src="assets/img/anim/hero-arm-l.webp" style="left:20.885%;top:39.980%;width:21.250%;height:53.571%;transform-origin:89.95% 9.07%" alt="" decoding="async">
+              <img class="lyr arm armR" src="assets/img/anim/hero-arm-r.webp" style="left:55.260%;top:40.774%;width:19.740%;height:48.710%;transform-origin:7.12% 7.54%" alt="" decoding="async">
+              <i class="wash"></i>
+            </div>
+            <figcaption>Iron Man (2008) · The Jericho demonstration</figcaption>
+          </figure>
+          <div class="wrap hero-title">
+            <div class="eyebrow">CSE 478 · Data story · Fall 2026</div>
+            <h1>Tony Stark's<br><span class="gold">Journey</span></h1>
+          </div>
+          <p class="cue">Scroll to charge the reactor</p>
+        </div>
+      </div>
+      <div class="river-mark" data-river-start="1 0" aria-hidden="true"></div>
       <div class="wrap hero-copy">
-        <div class="eyebrow">CSE 478 · Data story · Fall 2026</div>
-        <h1>Tony Stark's<br><span class="gold">Journey</span></h1>
-        <p class="sub">From a 1963 comic book to the MCU films to a new mask: Tony Stark, told through his armor, his comics and the data around them.</p>
+        <p class="sub">2008: Tony Stark shows the army his newest missile. A few scenes later he is building something else. This is his journey, from a 1963 comic book to the MCU films to a new mask, told through his comics, his armor and his films.</p>
         <div class="meta">
           <div><b data-stat="comicIssues">–</b>Comic issues as Tony</div>
           <div><b data-stat="suits">–</b>MCU armors</div>
           <div><b data-stat="tonyFilms">–</b>Films as Tony</div>
         </div>
-        <p class="cue">Scroll to charge the reactor</p>
       </div>
     </header>
+
+    <aside class="bridge" aria-label="Where the story goes next">
+      <p class="was"><span>Before the films</span>The man in the desert was not new in 2008. He was 45 years old, on paper.</p>
+      <p class="next">How long has Tony Stark been around, and was anyone reading?</p>
+    </aside>
 
     <!-- 1 · Comics origin -->
     <section id="comics" data-year="1963" data-label="Tales of Suspense #39">
@@ -83,7 +112,7 @@
         <div class="eyebrow">Chapter 1 · The comic book</div>
         <h2>Born in a 1963 comic, during the Vietnam War.</h2>
         <div class="prose">
-          <p>Stan Lee, Larry Lieber, Don Heck and Jack Kirby introduced Tony Stark in <strong>Tales of Suspense #39</strong>, cover-dated March 1963. He has been in Marvel comics every decade since.</p>
+          <p>Stan Lee, Larry Lieber, Don Heck and Jack Kirby introduced Tony Stark in <strong>Tales of Suspense #39</strong>, cover-dated March 1963. He has been in Marvel comics every decade since. The gold area is how many issues he appeared in each year.</p>
         </div>
         <dl class="spec" id="comicsSpec"></dl>
         <div class="chart-box" id="comicsBox">
@@ -93,6 +122,7 @@
         <div class="legend" id="comicsLegend"></div>
 
         <div class="sales-block" id="comicSales">
+          <p class="lead-in">Being printed every year is not the same as being read. Same years, second dataset:</p>
           <h3>Each issue sold about 190,000 copies in the 1980s. By 2003, 41,000. The 2008 film lifted it only to about 50,000.</h3>
           <div class="chart-box" id="comicSalesBox">
             <svg id="comicSalesChart" viewBox="0 0 980 270" role="img" aria-label="Line chart of average paid copies per issue of the main Iron Man comic, 1980 to 2011, on the same year axis as the chart above. Gaps where no statement was filed. Focus the chart and use the left and right arrow keys to step through years."></svg>
@@ -103,17 +133,27 @@
       </div>
     </section>
 
+    <aside class="bridge" aria-label="Where the story goes next">
+      <p class="was"><span>So far</span>Always in print, read less and less: by 2003 an issue sold under a quarter of its 1980s copies.</p>
+      <p class="next">In 2008 the first MCU film started with him. What did the film change?</p>
+    </aside>
+
     <!-- 2 · The cave (MCU) -->
     <section class="wrap" data-year="2008" data-label="Captured in Kunar">
       <div class="eyebrow">Chapter 2 · The billionaire and the cave</div>
       <h2>It started with a box of scraps.</h2>
       <div class="prose">
-        <p>In 2008 the MCU retells the origin. A convoy ambush in Afghanistan leaves shrapnel in Tony's chest and a terrorist cell demanding a Jericho missile.</p>
+        <p>The film retells the origin. Right after the Jericho demonstration at the top of this page, a convoy ambush in Afghanistan leaves shrapnel in Tony's chest and a terrorist cell demanding a Jericho missile.</p>
         <p>He builds something else. A miniature arc reactor keeps the shrapnel out of his heart and powers the <strong>Mark I</strong>, the first armor in our dataset and the baseline for every comparison that follows.</p>
       </div>
       <dl class="spec" id="mk1Spec"></dl>
       <p class="note mt">The suit dataset values the Mark I at $0 because it was built from scrap.</p>
     </section>
+
+    <aside class="bridge" aria-label="Where the story goes next">
+      <p class="was"><span>So far</span>One suit, built from scrap in a cave, worth $0.</p>
+      <p class="next">It was the first of many. How many armors did Tony wear?</p>
+    </aside>
 
     <!-- 3 · Hall of Armor -->
     <section id="hall" class="has-ghosts" data-year="1963–2023" data-label="Hall of Armor">
@@ -124,7 +164,7 @@
         <h2>Every suit, wired into one reactor.</h2>
         <div class="prose">
           <p>Every armor Tony wore, on screen and in the main comics. The right half is the MCU, the left half the comics. The outer ring holds each side's 12 most-seen armors, sized by how often they appear; the inner ring holds the rest. The broken arcs outside are armors he built for someone else.</p>
-          <p><strong>Sweep across the reactor</strong>, tap, or focus it and use the arrow keys to pull an armor out.</p>
+          <p><strong>Sweep across the reactor</strong>, tap, or focus it and use the arrow keys to pull an armor out. The gold-marked Mark 85 is the suit this story ends with.</p>
         </div>
         <div class="hall-grid">
           <div>
@@ -137,13 +177,35 @@
       </div>
     </section>
 
-    <!-- 4 · House Party Protocol -->
+    <aside class="bridge" aria-label="Where the story goes next">
+      <p class="was"><span>So far</span>140 armors worn: 50 on screen and 90 in the main comics.</p>
+      <p class="next">That many suits. Did they really do different things? Put the first MCU suit next to the last.</p>
+    </aside>
+
+    <!-- 4 · Armor DNA (what changed between suits) -->
+    <section id="evidence" data-year="2008–19" data-label="Armor DNA">
+      <div class="wrap">
+        <div class="eyebrow">Chapter 4 · Armor DNA</div>
+        <h2>From a crude rocket booster to nanotech.</h2>
+        <div class="prose">
+          <p>Each fingerprint splits a suit into six features and colours a feature only when a source description mentions it. It opens on the <strong>Mark 1</strong>, the cave suit, against the <strong>Mark 85</strong>, the suit from the snap. The dataset gives the Mark 1 flamethrowers and a crude rocket booster; the Mark 85 is nano-armor that houses the Infinity Stones. Pick any two suits to compare.</p>
+        </div>
+        <div class="panel" id="evidenceLab"></div>
+      </div>
+    </section>
+
+    <aside class="bridge" aria-label="Where the story goes next">
+      <p class="was"><span>So far</span>The suits grew from scrap metal to nanotech that can hold the Infinity Stones.</p>
+      <p class="next">When were they built? And what were the films earning while he built them?</p>
+    </aside>
+
+    <!-- 5 · House Party Protocol: suit timeline + box office -->
     <section id="surge" data-year="2012" data-label="House Party Protocol">
       <div class="wrap">
-        <div class="eyebrow">Chapter 4 · After New York</div>
+        <div class="eyebrow">Chapter 5 · After New York</div>
         <h2>35 armors in eight months.</h2>
         <div class="prose">
-          <p>After the Battle of New York, Tony stops sleeping. Marks 8 through 42 were all built between May and December 2012. The timeline zooms into that window so the burst is readable.</p>
+          <p>After the Battle of New York, Tony stops sleeping. Marks 8 through 42 were all built between May and December 2012. The timeline zooms into that window so the burst is readable. Each dot's height is the suit's estimated value: from the $0 Mark 1 to the $10 billion Mark 85.</p>
           <p>The strip underneath adds a second dataset, worldwide box office for each film Tony appears in, on the same time axis.</p>
         </div>
         <div class="chart-box" id="timelineBox">
@@ -154,17 +216,38 @@
       </div>
     </section>
 
-    <section id="evidence" data-year="2008–23" data-label="Armor DNA">
-      <div class="wrap"><div class="eyebrow">Armor lab · Evidence comparison</div>
-      <h2>What changed between suits?</h2>
-      <p class="prose">Compare features explicitly mentioned in the source descriptions. A missing mention is unknown, not proof of absence.</p>
-      <div class="panel" id="evidenceLab"></div></div>
+    <aside class="bridge" aria-label="Where the story goes next">
+      <p class="was"><span>So far</span>Bigger suits, bigger films: from $585 million for Iron Man to $2.8 billion for Endgame.</p>
+      <p class="next">Was that Tony, or just Marvel? Compare his films with every other Marvel film.</p>
+    </aside>
+
+    <!-- 6 · Box office: critics score vs worldwide gross (was a collapsed side note) -->
+    <section id="business" data-year="2008–22" data-label="Box office">
+      <div class="wrap">
+        <div class="eyebrow">Chapter 6 · Box office</div>
+        <h2>Tony&rsquo;s nine films made a median $1.2 billion. The other 21 Marvel films: $714 million.</h2>
+        <div class="prose">
+          <p>Each circle is a Marvel film from 2008 to 2022, placed by its Rotten Tomatoes critics score and its worldwide gross. Red circles are the films where Robert Downey Jr. plays Tony Stark. Six of his nine passed $1 billion, against four of the other 21.</p>
+          <p>Part of that is the team-ups: four of them are Avengers films, and those had the three biggest budgets in the set (circle area). Good reviews help less than you might expect: <strong>Black Panther</strong> scored 96% and made $1.34 billion, while <strong>Endgame</strong> at 94% made twice that.</p>
+        </div>
+        <div class="chart-box" id="businessBox">
+          <svg id="businessChart" viewBox="0 0 980 540" role="img" aria-label="Scatter plot of 30 Marvel films: Rotten Tomatoes critics score against worldwide gross, circle area is budget, red for the nine Tony Stark films. Dashed lines mark each group's median gross. Tab into the chart and use the arrow keys to move between films, highest gross first."></svg>
+          <div class="tip" id="businessTip"></div>
+        </div>
+        <div class="legend scatter-legend" id="businessLegend" aria-hidden="true"></div>
+        <p class="note mt">Source: Kaggle &ldquo;What Is The Best Performing Marvel Movie&rdquo; (joebeachcapital), figures from The Numbers and Rotten Tomatoes. 30 films, none left out. Grosses and budgets in US dollars, not adjusted for inflation. A film counts as Tony&rsquo;s when Robert Downey Jr. plays Tony Stark in it (from <code>films.csv</code>).</p>
+      </div>
     </section>
 
-    <!-- 4b · His voice: dialogue share + who-talks-to-whom network -->
+    <aside class="bridge" aria-label="Where the story goes next">
+      <p class="was"><span>So far</span>His films made the most money, and the biggest of them were team-ups.</p>
+      <p class="next">Inside those crowded films, how much of the talking was still his?</p>
+    </aside>
+
+    <!-- 7 · His voice: dialogue share + who-talks-to-whom network -->
     <section id="voice" data-year="2008–19" data-label="His voice">
       <div class="wrap">
-        <div class="eyebrow">Interlude · His voice</div>
+        <div class="eyebrow">Chapter 7 · His voice</div>
         <h2>In 2008 Tony spoke a third of the lines. By Endgame, one in eight.</h2>
         <div class="prose">
           <p>Tony has the most lines in every Avengers film, but his share falls from 37% in <strong>Iron Man</strong> to 13% in <strong>Endgame</strong>. In Spider-Man: Homecoming he is fourth, at 6%. The films without a bar are ones he does not speak in.</p>
@@ -185,29 +268,66 @@
           <span class="key"><i class="k-mark"></i>Film the hovered character speaks in</span>
         </div>
         <p class="note mt">Source: <a href="https://www.kaggle.com/datasets/pdunton/marvel-cinematic-universe-dialogue" target="_blank" rel="noopener">MCU Dialogue</a> (Kaggle, pdunton), 15,724 lines in 18 films. Counts only, no script text. The source has no scene breaks, so links can cross a scene cut: only links with 3 or more hand-offs are drawn, and only characters with 5 or more lines. Node positions come from a force layout; distance between nodes is not a measured quantity.</p>
-        <details class="panel side-panel" id="business">
-          <summary>Side note: was Tony good for business?</summary>
-          <h3>Tony&rsquo;s nine films made a median $1.2 billion. The other 21 Marvel films: $714 million.</h3>
-          <p class="prose-s">Each circle is a Marvel film from 2008 to 2022, placed by its Rotten Tomatoes critics score and its worldwide gross. Red circles are the films where Robert Downey Jr. plays Tony Stark. Six of his nine passed $1 billion, against four of the other 21. Part of that is the team-ups: four of them are Avengers films, and those had the three biggest budgets in the set (circle area). Good reviews help less than you might expect: <strong>Black Panther</strong> scored 96% and made $1.34 billion, while <strong>Endgame</strong> at 94% made twice that.</p>
-          <div class="chart-box" id="businessBox">
-            <svg id="businessChart" viewBox="0 0 980 540" role="img" aria-label="Scatter plot of 30 Marvel films: Rotten Tomatoes critics score against worldwide gross, circle area is budget, red for the nine Tony Stark films. Dashed lines mark each group's median gross. Tab into the chart and use the arrow keys to move between films, highest gross first."></svg>
-            <div class="tip" id="businessTip"></div>
-          </div>
-          <div class="legend scatter-legend" id="businessLegend" aria-hidden="true"></div>
-          <p class="note mt">Source: Kaggle &ldquo;What Is The Best Performing Marvel Movie&rdquo; (joebeachcapital), figures from The Numbers and Rotten Tomatoes. 30 films, none left out. Grosses and budgets in US dollars, not adjusted for inflation. A film counts as Tony&rsquo;s when Robert Downey Jr. plays Tony Stark in it (from <code>films.csv</code>).</p>
-        </details>
       </div>
     </section>
 
-    <!-- 5 · Temporal Loom -->
+    <aside class="bridge" aria-label="Where the story goes next">
+      <p class="was"><span>So far</span>From a third of the lines to one in eight. In Endgame his strongest link is Steve Rogers, not Pepper.</p>
+      <p class="next">One voice in a crowd. Then, in his last film as Tony, he reaches for the stones.</p>
+    </aside>
+
+    <!-- 8 · The snap -->
+    <section id="snap" class="has-ghosts" data-year="2023" data-label="Endgame">
+      <img class="ghost l" src="assets/img/ghosts/pose3-ironman.webp" width="900" height="504" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="ghost r" src="assets/img/ghosts/pose3-doom.webp" width="900" height="504" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <div class="wrap">
+      <div class="eyebrow">Chapter 8 · Sacrifice</div>
+      <h2>The last armor held the Infinity Stones.</h2>
+      <div class="prose">
+        <p>The <strong>Mark 85</strong> is the most expensive armor in the dataset, built with nanotech that reforms into whatever the fight needs. In Avengers: Endgame its gauntlet takes the Infinity Stones from Thanos.</p>
+        <p>The man who started by building weapons ends by spending his own life to stop one.</p>
+      </div>
+      <figure class="iam">
+        <img src="assets/img/endgame-i-am-iron-man-1600.webp" srcset="assets/img/endgame-i-am-iron-man-800.webp 800w, assets/img/endgame-i-am-iron-man-1600.webp 1600w" sizes="(max-width: 1120px) 100vw, 1088px" width="1600" height="667" loading="lazy" decoding="async"
+             alt="Tony Stark, helmet gone, raising the nano gauntlet with all six Infinity Stones glowing">
+        <blockquote>"I am Iron Man."</blockquote>
+      </figure>
+      <figure class="snap">
+        <div class="snap-stage" id="snapStage" tabindex="0" role="img" aria-label="Tony Stark snapping with the nano gauntlet. Hover to blow the remaining Mark 85 armor apart and see a scan of the tech underneath."></div>
+        <figcaption>
+          <span class="note">Hover the armor to blow it apart and scan what's underneath. Hover the reactor or a stone to identify it. Tap to toggle on touch screens.</span>
+          <span class="keys" id="snapKeys"></span>
+        </figcaption>
+      </figure>
+      <dl class="spec" id="mk85Spec"></dl>
+
+      <div class="endgame-block" id="endgameMap">
+        <p class="lead-in">Endgame was his last film as Tony. Ticket sales show who came to see it:</p>
+        <h3>The world came to say goodbye. China alone paid $632 million to see him go.</h3>
+        <p class="prose-s">Ticket sales are the closest thing this story has to a count of who showed up. On its first day, April 26, 2019, Endgame took $157.5 million in North America. Outside it, audiences paid $2.04 billion. Each circle is one country, sized by what its audiences spent. China gave more than the next five countries combined. Hover a circle, or Tab into the map and use the arrow keys, to read the numbers.</p>
+        <div class="chart-box" id="endgameMapBox">
+          <svg id="endgameMapChart" viewBox="0 0 980 500" role="img" aria-label="Symbol map of Avengers: Endgame total box office in 45 territories outside North America. Circle area is total gross. China is by far the largest. Tab into the map and use the arrow keys to move between territories, largest first."></svg>
+          <div class="tip" id="endgameMapTip"></div>
+        </div>
+        <p class="note mt">Source: <a href="https://www.the-numbers.com/movie/Avengers-Endgame-(2019)#tab=box-office" target="_blank" rel="noopener">The Numbers</a>, box office by territory and the opening-day figure (which includes $60 million of preview shows), copied 2026-11-29. The 45 territories shown add up to $1.82 billion. The other $225.8 million is listed only as &ldquo;Rest of world&rdquo; and is not mapped. Hong Kong and Singapore are placed by coordinates because the map has no shape for them. Map: CSE 478 course demo world.geojson, Equal Earth projection, which keeps areas true but bends shapes near the edges.</p>
+      </div>
+      </div>
+    </section>
+
+    <aside class="bridge" aria-label="Where the story goes next">
+      <p class="was"><span>So far</span>The MCU's Tony Stark ends in Endgame, and the world paid $2.04 billion outside North America alone to watch.</p>
+      <p class="next">But he is only one Tony. The threads you have been scrolling past are all the others.</p>
+    </aside>
+
+    <!-- 9 · Temporal Loom -->
     <section id="loom" class="has-ghosts" data-year="Multiverse" data-label="Temporal Loom">
       <img class="ghost l" src="assets/img/ghosts/pose2-ironman.webp" width="900" height="504" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <img class="ghost r" src="assets/img/ghosts/pose2-doom.webp" width="900" height="376" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <div class="wrap">
-        <div class="eyebrow">Chapter 5 · The multiverse</div>
+        <div class="eyebrow">Chapter 9 · The multiverse</div>
         <h2><span data-stat="variants">–</span> Tonys, one loom.</h2>
         <div class="prose">
-          <p>The threads behind this page are not decoration. Each one is a Tony Stark: every version of him the Marvel Database lists, from the 1963 original to cartoons, films and what-if worlds. Here they run through the loom from left to right, by year.</p>
+          <p>The threads behind this page are not decoration. Each one is a Tony Stark: every version of him the Marvel Database lists, from the 1963 original to cartoons, films and what-if worlds. Here they run through the loom from left to right, by year. The MCU Tony you just watched die is one thread among them.</p>
           <p>A thread is bright in the years that Tony appears. Each gate closes an era, and its size is the number of Tonys seen in it. <strong>Click a thread</strong> to light it and read that life. Hover to see which Tony it is.</p>
         </div>
         <div class="loom-tools">
@@ -235,79 +355,56 @@
       </div>
     </section>
 
-    <!-- 6 · The snap -->
-    <section id="snap" class="has-ghosts" data-year="2023" data-label="Endgame">
-      <img class="ghost l" src="assets/img/ghosts/pose3-ironman.webp" width="900" height="504" alt="" aria-hidden="true" loading="lazy" decoding="async">
-      <img class="ghost r" src="assets/img/ghosts/pose3-doom.webp" width="900" height="504" alt="" aria-hidden="true" loading="lazy" decoding="async">
-      <div class="wrap">
-      <div class="eyebrow">Chapter 6 · Sacrifice</div>
-      <h2>The last armor held the Infinity Stones.</h2>
-      <div class="prose">
-        <p>The <strong>Mark 85</strong> is the most expensive armor in the dataset, built with nanotech that reforms into whatever the fight needs. In Avengers: Endgame its gauntlet takes the Infinity Stones from Thanos.</p>
-        <p>The man who started by building weapons ends by spending his own life to stop one.</p>
-      </div>
-      <figure class="iam">
-        <img src="assets/img/endgame-i-am-iron-man-1600.webp" srcset="assets/img/endgame-i-am-iron-man-800.webp 800w, assets/img/endgame-i-am-iron-man-1600.webp 1600w" sizes="(max-width: 1120px) 100vw, 1088px" width="1600" height="667" loading="lazy" decoding="async"
-             alt="Tony Stark, helmet gone, raising the nano gauntlet with all six Infinity Stones glowing">
-        <blockquote>"I am Iron Man."</blockquote>
-      </figure>
-      <figure class="snap">
-        <div class="snap-stage" id="snapStage" tabindex="0" role="img" aria-label="Tony Stark snapping with the nano gauntlet. Hover to blow the remaining Mark 85 armor apart and see a scan of the tech underneath."></div>
-        <figcaption>
-          <span class="note">Hover the armor to blow it apart and scan what's underneath. Hover the reactor or a stone to identify it. Tap to toggle on touch screens.</span>
-          <span class="keys" id="snapKeys"></span>
-        </figcaption>
-      </figure>
-      <dl class="spec" id="mk85Spec"></dl>
+    <aside class="bridge doom-bridge" aria-label="Where the story goes next">
+      <p class="was"><span>So far</span>Hundreds of Tonys, in every era since 1963. After the last gate, the threads turn green.</p>
+      <p class="next">The actor who made Tony famous is putting on a different mask.</p>
+    </aside>
 
-      <div class="endgame-block" id="endgameMap">
-        <h3>The world came to say goodbye. China alone paid $632 million to see him go.</h3>
-        <p class="prose-s">Ticket sales are the closest thing this story has to a count of who showed up. On its first day, April 26, 2019, Endgame took $157.5 million in North America. Outside it, audiences paid $2.04 billion. Each circle is one country, sized by what its audiences spent. China gave more than the next five countries combined. Hover a circle, or Tab into the map and use the arrow keys, to read the numbers.</p>
-        <div class="chart-box" id="endgameMapBox">
-          <svg id="endgameMapChart" viewBox="0 0 980 500" role="img" aria-label="Symbol map of Avengers: Endgame total box office in 45 territories outside North America. Circle area is total gross. China is by far the largest. Tab into the map and use the arrow keys to move between territories, largest first."></svg>
-          <div class="tip" id="endgameMapTip"></div>
-        </div>
-        <p class="note mt">Source: <a href="https://www.the-numbers.com/movie/Avengers-Endgame-(2019)#tab=box-office" target="_blank" rel="noopener">The Numbers</a>, box office by territory and the opening-day figure (which includes $60 million of preview shows), copied 2026-11-29. The 45 territories shown add up to $1.82 billion. The other $225.8 million is listed only as &ldquo;Rest of world&rdquo; and is not mapped. Hong Kong and Singapore are placed by coordinates because the map has no shape for them. Map: CSE 478 course demo world.geojson, Equal Earth projection, which keeps areas true but bends shapes near the edges.</p>
-      </div>
-      </div>
-    </section>
-
-    <!-- 7 · Doom -->
-    <!-- Doom stays alone here: no Iron Man ghost. Full-bleed, the same size as the Jericho hero. -->
+    <!-- Epilogue · Doom. Doom stays alone here: no Iron Man ghost. Full-bleed, the same size as the Jericho hero.
+         While the image scrolls in, Doom turns to face the reader and spreads his arms, and the Doombots rise. -->
     <section class="doom doom-hero" data-year="2026" data-label="Doomsday">
-      <figure class="hero-img" data-river-end="0.52 0.34">
-        <img src="assets/img/doomsday-armsspread-1880.webp" srcset="assets/img/doomsday-armsspread-940.webp 940w, assets/img/doomsday-armsspread-1880.webp 1880w" sizes="100vw" width="1880" height="798" loading="lazy" decoding="async"
-             alt="Doctor Doom, hooded and masked, spreading his arms wide in front of towering Doombots and a hazy sun">
+      <figure class="hero-img scene" id="doomScene" data-river-end="0.52 0.34">
+        <div class="scene-stage" style="--sw:1880; --sh:798; --oy:.3">
+          <img class="plate" src="assets/img/anim/doom-plate-1880.webp" srcset="assets/img/anim/doom-plate-940.webp 940w, assets/img/anim/doom-plate-1880.webp 1880w" sizes="100vw" width="1880" height="798" loading="lazy" decoding="async"
+               alt="Doctor Doom, hooded and masked, spreading his arms wide in front of towering Doombots and a hazy sun">
+          <img class="lyr bot botL" src="assets/img/anim/doom-bot-l.webp" style="left:0.000%;top:-17.544%;width:33.564%;height:117.544%" alt="" loading="lazy" decoding="async">
+          <img class="lyr bot botR" src="assets/img/anim/doom-bot-r.webp" style="left:75.745%;top:-17.544%;width:24.255%;height:79.699%" alt="" loading="lazy" decoding="async">
+          <div class="doom-fig">
+            <img class="lyr body" src="assets/img/anim/doom-body.webp" style="left:40.585%;top:19.925%;width:34.681%;height:80.075%" alt="" loading="lazy" decoding="async">
+            <img class="lyr arm armL" src="assets/img/anim/doom-arm-l.webp" style="left:23.351%;top:59.023%;width:21.330%;height:40.977%;transform-origin:94.51% 8.87%" alt="" loading="lazy" decoding="async">
+            <img class="lyr arm armR" src="assets/img/anim/doom-arm-r.webp" style="left:66.649%;top:48.246%;width:33.351%;height:29.825%;transform-origin:1.44% 48.32%" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
         <figcaption>Avengers: Doomsday · trailer</figcaption>
       </figure>
       <div class="wrap doom-copy">
         <div class="eyebrow">Epilogue · A new mask</div>
         <h2>Robert Downey Jr. returns, as Victor von Doom.</h2>
         <div class="prose">
-          <p>At San Diego Comic-Con in July 2024, Marvel Studios announced Downey as Doctor Doom in <strong>Avengers: Doomsday</strong>. It is a new character for the actor, not a return of Tony Stark. Our story ends where his armor does.</p>
+          <p>At San Diego Comic-Con in July 2024, Marvel Studios announced Downey as Doctor Doom in <strong>Avengers: Doomsday</strong>. It is a new character for the actor, not a return of Tony Stark. This story opened on Downey with his arms spread in front of Tony's missiles. It closes on him with his arms spread in front of Doom's robots. Our story ends where his armor does.</p>
         </div>
         <div class="countdown"><b id="days">–</b><span id="daysLbl">days until Avengers: Doomsday<br>Dec 18, 2026 release</span></div>
       </div>
     </section>
 
-    <!-- 8 · Sources -->
+    <!-- Sources -->
     <section class="wrap" data-year="Sources" data-label="Data and credits">
       <div class="eyebrow">Data and credits</div>
       <h2>Where every number comes from.</h2>
       <div class="notes-grid">
         <div class="panel">
-          <h3>Views</h3>
+          <h3>Views, in story order</h3>
           <ul>
             <li>Comics issues per year<span class="tag done">BUILT</span></li>
             <li>Iron Man comic sales per issue (line)<span class="tag done">BUILT</span></li>
             <li>Armory Rings (every armor)<span class="tag done">BUILT</span></li>
-            <li>Zoomed suit timeline + box office<span class="tag done">BUILT</span></li>
             <li>Armor DNA (suit evidence comparison)<span class="tag done">BUILT</span></li>
+            <li>Zoomed suit timeline + box office<span class="tag done">BUILT</span></li>
+            <li>Critics score vs box office (scatter)<span class="tag done">BUILT</span></li>
             <li>Dialogue share + talk network<span class="tag done">BUILT</span></li>
-            <li>Critics score vs box office (scatter, side note)<span class="tag done">BUILT</span></li>
-            <li>Temporal Loom (variants)<span class="tag done">BUILT</span></li>
             <li>Mark 85 exploded scan<span class="tag next">REBUILD</span></li>
             <li>Endgame by territory (symbol map)<span class="tag done">BUILT</span></li>
+            <li>Temporal Loom (variants)<span class="tag done">BUILT</span></li>
           </ul>
         </div>
         <div class="panel">
@@ -333,7 +430,7 @@
             <li>Suit values are fan estimates of fictional prices.</li>
             <li>Armor DNA matches are automated keyword hits in the Kaggle descriptions and cached Marvel Database pages; a missing mention means unknown, not absent.</li>
             <li>35 suits share one build interval (May–Dec 2012).</li>
-            <li>Film stills © Marvel Studios, via the MCU Wiki, used for a non-commercial class project.</li>
+            <li>Film stills © Marvel Studios, via the MCU Wiki, used for a non-commercial class project. The moving hero and epilogue images are those same two stills, cut into layers; no frames were added.</li>
           </ul>
         </div>
       </div>

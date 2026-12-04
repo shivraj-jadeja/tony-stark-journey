@@ -23,17 +23,22 @@ Opening `index.html` by double-click (`file://`) does not work: the browser bloc
 
 ## The story
 
-| Chapter | What you learn | Chart |
+Each chart answers one question and raises the next. Between chapters, a short bridge says what the last chart
+showed and what the next one asks.
+
+| Chapter | The question it answers | Chart |
 |---|---|---|
-| 1 · The comic book | How many comics Tony appeared in each year since 1963, and how comic sales fell | Area chart, line chart |
-| 2 · The cave | The first suit, built from scrap | Spec strip |
-| 3 · Hall of Armor | Every armor he wore, in the films and the comics, in one arc reactor | **Armory Rings** (radial partition) |
-| 4 · After New York | He built 35 suits in eight months; suit value next to each film's box office | Beeswarm timeline + bar strip |
-| Armor DNA | Which features each suit's descriptions mention (flight, AI, nanotech…) | Radial fingerprints, bars, matrix |
-| Interlude · His voice | Tony's share of the dialogue per film, who he talks to, and how his films earned | Bar chart, network, scatter plot |
-| 5 · The multiverse | Every version of Tony Stark ever published (786), across comics, TV, films and other media | **Temporal Loom** (our new chart) |
-| 6 · Sacrifice | The final suit and the Infinity Stones; where in the world *Endgame* earned its money | Animated scan, symbol map |
-| Epilogue · A new mask | The actor returns as Doctor Doom | Full-screen photo, countdown |
+| Opening | Who is this? Tony at the Jericho demonstration (2008); scroll and his arms rise as the missiles land | Scroll-driven photo |
+| 1 · The comic book | How long has Tony existed, and was anyone reading? (sales fell to 41,000 an issue by 2003) | Area chart, line chart |
+| 2 · The cave | What did the 2008 film change? The first suit, built from scrap | Spec strip |
+| 3 · Hall of Armor | How many armors did he wear? 140, in the films and the comics, in one arc reactor | **Armory Rings** (radial partition) |
+| 4 · Armor DNA | Did the suits really differ? The first MCU suit against the last | Radial fingerprints, bars, matrix |
+| 5 · After New York | When were they built, and what did the films earn? 35 suits in eight months | Beeswarm timeline + bar strip |
+| 6 · Box office | Was that Tony or just Marvel? His nine films against the other 21 | Scatter plot |
+| 7 · His voice | Inside those team-up films, how much of the talking was his? | Bar chart, network |
+| 8 · Sacrifice | How does it end? The final suit, and where in the world *Endgame* earned its money | Animated scan, symbol map |
+| 9 · The multiverse | Is that the end of Tony? 786 versions of him, across comics, TV, films and other media | **Temporal Loom** (our new chart) |
+| Epilogue · A new mask | What comes next? The actor returns as Doctor Doom, and the Doombots rise as you scroll | Scroll-driven photo, countdown |
 
 ![Armory Rings: hover a segment to pull a suit out](docs/img/armory.jpg)
 *Armory Rings. Right half: film suits. Left half: comic suits. Sweep the mouse to pull one out and read its details.*
@@ -53,10 +58,10 @@ crowd (gate sizes) and every individual (threads), on one time axis, so you can 
 (283 Tonys) and still pick out a single one.
 
 ![Mark 85 scan: hover to blow the armor apart](docs/img/snap.jpg)
-*Chapter 6. Hover the final armor to blow it apart and scan the Infinity Stones and the arc reactor underneath.*
+*Chapter 8. Hover the final armor to blow it apart and scan the Infinity Stones and the arc reactor underneath.*
 
 ![Dialogue share and talk network](docs/img/voice.jpg)
-*Interlude. Tony spoke 37% of the lines in Iron Man (2008), 13% in Endgame (still the most of anyone).*
+*Chapter 7. Tony spoke 37% of the lines in Iron Man (2008), 13% in Endgame (still the most of anyone).*
 
 ## Course requirements
 
@@ -68,7 +73,7 @@ crowd (gate sizes) and every individual (threads), on one time axis, so you can 
 | D3.js only (no chart libraries that hide D3) | D3 v7.9.0, kept locally in `js/vendor/` |
 | Real, public, linked data; nothing invented | Every source below; full details in [`data/README.md`](data/README.md) |
 | Runs without installing anything | Plain HTML, CSS and JavaScript with Live Server |
-| Guides the reader (a story, not a dashboard) | Chapters in order, each chart introduced by its text |
+| Guides the reader (a story, not a dashboard) | Chapters ordered as a chain of questions; a bridge between every two chapters says why the next chart comes next |
 
 ## Data
 
