@@ -10,7 +10,7 @@ fonts, colors and chart captures as the website.
 | `index.html` | The poster. All text and layout live here. |
 | `poster.css` | Shared styles: colors, fonts, hologram screens, tags, story strip, print size. |
 | `threads.js` | Draws the glowing thread ribbons (reactor to loom, loom to Doom) on a canvas. |
-| `img/` | Chart screenshots taken from the live site (`chart-*.png`), the Iron Man still and the Doom still. |
+| `img/` | Chart screenshots taken from the live site (`chart-*.png`), the Iron Man still, the Doom still, and `qr-site.svg` (QR to https://shivraj-jadeja.github.io/tony-stark-journey/). |
 | `export/` | Ready files: `tony-stark-journey-poster.png` (3750 x 4500, 150 dpi), `.pdf` (25 x 30 in), `.pptx` (editable). |
 
 ## Edit the HTML version
@@ -46,10 +46,14 @@ U=http://127.0.0.1:5517/poster/index.html
 Adjust the Live Server port in `U` if you use Live Server (it is usually 5500). The PDF comes out at exactly
 25 x 30 in (`poster.css` has the print rules). The PNG is 150 dpi.
 
+Current headless Chrome counts its window frame inside `--window-size`, so the PNG command above can come out with
+the bottom ~100 px cut off and filled black. Check the bottom edge. If it is cut, take the PNG with Puppeteer instead
+(viewport 2500 x 3000, `deviceScaleFactor: 1.5`, screenshot clipped to 2500 x 3000), which is how the Nov 30 export was made.
+
 ## Before printing
 
 - The Iron Man image (`img/ironman-expo.jpg`) is only 640 x 358 px, a frame from a fan comparison edit. It will look
   soft at 25 in. Replace it with a high-resolution still of the same Stark Expo arms-spread shot and keep the file name.
-- The chart screenshots show the site as of Nov 29, 2026. If a view changes, retake its screenshot on a black page
+- The chart screenshots show the site as of Nov 30, 2026 (comics with the sales line, and voice with Endgame selected, were retaken then). If a view changes, retake its screenshot on a black page
   background and replace the file in `img/`.
 - Stills are © Marvel Studios, used only for this non-commercial class project (see `assets/img/CREDITS.md`).
