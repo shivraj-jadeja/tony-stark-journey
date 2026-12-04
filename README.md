@@ -85,7 +85,7 @@ crowd (gate sizes) and every individual (threads), on one time axis, so you can 
 | [Wikidata](https://www.wikidata.org/wiki/Q165524) | Films, release dates, box office |
 | [IMDb datasets](https://developer.imdb.com/non-commercial-datasets/) | Film ratings |
 | [MCU Dialogue](https://www.kaggle.com/datasets/pdunton/marvel-cinematic-universe-dialogue) (Kaggle) | Line counts per character and film (counts only, no script text) |
-| Kaggle "What Is The Best Performing Marvel Movie" (joebeachcapital) | Budgets, grosses, Rotten Tomatoes scores |
+| [Marvel Movies](https://www.kaggle.com/datasets/joebeachcapital/marvel-movies) (Kaggle, joebeachcapital) | Budgets, grosses, Rotten Tomatoes scores |
 | [Comichron](https://comichron.com/titlespotlights/ironman.html) | Iron Man comic sales |
 | [The Numbers](https://www.the-numbers.com/movie/Avengers-Endgame-(2019)#tab=box-office) | Endgame box office by country |
 

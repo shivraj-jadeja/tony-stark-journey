@@ -12,7 +12,7 @@
 // Performance (Rule.md §5): sizes are measured on resize, never in the scroll handler; the scroll position is read
 // in the scroll event; the rAF loop runs only while the playhead is moving and the scene is near the screen; canvas
 // DPR is capped at 1.5 and the canvas is never bigger than the frames' own resolution. Frames are fetched once (encoded) and decoded off the main thread with createImageBitmap,
-// only in a window around the playhead, so memory stays bounded. The hero frames load after the page has loaded,
+// only in a window around the playhead, so memory stays bounded. The hero frames load on the first scroll intent,
 // the Doom frames only when the epilogue gets near. Reduced motion: no pin, no scrubbing; the poster is the last frame.
 const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
 const TAU = 140;             // ms: how quickly the playhead catches up with the scroll (63% in TAU)
@@ -171,7 +171,13 @@ export function initScrollScenes() {
     .observe(document.querySelector("main"));
   // hero frames: once the page has loaded. Doom frames: when the epilogue is within about two screens.
   const hero = scenes.find(s => s.el.id === "heroScene"), doom = scenes.find(s => s.el.id === "doomScene");
-  if (hero) { if (document.readyState === "complete") hero.seq.load(); else addEventListener("load", () => hero.seq.load(), { once: true }); }
+  // Hero frames (2-4.7 MB): fetched on the first sign the reader is about to scroll, not at page load, so a visitor who
+  // only looks at the opening (and Lighthouse) never pays for them. If the page opens scrolled down, they start at once.
+  if (hero) {
+    const go = () => { hero.seq.load(); for (const t of INTENT) removeEventListener(t, go, opts); };
+    const INTENT = ["scroll", "wheel", "touchstart", "keydown", "pointerdown"], opts = { passive: true };
+    if (scrollY > 0) go(); else for (const t of INTENT) addEventListener(t, go, opts);
+  }
   if (doom) {
     const pre = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pre.disconnect(); doom.seq.load(); } }, { rootMargin: "200% 0px" });
     pre.observe(doom.el);

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tony Stark's Journey</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Ccircle r='9' fill='%2307090d' stroke='%235fd8ff' stroke-width='1.6'/%3E%3Cpolygon points='0,-5 4.3,2.5 -4.3,2.5' fill='none' stroke='%235fd8ff' stroke-width='1.4'/%3E%3Ccircle r='1.8' fill='%23eaf9ff'/%3E%3C/svg%3E">
   <meta name="description" content="A data story of Tony Stark from the 1963 comics to the MCU to Doctor Doom. CSE 478, Fall 2026.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +13,9 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"></noscript>
   <link rel="preload" as="image" href="assets/img/seq/tony-1920/001.webp" imagesrcset="assets/img/seq/tony-960/001.webp 960w, assets/img/seq/tony-1920/001.webp 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/charts.css">
+  <!-- chart styles are not needed for the first screen (every chart mounts later), so they do not block first paint -->
+  <link rel="stylesheet" href="css/charts.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="css/charts.css"></noscript>
   <script defer src="js/vendor/d3.v7.9.0.min.js"></script>
   <script type="module" src="js/main.js"></script>
   <link rel="modulepreload" href="js/core/data.js">
@@ -221,7 +224,7 @@
           <div class="tip" id="businessTip"></div>
         </div>
         <div class="legend scatter-legend" id="businessLegend" aria-hidden="true"></div>
-        <p class="note mt">Source: Kaggle &ldquo;What Is The Best Performing Marvel Movie&rdquo; (joebeachcapital), figures from The Numbers and Rotten Tomatoes. 30 films, none left out. Grosses and budgets in US dollars, not adjusted for inflation. A film counts as Tony&rsquo;s when Robert Downey Jr. plays Tony Stark in it (from <code>films.csv</code>).</p>
+        <p class="note mt">Source: <a href="https://www.kaggle.com/datasets/joebeachcapital/marvel-movies" target="_blank" rel="noopener">Marvel Movies</a> (Kaggle, joebeachcapital, &ldquo;What is the best performing Marvel movie?&rdquo;), figures from The Numbers and Rotten Tomatoes. 30 films, none left out. Grosses and budgets in US dollars, not adjusted for inflation. A film counts as Tony&rsquo;s when Robert Downey Jr. plays Tony Stark in it (from <code>films.csv</code>).</p>
       </div>
     </section>
 
@@ -405,7 +408,7 @@
             <li><a href="https://www.wikidata.org/wiki/Q165524" target="_blank" rel="noopener">Wikidata</a> films, box office, media (CC0)</li>
             <li><a href="https://developer.imdb.com/non-commercial-datasets/" target="_blank" rel="noopener">IMDb ratings</a> (non-commercial)</li>
             <li><a href="https://www.kaggle.com/datasets/pdunton/marvel-cinematic-universe-dialogue" target="_blank" rel="noopener">MCU Dialogue</a> (Kaggle, pdunton): line counts only</li>
-            <li>Kaggle &ldquo;What Is The Best Performing Marvel Movie&rdquo; (joebeachcapital): budgets, grosses, Rotten Tomatoes scores</li>
+            <li><a href="https://www.kaggle.com/datasets/joebeachcapital/marvel-movies" target="_blank" rel="noopener">Marvel Movies</a> (Kaggle, joebeachcapital, &ldquo;What is the best performing Marvel movie?&rdquo;): budgets, grosses, Rotten Tomatoes scores</li>
             <li><a href="https://comichron.com/titlespotlights/ironman.html" target="_blank" rel="noopener">Comichron</a> Iron Man sales figures (USPS statements)</li>
             <li><a href="https://www.the-numbers.com/movie/Avengers-Endgame-(2019)#tab=box-office" target="_blank" rel="noopener">The Numbers</a> Avengers: Endgame box office by territory and opening day</li>
             <li>World map: world.geojson from the CSE 478 course demos (06 - Maps and Layouts)</li>

@@ -41,6 +41,17 @@ local midnight, same target as before). Ticks once a second only while on screen
 changed digits (tabular figures, no layout shift); screen readers get it in words once a minute; after release it
 reads "in theaters now". Markup `#countdown` in `index.html`, styles `.countdown` / `.cd-*` in `css/base.css`.
 
+### Final audit (same day)
+
+Lighthouse 12.2.1 on the local server: desktop 96-97 performance, 100 accessibility, 100 best practices, 100 SEO
+(was 75 / 100 / 96 / 100); mobile 78-79 / 100 / 100 / 100 (was 68). Fixes: hero frames load on the first scroll intent
+instead of at page load (desktop payload 5.7 MB → 1.2 MB), inline favicon (the only console error was its 404),
+`charts.css` no longer blocks first paint. Remaining Lighthouse flags are server-side (no gzip, no cache headers, no
+minification) and stay: the course forbids a build step and Live Server behaves the same. Kaggle reception dataset
+now linked (https://www.kaggle.com/datasets/joebeachcapital/marvel-movies, matched by its "What is the best performing
+Marvel movie?" question). Full scroll: 183 resources, none failed, console clean; all 13 chart containers mount; every
+image has alt text, every chart region an aria-label.
+
 ## 2. Story order
 
 Opening (Jericho) → 1 Comics per year + sales → 2 Cave / Mark I → 3 Hall of Armor → 4 Armor DNA → 5 Suit timeline +
