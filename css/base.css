@@ -133,28 +133,14 @@ p { margin: 0; }
 .cue { margin-top: 56px; font: 12px var(--f-mono); color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
 .cue::after { content: ""; display: block; width: 1px; height: 48px; background: linear-gradient(var(--live), transparent); margin-top: 12px; }
 
-/* scroll scenes: a still cut into layers (assets/img/anim/). The stage reproduces object-fit: cover with container
-   units, so every layer stays glued to the plate at any screen size. Layers move with transform and opacity only
-   (composited); nothing here filters or blends. The CSS below is the START pose, so the first paint is already right;
-   scrollScenes.js takes over from there. */
-.scene { container-type: size; }
-.scene-stage {
-  --r: calc(var(--sw) / var(--sh));
-  position: absolute; left: 50%; translate: -50% 0;
-  width: max(100cqw, 100cqh * var(--r));
-  aspect-ratio: var(--sw) / var(--sh);
-  top: calc((100cqh - max(100cqw, 100cqh * var(--r)) / var(--r)) * var(--oy));
-}
-.scene-stage > .plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.scene .lyr { position: absolute; display: block; max-width: none; will-change: transform; backface-visibility: hidden; }
-.scene .flash { position: absolute; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0; pointer-events: none; will-change: transform, opacity;
-  background: radial-gradient(closest-side, rgba(255, 252, 240, .95), rgba(255, 236, 196, .5) 30%, rgba(255, 214, 150, .14) 62%, rgba(255, 210, 140, 0) 100%); }
-.scene .wash { position: absolute; inset: 0; opacity: 0; pointer-events: none; will-change: opacity;
-  background: radial-gradient(ellipse 75% 38% at 50% 48%, rgba(255, 244, 224, .5), rgba(255, 236, 210, 0) 72%); }
-#heroScene .blast { transform: scale(.25); opacity: 0; }
-#heroScene .armL { transform: rotate(-10deg); }
-#heroScene .armR { transform: rotate(10deg); }
-.doom-fig { position: absolute; inset: 0; transform-origin: 54% 72%; will-change: transform; }
+/* scroll scenes (js/core/scrollScenes.js): a short frame sequence drawn on a canvas over its poster frame, with the
+   same cover crop. The canvas fades in once its first frame has drawn. */
+.seq > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .3s; }
+.seq > canvas.on { opacity: 1; }
+/* the Doom shot is 2.39:1 and his hands reach the frame's edges at the end: keep the whole width on wide screens */
+#doomScene { height: min(80vh, calc(100vw / 2.388)); }
+/* his spread arms are low in the frame: shorter fade, and the epilogue title starts under the image, not on it */
+#doomScene::after { background: linear-gradient(180deg, rgba(7,9,13,.3) 0%, rgba(7,9,13,0) 25%, rgba(7,9,13,0) 84%, var(--bg) 100%); }
 
 /* bridges: between chapters, what we just saw and the question the next chart answers */
 .bridge { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; padding: 2vh max(16px, env(safe-area-inset-right, 0px)) 2vh max(16px, env(safe-area-inset-left, 0px)); text-align: center; }
@@ -202,7 +188,7 @@ p { margin: 0; }
 .doom h2, .doom .eyebrow { color: var(--doom); }
 .doom .prose { color: #b7c7b4; }
 .doom-hero { position: relative; padding-block: 0 12vh; }
-.doom-copy { position: relative; margin-top: -18vh; }
+.doom-copy { position: relative; margin-top: -3vh; }   /* under the image: Doom's spread arms are low in the frame */
 .countdown { display: inline-flex; gap: 14px; align-items: baseline; margin-top: 30px; border: 1px solid var(--doom-line); background: rgba(5,14,8,.6); padding: 12px 18px; }
 .countdown b { font: 700 44px/1 var(--f-display); color: var(--doom); font-variant-numeric: tabular-nums; }
 .countdown span { font: 12px var(--f-mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
@@ -242,7 +228,5 @@ footer { padding-block: 40px 140px; color: var(--muted); font-size: 13px; }
   /* no scene: the stills show their final pose and the hero is not pinned */
   .hero-track { height: auto !important; }
   .hero-pin { position: relative; height: auto !important; padding-bottom: 90px; }
-  .scene .lyr, .doom-fig { transform: none !important; opacity: 1 !important; }
-  .scene .flash, .scene .wash { display: none; }
 }
 .river-mark { height: 0; }

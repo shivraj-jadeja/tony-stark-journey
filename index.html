@@ -10,7 +10,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"></noscript>
-  <link rel="preload" as="image" href="assets/img/anim/hero-plate-1920.webp" imagesrcset="assets/img/anim/hero-plate-960.webp 960w, assets/img/anim/hero-plate-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/seq/tony-1280/001.webp" imagesrcset="assets/img/seq/tony-640/001.webp 640w, assets/img/seq/tony-1280/001.webp 1280w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/charts.css">
   <script defer src="js/vendor/d3.v7.9.0.min.js"></script>
@@ -58,29 +58,15 @@
   </div>
 
   <main>
-    <!-- 0 · Hero. The image is pinned for about one screen of scrolling while Tony's arms rise and the Jericho
-         warheads go off (js/core/scrollScenes.js). The layers are cut from the one still (assets/img/anim/). -->
+    <!-- 0 · Hero. Pinned for about one screen of scrolling, which scrubs 3.3 s of the Jericho scene: Tony raises his
+         arms as the warheads land (js/core/scrollScenes.js, frames in assets/img/seq/). -->
     <header class="hero" data-year="2008" data-label="Stark Industries">
       <div class="hero-track" id="heroTrack">
         <div class="hero-pin">
-          <figure class="hero-img scene" id="heroScene">
-            <div class="scene-stage" style="--sw:1920; --sh:1008; --oy:.3">
-              <img class="plate" src="assets/img/anim/hero-plate-1920.webp" srcset="assets/img/anim/hero-plate-960.webp 960w, assets/img/anim/hero-plate-1920.webp 1920w" sizes="100vw" width="1920" height="1008" fetchpriority="high"
-                   alt="Tony Stark in a suit, arms spread wide, as Jericho missiles explode across the mountains behind him">
-              <i class="flash" style="left:9.95%;top:51.64%;width:24.00%" data-blast="0"></i>
-              <img class="lyr blast" src="assets/img/anim/hero-blast-1.webp" style="left:2.448%;top:45.139%;width:15.000%;height:12.996%;transform-origin:50% 85%" data-blast="0" alt="" decoding="async">
-              <i class="flash" style="left:28.75%;top:50.00%;width:25.17%" data-blast="1"></i>
-              <img class="lyr blast" src="assets/img/anim/hero-blast-2.webp" style="left:20.885%;top:42.262%;width:15.729%;height:15.476%;transform-origin:50% 85%" data-blast="1" alt="" decoding="async">
-              <i class="flash" style="left:65.91%;top:48.02%;width:17.92%" data-blast="2"></i>
-              <img class="lyr blast" src="assets/img/anim/hero-blast-3.webp" style="left:60.312%;top:43.452%;width:11.198%;height:9.127%;transform-origin:50% 85%" data-blast="2" alt="" decoding="async">
-              <i class="flash" style="left:77.29%;top:47.42%;width:9.67%" data-blast="3"></i>
-              <img class="lyr blast" src="assets/img/anim/hero-blast-4.webp" style="left:74.271%;top:42.560%;width:6.042%;height:9.722%;transform-origin:50% 85%" data-blast="3" alt="" decoding="async">
-              <i class="flash" style="left:87.97%;top:49.80%;width:9.00%" data-blast="4"></i>
-              <img class="lyr blast" src="assets/img/anim/hero-blast-5.webp" style="left:86.875%;top:47.817%;width:2.188%;height:3.968%;transform-origin:50% 85%" data-blast="4" alt="" decoding="async">
-              <img class="lyr arm armL" src="assets/img/anim/hero-arm-l.webp" style="left:20.885%;top:39.980%;width:21.250%;height:53.571%;transform-origin:89.95% 9.07%" alt="" decoding="async">
-              <img class="lyr arm armR" src="assets/img/anim/hero-arm-r.webp" style="left:55.260%;top:40.774%;width:19.740%;height:48.710%;transform-origin:7.12% 7.54%" alt="" decoding="async">
-              <i class="wash"></i>
-            </div>
+          <figure class="hero-img seq" id="heroScene" data-seq="assets/img/seq/tony" data-frames="82" data-pos="50% 30%">
+            <img src="assets/img/seq/tony-1280/001.webp" srcset="assets/img/seq/tony-640/001.webp 640w, assets/img/seq/tony-1280/001.webp 1280w" sizes="100vw" width="1280" height="534" fetchpriority="high"
+                 alt="Tony Stark in a suit in the desert raises his arms as Jericho missiles explode across the mountains behind him">
+            <canvas aria-hidden="true"></canvas>
             <figcaption>Iron Man (2008) · The Jericho demonstration</figcaption>
           </figure>
           <div class="wrap hero-title">
@@ -361,20 +347,12 @@
     </aside>
 
     <!-- Epilogue · Doom. Doom stays alone here: no Iron Man ghost. Full-bleed, the same size as the Jericho hero.
-         While the image scrolls in, Doom turns to face the reader and spreads his arms, and the Doombots rise. -->
+         While the image scrolls in, 2.1 s of the trailer play: Doom opens his arms in front of the Doombots. -->
     <section class="doom doom-hero" data-year="2026" data-label="Doomsday">
-      <figure class="hero-img scene" id="doomScene" data-river-end="0.52 0.34">
-        <div class="scene-stage" style="--sw:1880; --sh:798; --oy:.3">
-          <img class="plate" src="assets/img/anim/doom-plate-1880.webp" srcset="assets/img/anim/doom-plate-940.webp 940w, assets/img/anim/doom-plate-1880.webp 1880w" sizes="100vw" width="1880" height="798" loading="lazy" decoding="async"
-               alt="Doctor Doom, hooded and masked, spreading his arms wide in front of towering Doombots and a hazy sun">
-          <img class="lyr bot botL" src="assets/img/anim/doom-bot-l.webp" style="left:0.000%;top:-17.544%;width:33.564%;height:117.544%" alt="" loading="lazy" decoding="async">
-          <img class="lyr bot botR" src="assets/img/anim/doom-bot-r.webp" style="left:75.745%;top:-17.544%;width:24.255%;height:79.699%" alt="" loading="lazy" decoding="async">
-          <div class="doom-fig">
-            <img class="lyr body" src="assets/img/anim/doom-body.webp" style="left:40.585%;top:19.925%;width:34.681%;height:80.075%" alt="" loading="lazy" decoding="async">
-            <img class="lyr arm armL" src="assets/img/anim/doom-arm-l.webp" style="left:23.351%;top:59.023%;width:21.330%;height:40.977%;transform-origin:94.51% 8.87%" alt="" loading="lazy" decoding="async">
-            <img class="lyr arm armR" src="assets/img/anim/doom-arm-r.webp" style="left:66.649%;top:48.246%;width:33.351%;height:29.825%;transform-origin:1.44% 48.32%" alt="" loading="lazy" decoding="async">
-          </div>
-        </div>
+      <figure class="hero-img seq" id="doomScene" data-river-end="0.52 0.34" data-seq="assets/img/seq/doom" data-frames="50" data-pos="50% 30%">
+        <img src="assets/img/seq/doom-1280/001.webp" srcset="assets/img/seq/doom-640/001.webp 640w, assets/img/seq/doom-1280/001.webp 1280w" sizes="100vw" width="1280" height="536" loading="lazy" decoding="async"
+             alt="Doctor Doom, hooded and masked, spreads his arms wide in front of towering Doombots and a hazy sun">
+        <canvas aria-hidden="true"></canvas>
         <figcaption>Avengers: Doomsday · trailer</figcaption>
       </figure>
       <div class="wrap doom-copy">
@@ -430,7 +408,7 @@
             <li>Suit values are fan estimates of fictional prices.</li>
             <li>Armor DNA matches are automated keyword hits in the Kaggle descriptions and cached Marvel Database pages; a missing mention means unknown, not absent.</li>
             <li>35 suits share one build interval (May–Dec 2012).</li>
-            <li>Film stills © Marvel Studios, via the MCU Wiki, used for a non-commercial class project. The moving hero and epilogue images are those same two stills, cut into layers; no frames were added.</li>
+            <li>Film stills © Marvel Studios, via the MCU Wiki, used for a non-commercial class project. The moving opening and epilogue are short frame sequences from the Iron Man (2008) Jericho scene and the Avengers: Doomsday trailer, supplied by Shivraj.</li>
           </ul>
         </div>
       </div>

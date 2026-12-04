@@ -28,7 +28,7 @@ showed and what the next one asks.
 
 | Chapter | The question it answers | Chart |
 |---|---|---|
-| Opening | Who is this? Tony at the Jericho demonstration (2008); scroll and his arms rise as the missiles land | Scroll-driven photo |
+| Opening | Who is this? Tony at the Jericho demonstration (2008); scrolling plays the moment his arms rise as the missiles land | Scroll-scrubbed film frames |
 | 1 · The comic book | How long has Tony existed, and was anyone reading? (sales fell to 41,000 an issue by 2003) | Area chart, line chart |
 | 2 · The cave | What did the 2008 film change? The first suit, built from scrap | Spec strip |
 | 3 · Hall of Armor | How many armors did he wear? 140, in the films and the comics, in one arc reactor | **Armory Rings** (radial partition) |
@@ -38,7 +38,7 @@ showed and what the next one asks.
 | 7 · His voice | Inside those team-up films, how much of the talking was his? | Bar chart, network |
 | 8 · Sacrifice | How does it end? The final suit, and where in the world *Endgame* earned its money | Animated scan, symbol map |
 | 9 · The multiverse | Is that the end of Tony? 786 versions of him, across comics, TV, films and other media | **Temporal Loom** (our new chart) |
-| Epilogue · A new mask | What comes next? The actor returns as Doctor Doom, and the Doombots rise as you scroll | Scroll-driven photo, countdown |
+| Epilogue · A new mask | What comes next? The actor returns as Doctor Doom, opening his arms as you scroll | Scroll-scrubbed trailer frames, countdown |
 
 ![Armory Rings: hover a segment to pull a suit out](docs/img/armory.jpg)
 *Armory Rings. Right half: film suits. Left half: comic suits. Sweep the mouse to pull one out and read its details.*

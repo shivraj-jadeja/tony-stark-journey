@@ -17,8 +17,8 @@ non-commercial CSE 478 class project. Do not reuse them outside the course.
 | `ghosts/pose2-doom.webp` | Doom before the Doombots (wide), Avengers: Doomsday | Trailer still supplied by Shivraj |
 | `ghosts/pose3-ironman.webp` | Iron Man superhero landing, Iron Man (2008) | Frame from a fan comparison edit supplied by Shivraj |
 | `ghosts/pose3-doom.webp` | Doom crouched, backlit, Avengers: Doomsday | Frame from a fan comparison edit supplied by Shivraj |
-| `anim/hero-*.webp` | Layers cut from `hero-jericho-1920.webp`: background plate (arms and fire taken out and filled), both arms, five fire clusters | Derived from the Jericho still above (Dec 4) |
-| `anim/doom-*.webp` | Layers cut from `doomsday-armsspread-1880.webp`: background plate, two Doombots, Doom's body, both arms | Derived from the Doom trailer still above (Dec 4) |
+| `seq/tony-1280/`, `seq/tony-640/` (82 frames each) | Iron Man (2008), the Jericho demonstration, 1:03.0 to 1:06.3 of the clip: Tony raises his arms as the warheads land | Film clip supplied by Shivraj ("Tony Jeriko Demonstration Clip.mp4") |
+| `seq/doom-1280/`, `seq/doom-640/` (50 frames each) | Avengers: Doomsday trailer, 2:18.3 to 2:20.4 of the clip: Doom, facing the camera, opens his arms before the Doombots | Trailer clip supplied by Shivraj ("Dr Doom Summoning Stone Golems Clip.mp4") |
 | `docs/img/*.jpg` (repo root) | Screenshots of this site for the README; the hero and snap shots contain the stills above | Captured from the site by the team |
 
 All files were resized and converted to WebP (quality 78). The `ghosts/` files are pose backdrops: grayscale, tinted
@@ -26,9 +26,8 @@ All files were resized and converted to WebP (quality 78). The `ghosts/` files a
 CSS blending. `doomsday-doom-520/868.webp` (character art) are no longer used by the page. `endgame-snap-1920.webp` is kept at full
 1920×808 because `js/views/snapExplode.js` uses its pixel coordinates.
 
-`anim/` (Dec 4): the scroll scenes at the top and bottom of the page are the two stills above cut into layers, with no
-frames added. Masks come from OpenCV GrabCut seeded by hand-drawn polygons (the right hand is drawn by hand, as it has
-the colour of the rock under it); the holes in each plate are filled by copying the scene sideways (Jericho) or by a
-soft low-resolution fill (Doom's fog). The recipe is `design/mockups/bake_anim.py` (git-ignored, Shivraj's copy; it
-needs numpy and opencv-python, so it is not one of the repo's stdlib-only data scripts). The page no longer loads
-`hero-jericho-*.webp` or `doomsday-armsspread-*.webp` directly; they are kept as the layers' source.
+`seq/` (Dec 4): the opening and the epilogue are short frame sequences scrubbed by the scroll. Each shot is one
+continuous take (the Doom clip's cuts at 2:18.22 and 2:20.39 are outside the range). Frames are WebP, quality 60-62;
+the Tony frames are cropped to the picture (the clip is letterboxed). Recipe: `design/mockups/extract_seq.py`
+(git-ignored, Shivraj's copy; runs ffmpeg). `hero-jericho-*.webp` and `doomsday-armsspread-*.webp` are no longer
+loaded by the page.
