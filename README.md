@@ -1,45 +1,5 @@
 # Tony Stark's Journey
 
-```
-                     _.=~~^^""""^^~~=._
-                 _,#"                  "~,_
-              _,#"                        ">,_
-             _^                              ^,
-           _#`       _#^^""""`~""""^^#_        \_
-          _(       _,"       ~~       "<_       ^,
-         )"       _#         ~~         ",        <
-        _`        /          ~~          ]         _
-        /        _`         ____          [        )
-       ]         /  __,>~#^"`   "^^~<,__  ]         (
-       [        _`                         [        "_
-      ]         ]                          ]         [
-      ]         #                          #_        [
-      ]   ^<_  _ __                      __ [  _.^`  ]
-      [      `^{ /#####{____    ____]#####\ ]<"      ]
-      [        ]  ##########    ]#########  }        ]
-      [        ]  {`"""#####    #####"""`]  [        ]
-      |        ~  ^_                    _[  [        ]
-      ]         _  {                    ]  _~        [
-      ~         [  "_                  _#  ]         [
-       _        ]_  {                  ]   [        _`
-       [         [  /_                _#  ]         ~
-       ^_        ]_  ]_              _(   [         (
-        (         (   )_            _/   )         )
-         _         [   \_           /   _"        _"
-         )         ^_   \          )`  _(         /
-          \_        \_  ]""""""""""(   /        _/
-           ^_        \__[          "/ )        _/
-            "(        \_             )        ,"
-              \_     ^~\,__      __,#~^     _>`
-               ">_      "^~(_^^_)>^"      _#"
-                  ^,_        ""         ,^`
-                    "~~.,_        _,.=="
-                           "^~~^"`
-
-               T O N Y   S T A R K ' S   J O U R N E Y
-               a scrollytelling data story  //  1963 -> 2026
-```
-
 **One character. Sixty years. Every chart answers a question and hands you the next one.**
 
 Tony Stark was born in a 1963 comic book. He became the face of the Marvel films, built dozens of armored suits,
